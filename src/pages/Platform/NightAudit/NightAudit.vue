@@ -6,6 +6,7 @@ import FAQ from '../../../components/FAQ/FAQ.vue'
 import { hero, nightAuditFaq } from './NightAudit.js'
 
 import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
+import ValueIntro from './NightAuditValueIntro/NightAuditValueIntro.vue'
 
 </script>
 
@@ -13,7 +14,7 @@ import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
   <div class="all-features">
 
     <InnerHero v-bind="hero" />
-
+    <ValueIntro/>
     <TestimonialsSection/>
     <AppShowcase/>
     <FAQ v-bind="nightAuditFaq" />
