@@ -1,3 +1,31 @@
+const local = import.meta.glob(
+  '../../../../assets/Platform/AllFeatures/*.{png,jpg,jpeg,webp,avif,svg}',
+  {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  }
+)
+
+// Supports local images, external URLs and public paths
+const isRemote = (v) =>
+  /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v)
+
+const resolveImage = (value) => {
+  if (!value) return ''
+
+  if (isRemote(value)) return value
+
+  if (value.startsWith('/')) {
+    return `${import.meta.env.BASE_URL}${value.slice(1)}`
+  }
+
+  const name = value.split('/').pop()
+
+  return local[`../../../../assets/Platform/AllFeatures/${name}`] || ''
+}
+
+
 export const showcase = {
   title: 'Every feature you need to run your property',
 
@@ -12,7 +40,6 @@ export const showcase = {
     'Night Audit',
     'Restaurant POS',
     'HRM',
-    'AI'
   ],
 
   primaryText: 'Book a demo',
@@ -22,12 +49,9 @@ export const showcase = {
   secondaryHref: '/pricing'
 }
 
-/* =========================================
-   SMALL LEFT IMAGE
-========================================= */
 
 export const teamImage = {
-  src: 'https://images.unsplash.com/photo-1794825960857-dfefeb70091c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  src: resolveImage('FeaturesShowcase1.jpeg'),
 
   alt: 'Hotel management professional',
 
@@ -36,19 +60,11 @@ export const teamImage = {
   caption: 'One platform. More possibilities.'
 }
 
-/* =========================================
-   LARGE RIGHT IMAGE
-========================================= */
-
 export const hotelImage = {
-  src: 'https://images.unsplash.com/photo-1794868232438-45a0261db454?w=1400&auto=format&fit=crop&q=85',
+  src: resolveImage('FeaturesShowcase2.jpeg'),
 
   alt: 'Luxury hotel and resort'
 }
-
-/* =========================================
-   SUPPORTING CONTENT
-========================================= */
 
 export const platformInfo = {
   title: 'One connected platform',
@@ -60,10 +76,6 @@ export const platformInfo = {
   description:
     'Manage your entire property with connected tools that simplify daily operations and help your business grow.'
 }
-
-/* =========================================
-   FLOATING DASHBOARD
-========================================= */
 
 export const dashboard = {
   metrics: [
