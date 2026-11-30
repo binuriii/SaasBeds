@@ -9,6 +9,7 @@ import {
   inventoryProcurementFaq
 } from './InventoryProcurement.js'
 import InventoryProcurementShowcase from './InventoryProcurementShowcase/InventoryProcurementShowcase.vue'
+import InventoryProcurementFeatures from './InventoryProcurementFeatures/InventoryProcurementFeatures.vue'
 </script>
 
 <template>
@@ -16,6 +17,7 @@ import InventoryProcurementShowcase from './InventoryProcurementShowcase/Invento
 
     <InnerHero v-bind="hero" />
     <InventoryProcurementShowcase/>
+    <InventoryProcurementFeatures/>
     <TestimonialsSection />
     <AppShowcase />
     <FAQ v-bind="inventoryProcurementFaq" />
