@@ -7,6 +7,7 @@ import HouseKeeping from './pages/Platform/HouseKeeping/HouseKeeping.vue'
 import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
 import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
 import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
+import FoodOrderingSystem from './pages/Platform/FoodOrderingSystem/FoodOrderingSystem.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -47,6 +48,12 @@ export default createRouter({
       name: 'restaurant-pos',
       component: RestaurantPOS
     },
+    {
+      path: '/features/food-ordering-system',
+      name: 'food-ordering-system',
+      component: FoodOrderingSystem
+    },
+
 
 
 
