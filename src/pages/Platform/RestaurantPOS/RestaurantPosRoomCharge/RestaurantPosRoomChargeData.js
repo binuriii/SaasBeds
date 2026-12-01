@@ -1,6 +1,6 @@
 // Optional images: src/assets/Platform/RestaurantPos/
 const local = import.meta.glob(
-  '../../../../assets/Platform/RestaurantPos/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Platform/RestaurantPOS/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' }
 )
 
