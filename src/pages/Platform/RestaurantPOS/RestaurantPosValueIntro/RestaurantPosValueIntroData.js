@@ -1,13 +1,12 @@
-// Images for this section: src/assets/Platform/RestaurantPos/
 const local = import.meta.glob(
-  '../../../../assets/Platform/RestaurantPos/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Platform/RestaurantPOS/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' }
 )
 
 // Fallback images (Housekeeping ValueIntro), used only if the
 // RestaurantPos images are missing
 const fallback = import.meta.glob(
-  '../../../../assets/Platform/RestaurantPos/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Platform/RestaurantPOS/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' }
 )
 
