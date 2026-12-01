@@ -18,7 +18,7 @@ const root = ref(null)
 const visible = ref(false)
 const ready = ref(false)
 
-const activeIndex = ref(2)
+const activeIndex = ref(1)
 
 let observer = null
 
@@ -229,6 +229,15 @@ onBeforeUnmount(() => {
             </article>
 
           </div>
+
+          <!-- Paragraph in the bottom right corner -->
+
+          <p
+            v-if="nightAuditValueIntro.note"
+            class="night-audit-value-intro__note"
+          >
+            {{ nightAuditValueIntro.note }}
+          </p>
 
         </div>
 

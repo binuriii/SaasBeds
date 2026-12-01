@@ -31,6 +31,9 @@ const resolveImage = (value) => {
 export const nightAuditValueIntro = {
   title: 'A night audit anyone on shift can run',
 
+  // Paragraph shown in the bottom right corner. Replace with your own text.
+  note: 'Every outlet bill is settled, every transaction is verified, and every step is recorded, ensuring an accurate and consistent end-of-day process.',
+
   image: resolveImage('ValueIntroMain.jpg'),
 
   alt: 'Hotel night audit operations',
