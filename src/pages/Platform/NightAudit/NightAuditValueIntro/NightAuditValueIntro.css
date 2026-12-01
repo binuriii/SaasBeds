@@ -253,6 +253,17 @@
   justify-content: flex-end;
   margin-top: auto;
 }
+.night-audit-value-intro__note {
+  align-self: flex-end;
+  max-width: 38ch;
+  margin: 0;
+  color: var(--night-audit-value-intro-muted);
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 400;
+  line-height: 1.65;
+  padding-bottom: 55px;
+  text-align: right;
+}
 .night-audit-value-intro__reveal {
   opacity: 1;
   transform: none;
@@ -345,6 +356,9 @@
   .night-audit-value-intro__detail-content p {
     font-size: 15px;
   }
+  .night-audit-value-intro__note {
+    font-size: 15px;
+  }
 }
 @media (max-width: 600px) {
   .night-audit-value-intro {
@@ -400,6 +414,10 @@
   .night-audit-value-intro__detail-media {
     max-width: 100px;
     border-radius: 12px;
+  }
+  .night-audit-value-intro__note {
+    font-size: 13px;
+    line-height: 1.6;
   }
 }
 @media (max-width: 360px) {

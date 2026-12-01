@@ -5,6 +5,8 @@ import PlatformOverview from './pages/Platform/PlatformOverview/PlatformOverview
 import AllFeatures from './pages/Platform/AllFeatures/AllFeatures.vue'
 import HouseKeeping from './pages/Platform/HouseKeeping/HouseKeeping.vue'
 import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
+import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
+import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -34,6 +36,16 @@ export default createRouter({
       path: '/features/hotel-night-audit',
       name: 'hotel-night-audit',
       component: NightAudit
+    },
+    {
+      path: '/features/hotel-inventory-procurement',
+      name: 'hotel-inventory-procurement',
+      component: InventoryProcurement
+    },
+    {
+      path: '/features/restaurant-pos',
+      name: 'restaurant-pos',
+      component: RestaurantPOS
     },
 
 
