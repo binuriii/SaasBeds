@@ -10,6 +10,7 @@ import {
 } from './RestaurantPOS.js'
 import RestaurantPosValueIntro from './RestaurantPosValueIntro/RestaurantPosValueIntro.vue'
 import RestaurantPosRoomCharge from './RestaurantPosRoomCharge/RestaurantPosRoomCharge.vue'
+import RestaurantPosFeatures from './RestaurantPosFeatures/RestaurantPosFeatures.vue'
 </script>
 
 <template>
@@ -21,6 +22,8 @@ import RestaurantPosRoomCharge from './RestaurantPosRoomCharge/RestaurantPosRoom
     <RestaurantPosValueIntro/>
 
     <RestaurantPosRoomCharge/>
+
+    <RestaurantPosFeatures/>
 
     <TestimonialsSection />
 

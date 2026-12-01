@@ -1,3 +1,8 @@
+.rcw-section {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
 .rcw {
   --rcw-blue: var(--color-blue-dark, #153c94);
   --rcw-muted: var(--color-text-muted, #6a6f78);
@@ -143,15 +148,17 @@
   border-bottom: 0;
 }
 
+/* Same size as the large figures in the Night Audit cards */
 .rcw-step__num {
   flex-shrink: 0;
   min-width: 2ch;
   color: #252b32;
-  font-size: clamp(20px, 2vw, 30px);
+  font-size: clamp(26px, 2.5vw, 38px);
   font-weight: 500;
   letter-spacing: -0.06em;
 }
 
+/* Same size and line height as the Night Audit card text */
 .rcw-step__text {
   font-size: clamp(12px, 1vw, 15px);
   font-weight: 500;
@@ -571,6 +578,10 @@
     padding-top: 18px;
   }
 
+  .rcw-step__num {
+    font-size: 28px;
+  }
+
   .rcw-scene {
     min-height: 320px;
   }
@@ -598,6 +609,10 @@
   .rcw-pill {
     padding: 0 14px;
     font-size: 12px;
+  }
+
+  .rcw-step__num {
+    font-size: 24px;
   }
 }
 
