@@ -9,6 +9,7 @@ import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
 import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
 import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
 import FoodOrderingSystem from './pages/Platform/FoodOrderingSystem/FoodOrderingSystem.vue'
+import MobileAppForHoteliers from './pages/Platform/MobileAppForHoteliers/MobileAppForHoteliers.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -58,6 +59,11 @@ export default createRouter({
       path: '/features/food-ordering-system',
       name: 'food-ordering-system',
       component: FoodOrderingSystem
+    },
+    {
+      path: '/features/hotel-management-app',
+      name: 'hotel-management-app',
+      component: MobileAppForHoteliers
     },
 
 
