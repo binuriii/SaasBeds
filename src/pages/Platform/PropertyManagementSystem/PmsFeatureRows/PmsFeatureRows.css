@@ -96,7 +96,7 @@
 @media(prefers-reduced-motion:reduce){.pms-bento *, .pms-bento *::before,.pms-bento *::after{animation:none!important;transition:none!important}.pms-bento--animated [data-reveal]{opacity:1;transform:none}}
 
 
-/* Reference refinement â€” only the first five cards. The original full-width
+/* Reference refinement - only the first five cards. The original full-width
    Rooms, extras and amenities card, its layout, and its styles are retained. */
 .pms-bento__grid { --ref-pad: clamp(17px, 2vw, 28px); background: #fff; }
 .pms-bento__grid > :not(.pms-bento__rooms) { border-radius: clamp(24px, 3vw, 38px); padding: var(--ref-pad); box-shadow: 0 4px 18px rgba(0,0,0,.025); }
@@ -285,4 +285,110 @@
   .pms-bento--animated [data-reveal] { opacity: 1; transform: none; }
   .pms-bento__wave, .pms-bento__wave-muted { stroke-dashoffset: 0 !important; }
   .pms-bento__wave-dot { opacity: 1; transform: none; }
+}
+
+
+/* ==================================================
+   LARGER FONT SIZES (cards only)
+   Section heading and lead are untouched.
+   Kept at the very end so it wins over the layers above.
+================================================== */
+
+/* Card titles */
+.pms-bento .pms-bento__info h3,
+.pms-bento .pms-bento__metric h3,
+.pms-bento .pms-bento__report h3 {
+  font-size: clamp(19px, 1.85vw, 26px);
+}
+
+.pms-bento .pms-bento__status h3 {
+  font-size: clamp(18px, 1.65vw, 24px);
+}
+
+.pms-bento .pms-bento__hero h3 {
+  font-size: clamp(31px, 3.3vw, 47px);
+}
+
+.pms-bento .pms-bento__rooms h3 {
+  font-size: clamp(26px, 3vw, 40px);
+}
+
+/* Card paragraphs */
+.pms-bento .pms-bento__card p,
+.pms-bento .pms-bento__hero p {
+  font-size: clamp(14px, 1.15vw, 16px);
+}
+
+.pms-bento .pms-bento__status p {
+  font-size: clamp(13px, 1.05vw, 15px);
+}
+
+.pms-bento .pms-bento__info .pms-bento__group-detail {
+  font-size: 14px;
+}
+
+/* Buttons */
+.pms-bento .pms-bento__cta {
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+
+.pms-bento .pms-bento__hero .pms-bento__cta {
+  font-size: clamp(14px, 1.15vw, 17px);
+}
+
+/* Team line under the hero */
+.pms-bento .pms-bento__team strong {
+  font-size: 14px;
+}
+
+.pms-bento .pms-bento__team small {
+  font-size: 13px;
+}
+
+/* Pills, chips and labels */
+.pms-bento .pms-bento__pill {
+  font-size: 14px;
+}
+
+.pms-bento .pms-bento__chip {
+  font-size: 13px;
+}
+
+.pms-bento .pms-bento__room-chips span {
+  font-size: 13px;
+}
+
+.pms-bento .pms-bento__info-foot > small {
+  font-size: 12px;
+}
+
+/* Stat captions (the big numbers are unchanged) */
+.pms-bento .pms-bento__stat small {
+  font-size: 13px;
+}
+
+.pms-bento .pms-bento__status .pms-bento__stat small {
+  font-size: clamp(14px, 1.4vw, 19px);
+}
+
+.pms-bento .pms-bento__report-foot .pms-bento__stat small {
+  font-size: 13px;
+}
+
+/* Search card footer */
+.pms-bento .pms-bento__macro strong {
+  font-size: clamp(12px, 1.1vw, 15px);
+}
+
+.pms-bento .pms-bento__macro small {
+  font-size: 13px;
+}
+
+/* Guest profiles footer */
+.pms-bento .pms-bento__history small {
+  font-size: 12px;
+}
+
+.pms-bento .pms-bento__history strong {
+  font-size: 14px;
 }
