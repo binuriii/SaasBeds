@@ -9,6 +9,7 @@ import {
   foodOrderingFaq
 } from './FoodOrderingSystem.js'
 import FoodOrderingValueIntro from './FoodOrderingValueIntro/FoodOrderingValueIntro.vue'
+import FoodOrderingFeatureRows from './FoodOrderingFeatureRows/FoodOrderingFeatureRows.vue'
 </script>
 
 <template>
@@ -17,6 +18,8 @@ import FoodOrderingValueIntro from './FoodOrderingValueIntro/FoodOrderingValueIn
     <InnerHero v-bind="hero" />
 
     <FoodOrderingValueIntro/>
+
+    <FoodOrderingFeatureRows/>
 
     <TestimonialsSection />
 
