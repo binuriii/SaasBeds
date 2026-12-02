@@ -30,9 +30,7 @@ const resolveImage = (value) => {
 export const channelValueIntro = {
   title: 'Sell on every channel without losing control',
 
-  // No paragraph was supplied, so the bottom-right note is left empty.
-  // Add text here if you want it shown.
-  note: '',
+  note: 'Manage daily OTA prices in a dedicatedrate table, bulk-update any date range and receive every OTA booking in one register.',
 
   image: resolveImage('ValueIntroMain.jpg'),
 

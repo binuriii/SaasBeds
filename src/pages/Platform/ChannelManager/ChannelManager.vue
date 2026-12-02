@@ -9,6 +9,8 @@ import {
   channelManagerFaq
 } from './ChannelManager.js'
 import ChannelValueIntro from './ChannelValueIntro/ChannelValueIntro.vue'
+import ChannelHowItWorks from './ChannelHowItWorks/ChannelHowItWorks.vue'
+import ChannelFeatureRows from './ChannelFeatureRows/ChannelFeatureRows.vue'
 </script>
 
 <template>
@@ -18,6 +20,10 @@ import ChannelValueIntro from './ChannelValueIntro/ChannelValueIntro.vue'
     <InnerHero v-bind="hero" />
 
     <ChannelValueIntro/>
+
+    <ChannelHowItWorks/>
+
+    <ChannelFeatureRows/>
 
     <TestimonialsSection />
 
