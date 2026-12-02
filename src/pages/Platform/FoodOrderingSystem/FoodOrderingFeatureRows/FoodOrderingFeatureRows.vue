@@ -128,13 +128,6 @@ onBeforeUnmount(() => {
         <!-- 03 SAPPYEATS MARKETPLACE -->
         <article class="fob__card fob__market" data-reveal style="--i: 2">
           <div class="fob-title-row">
-            <span class="fob-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 9h16l-1.2-4.2A1 1 0 0 0 17.8 4H6.2a1 1 0 0 0-1 .8L4 9Z" />
-                <path d="M5 9v10h14V9" />
-                <path d="M10 19v-5h4v5" />
-              </svg>
-            </span>
             <h3>{{ cards.marketplace.title }}</h3>
           </div>
 
@@ -161,12 +154,6 @@ onBeforeUnmount(() => {
         <!-- 04 KITCHEN TICKETS -->
         <article class="fob__card fob__kitchen" data-reveal style="--i: 3">
           <div class="fob-title-row">
-            <span class="fob-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
-                <path d="M9 8h6M9 12h6" />
-              </svg>
-            </span>
             <h3>{{ cards.kitchen.title }}</h3>
           </div>
 
@@ -203,11 +190,6 @@ onBeforeUnmount(() => {
         <!-- 05 SALES REPORTS -->
         <article class="fob__card fob__reports" data-reveal style="--i: 4">
           <div class="fob-title-row">
-            <span class="fob-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-              </svg>
-            </span>
             <h3>{{ cards.reports.title }}</h3>
           </div>
 

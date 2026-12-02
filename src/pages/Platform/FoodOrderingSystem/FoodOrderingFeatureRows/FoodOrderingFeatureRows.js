@@ -45,7 +45,7 @@ export const foodOrderingFeatureRowsIntro = {
    numbers, table numbers, chart values) only fills the mock screens. */
 export const foodOrderingFeatureRowsCards = {
   menu: {
-    title: 'Online menus',
+    title: 'Online Menus',
 
     description:
       'Categories, items and prices managed from the POS.',
@@ -62,7 +62,7 @@ export const foodOrderingFeatureRowsCards = {
   },
 
   website: {
-    title: 'Website orders',
+    title: 'Website Orders',
 
     description:
       'Customers order from your own website.',
@@ -81,7 +81,7 @@ export const foodOrderingFeatureRowsCards = {
   },
 
   marketplace: {
-    title: 'SappyEats marketplace',
+    title: 'SappyEats Marketplace',
 
     description:
       'List your restaurant on the SappyEats food marketplace.',
@@ -99,7 +99,7 @@ export const foodOrderingFeatureRowsCards = {
   },
 
   kitchen: {
-    title: 'Kitchen tickets',
+    title: 'Kitchen Tickets',
 
     description:
       'Online orders print or display in the kitchen like any other order.',
@@ -127,7 +127,7 @@ export const foodOrderingFeatureRowsCards = {
   },
 
   reports: {
-    title: 'Sales reports',
+    title: 'Sales Reports',
 
     description:
       'Online sales sit alongside dine-in sales in your reports.',

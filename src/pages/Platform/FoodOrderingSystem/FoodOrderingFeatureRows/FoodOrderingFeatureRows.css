@@ -7,7 +7,7 @@
   --ink: #161918;
   --muted: #596461;
   --blue: var(--color-blue-dark, #153c94);
-  --lime: #a9c518;
+  --lime: #f3bef0;
   --ease-bento: cubic-bezier(.22, 1, .36, 1);
   --radius: clamp(24px, 3vw, 38px);
   --gap: clamp(16px, 1.6vw, 24px);
