@@ -12,6 +12,7 @@ import FoodOrderingSystem from './pages/Platform/FoodOrderingSystem/FoodOrdering
 import MobileAppForHoteliers from './pages/Platform/MobileAppForHoteliers/MobileAppForHoteliers.vue'
 import ChannelManager from './pages/Platform/ChannelManager/ChannelManager.vue'
 import BookingEngine from './pages/Platform/BookingEngine/BookingEngine.vue'
+import TourOperatorPanel from './assets/Platform/TourOperatorPanel/TourOperatorPanel.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -76,6 +77,11 @@ export default createRouter({
       path: '/features/hotel-booking-engine',
       name: 'hotel-booking-engine',
       component: BookingEngine
+    },
+    {
+      path: '/features/tour-operator-management/',
+      name: 'tour-operator-management',
+      component: TourOperatorPanel
     },
 
 
