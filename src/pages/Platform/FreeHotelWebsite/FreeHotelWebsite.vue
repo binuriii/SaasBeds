@@ -46,9 +46,5 @@ onBeforeUnmount(() => {
     <TestimonialsSection />
     <AppShowcase />
     <FAQ v-bind="websiteFaq" />
-    <section class="section"><div class="container"><aside class="fhw-related" aria-label="Related features">
-      <div><h2>Want a fully custom design?</h2><p>Explore Hotel Website Design, or see how the built-in Booking Engine works.</p><div class="fhw-related-links"><RouterLink v-for="item in related" :key="item.href" :to="item.href">{{ item.label }}</RouterLink></div></div>
-      <a class="fhw-related-cta" :href="hero.primaryHref">Book a demo <span aria-hidden="true">↗</span></a>
-    </aside></div></section>
   </div>
 </template>
