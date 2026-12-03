@@ -77,6 +77,17 @@ onBeforeUnmount(() => {
               </li>
             </ul>
           </div>
+                  <!-- LEFT CONTENT -->
+        <div class="rpv__left rpv-reveal">
+          <div class="rpv__heading">
+            <!-- ...h2, lead and tags unchanged... -->
+          </div>
+
+          <p v-if="valueIntro.builtFor" class="rpv__built">
+            <strong>{{ valueIntro.builtFor.label }}</strong>
+            {{ valueIntro.builtFor.items.join(' · ') }}
+          </p>
+        </div>
         </div>
 
         <!-- MIDDLE: FASTER SERVICE -->

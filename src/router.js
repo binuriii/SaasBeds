@@ -8,8 +8,12 @@ import HouseKeeping from './pages/Platform/HouseKeeping/HouseKeeping.vue'
 import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
 import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
 import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
-import HRM from './pages/Platform/HRM/HRM.vue'
-import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
+import FoodOrderingSystem from './pages/Platform/FoodOrderingSystem/FoodOrderingSystem.vue'
+import MobileAppForHoteliers from './pages/Platform/MobileAppForHoteliers/MobileAppForHoteliers.vue'
+import ChannelManager from './pages/Platform/ChannelManager/ChannelManager.vue'
+import BookingEngine from './pages/Platform/BookingEngine/BookingEngine.vue'
+import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPanel.vue'
+import { tourOperatorFaq } from './pages/Platform/TourOperatorPanel/TourOperatorPanel.js'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -56,16 +60,31 @@ export default createRouter({
       component: RestaurantPOS
     },
     {
-      path: '/features/hotel-hrm-software',
-      alias: '/features/hotel-hrm',
-      name: 'hotel-hrm-software',
-      component: HRM
+      path: '/features/food-ordering-system',
+      name: 'food-ordering-system',
+      component: FoodOrderingSystem
     },
     {
-      path: '/features/hotel-website-builder/',
-      name: 'hotel-website-builder',
-      component: FreeHotelWebsite
+      path: '/features/hotel-management-app',
+      name: 'hotel-management-app',
+      component: MobileAppForHoteliers
     },
+    {
+      path: '/features/hotel-channel-manager',
+      name: 'hotel-channel-manager',
+      component: ChannelManager
+    },
+    {
+      path: '/features/hotel-booking-engine',
+      name: 'hotel-booking-engine',
+      component: BookingEngine
+    },
+    {
+      path: '/features/tour-operator-management/',
+      name: 'tour-operator-management',
+      component: TourOperatorPanel
+    },
+
 
 
 
