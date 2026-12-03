@@ -8,6 +8,8 @@ import HouseKeeping from './pages/Platform/HouseKeeping/HouseKeeping.vue'
 import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
 import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
 import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
+import HRM from './pages/Platform/HRM/HRM.vue'
+import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -52,6 +54,17 @@ export default createRouter({
       path: '/features/restaurant-pos',
       name: 'restaurant-pos',
       component: RestaurantPOS
+    },
+    {
+      path: '/features/hotel-hrm-software',
+      alias: '/features/hotel-hrm',
+      name: 'hotel-hrm-software',
+      component: HRM
+    },
+    {
+      path: '/features/hotel-website-builder/',
+      name: 'hotel-website-builder',
+      component: FreeHotelWebsite
     },
 
 
