@@ -8,6 +8,7 @@ import {
   hero,
   tourOperatorFaq
 } from './TourOperatorPanel.js'
+import TourOperatorValueIntro from './TourOperatorValueIntro/TourOperatorValueIntro.vue'
 </script>
 
 <template>
@@ -15,6 +16,8 @@ import {
   <div class="all-features">
 
     <InnerHero v-bind="hero" />
+
+    <TourOperatorValueIntro/>
 
     <TestimonialsSection />
 
