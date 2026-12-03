@@ -11,6 +11,7 @@ import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
 import FoodOrderingSystem from './pages/Platform/FoodOrderingSystem/FoodOrderingSystem.vue'
 import MobileAppForHoteliers from './pages/Platform/MobileAppForHoteliers/MobileAppForHoteliers.vue'
 import ChannelManager from './pages/Platform/ChannelManager/ChannelManager.vue'
+import BookingEngine from './pages/Platform/BookingEngine/BookingEngine.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -70,6 +71,11 @@ export default createRouter({
       path: '/features/hotel-channel-manager',
       name: 'hotel-channel-manager',
       component: ChannelManager
+    },
+    {
+      path: '/features/hotel-booking-engine',
+      name: 'hotel-booking-engine',
+      component: BookingEngine
     },
 
 
