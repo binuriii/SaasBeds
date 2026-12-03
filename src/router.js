@@ -14,6 +14,8 @@ import ChannelManager from './pages/Platform/ChannelManager/ChannelManager.vue'
 import BookingEngine from './pages/Platform/BookingEngine/BookingEngine.vue'
 import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPanel.vue'
 import { tourOperatorFaq } from './pages/Platform/TourOperatorPanel/TourOperatorPanel.js'
+import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
+import HRM from './pages/Platform/HRM/HRM.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -84,7 +86,16 @@ export default createRouter({
       name: 'tour-operator-management',
       component: TourOperatorPanel
     },
-
+    {
+      path: '/features/hotel-website-builder',
+      name: 'free-hotel-website',
+      component: FreeHotelWebsite
+    },
+    {
+      path: '/features/hotel-hrm-software',
+      name: 'hotel-hrm-software',
+      component: HRM
+    },
 
 
 
