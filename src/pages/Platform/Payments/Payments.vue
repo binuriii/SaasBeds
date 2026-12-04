@@ -16,6 +16,8 @@ import {
 
     <InnerHero v-bind="hero" />
 
+    <PaymentValueIntro/>
+    
     <TestimonialsSection />
 
     <AppShowcase />
