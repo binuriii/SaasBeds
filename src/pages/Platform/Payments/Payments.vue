@@ -8,6 +8,8 @@ import {
   hero,
   paymentsFaq
 } from './Payments.js'
+import PaymentValueIntro from './PaymentValueIntro/PaymentValueIntro.vue'
+import HotelPaymentFeatureRows from './HotelPaymentFeatureRows/HotelPaymentFeatureRows.vue'
 </script>
 
 <template>
@@ -17,6 +19,8 @@ import {
     <InnerHero v-bind="hero" />
 
     <PaymentValueIntro/>
+
+    <HotelPaymentFeatureRows/>
     
     <TestimonialsSection />
 
