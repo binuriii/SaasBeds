@@ -13,7 +13,7 @@ import MobileAppForHoteliers from './pages/Platform/MobileAppForHoteliers/Mobile
 import ChannelManager from './pages/Platform/ChannelManager/ChannelManager.vue'
 import BookingEngine from './pages/Platform/BookingEngine/BookingEngine.vue'
 import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPanel.vue'
-import { tourOperatorFaq } from './pages/Platform/TourOperatorPanel/TourOperatorPanel.js'
+import RateManager from './pages/Platform/RateManager/RateManager.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -83,6 +83,11 @@ export default createRouter({
       path: '/features/tour-operator-management/',
       name: 'tour-operator-management',
       component: TourOperatorPanel
+    },
+    {
+      path: '/features/hotel-rate-management/',
+      name: 'hotel-rate-management',
+      component: RateManager
     },
 
 
