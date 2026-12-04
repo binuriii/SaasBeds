@@ -14,6 +14,7 @@ import ChannelManager from './pages/Platform/ChannelManager/ChannelManager.vue'
 import BookingEngine from './pages/Platform/BookingEngine/BookingEngine.vue'
 import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPanel.vue'
 import RateManager from './pages/Platform/RateManager/RateManager.vue'
+import Payments from './pages/Platform/Payments/Payments.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -88,6 +89,11 @@ export default createRouter({
       path: '/features/hotel-rate-management/',
       name: 'hotel-rate-management',
       component: RateManager
+    },
+    {
+      path: '/features/hotel-payment-gateway',
+      name: 'hotel-payment-gateway',
+      component: Payments
     },
 
 
