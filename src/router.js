@@ -7,6 +7,9 @@ import HouseKeeping from './pages/Platform/HouseKeeping/HouseKeeping.vue'
 import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
 import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
 import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
+import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
+
+import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -68,7 +71,35 @@ export default createRouter({
 
 
 
+    {
+      path: '/resources',
+      name: 'resources-overview',
+      component: ResourcesOverview,
+      meta: {
+        title: 'Hotel Management Resources | SaaSBeds',
+        description:
+          'Guides, articles, customer stories, integrations and help for hotels, resorts and villas using SaaSBeds.',
+        canonical: 'https://saasbeds.com/resources/'
+      }
+    },
 
+    {
+      path: '/customers/',
+      name: 'customer-stories',
+      component: CustomerStories,
+
+      meta: {
+        title: 'SaaSBeds Customer Stories | SaaSBeds',
+
+        description:
+          'How hotels, resorts and villas in Sri Lanka run their properties with SaaSBeds.',
+
+        canonical: 'https://saasbeds.com/customers/',
+
+        robots: 'index, follow'
+      }
+    },
+    
     {
       path: '/:pathMatch(.*)*',
       redirect: '/'
