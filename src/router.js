@@ -18,6 +18,7 @@ import HRM from './pages/Platform/HRM/HRM.vue'
 import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue'
 import RateManager from './pages/Platform/RateManager/RateManager.vue'
 import Payments from './pages/Platform/Payments/Payments.vue'
+import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -115,6 +116,12 @@ export default createRouter({
       path: '/features/hotel-payment-gateway',
       name: 'hotel-payment-gateway',
       component: Payments
+    },
+
+    {
+      path: '/features/hotel-reports-analytics',
+      name: 'hotel-reports-analytics',
+      component: ReportsAnalytics
     },
 
 
