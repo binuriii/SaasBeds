@@ -17,6 +17,7 @@ import { tourOperatorFaq } from './pages/Platform/TourOperatorPanel/TourOperator
 import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
 import HRM from './pages/Platform/HRM/HRM.vue'
 import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue'
+import HotelPBXPhoneSystem from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -103,6 +104,10 @@ export default createRouter({
       name: 'guest-engagement',
       component: GuestEngagement
     },
+    { path: '/features/hotel-pbx-phone-system/',
+       name: 'hotel-pbx-phone-system',
+        component: HotelPBXPhoneSystem
+      },
 
 
 
