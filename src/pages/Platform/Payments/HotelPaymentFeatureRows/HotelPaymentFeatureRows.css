@@ -1,0 +1,285 @@
+/* Hotel payment section only; global typography and container remain untouched. */
+.hpg-bento {
+  --ink: #161918;
+  --muted: #596461;
+  --lime: #e6fa4b;
+  --ease-bento: cubic-bezier(.22, 1, .36, 1);
+  --radius: clamp(24px, 3vw, 38px);
+  --gap: clamp(16px, 1.6vw, 24px);
+
+  color: var(--ink);
+  background: #fff;
+  font-family: var(--font-primary, inherit);
+}
+.hpg-bento *, .hpg-bento *::before, .hpg-bento *::after { box-sizing: border-box; }
+
+/* ---------- Heading ---------- */
+.hpg-bento__head { text-align: center; max-width: 760px; margin: 0 auto clamp(24px, 3.8vw, 44px); }
+.hpg-bento__head h2 { margin: 0 auto var(--space-2, 12px); }
+.hpg-bento__head .lead { max-width: 53ch; margin: 0 auto; color: var(--muted); text-align: center; }
+
+/* ---------- Grid and shared card ---------- */
+.hpg-bento__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+
+.hpg-bento__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.3vw, 34px);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(23, 44, 61, .075), 0 1px 6px rgba(23, 44, 61, .04);
+}
+.hpg-bento__card h3 {
+  margin: 0;
+  font-size: clamp(19px, 1.85vw, 26px);
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -.045em;
+  color: inherit;
+  text-align: left;
+}
+.hpg-bento__card p {
+  margin: 8px 0 0;
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.48;
+  text-align: left;
+}
+
+.hpg-bento__title-row { display: flex; align-items: center; gap: 9px; }
+.hpg-bento__icon { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #edf0ef; color: #2e3f39; }
+.hpg-bento__icon svg { width: 17px; height: 17px; }
+
+.hpg-bento__note { margin-top: auto !important; padding-top: 12px; border-top: 1px solid #eef0ee; font-size: 14px !important; max-width: none !important; }
+
+.hpg-bento__cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  width: fit-content; max-width: 100%;
+  min-height: 42px; padding: 5px 5px 5px 17px;
+  border-radius: 999px; background: #141716; color: #fff;
+  font-size: clamp(13px, 1.05vw, 16px); font-weight: 500; line-height: 1.2; text-decoration: none;
+  transition: background .25s, transform .25s;
+}
+.hpg-bento__cta span { display: grid; place-items: center; flex-shrink: 0; width: 35px; height: 35px; border-radius: 50%; background: #fff; color: #161918; font-size: 19px; }
+.hpg-bento__cta:hover { background: #153c94; color: #fff; transform: translateY(-2px); }
+.hpg-bento__cta:focus-visible { outline: 2px solid #153c94; outline-offset: 3px; }
+
+.hpg-stat { display: flex; align-items: baseline; gap: 6px; margin-top: auto; padding-top: 14px; }
+.hpg-stat strong { font-size: clamp(48px, 5vw, 68px); font-weight: 300; line-height: .95; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+.hpg-stat small { font-size: 13px; line-height: 1.2; color: var(--muted); }
+.hpg-stat--right { justify-content: flex-end; }
+
+/* Tick: a small lime circle with a check */
+.hpg-tick { display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: #1a2610; }
+.hpg-tick svg { width: 62%; height: 62%; }
+.hpg-tick path, .hpg-paid path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* ---------- Card layout ---------- */
+.hpg-bento__hero { grid-column: span 7; min-height: clamp(350px, 33vw, 450px); justify-content: space-between; background: #bfdcda; }
+.hpg-bento__status { grid-column: span 5; min-height: clamp(350px, 33vw, 450px); background: #84cadd; color: #173e50; }
+.hpg-bento__info, .hpg-bento__metric, .hpg-bento__report { grid-column: span 4; min-height: clamp(330px, 30vw, 410px); }
+
+/* ---------- 01 Hero ---------- */
+.hpg-bento__hero-image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; transition: transform .9s var(--ease-bento); }
+.hpg-bento__hero:hover .hpg-bento__hero-image { transform: scale(1.04); }
+.hpg-bento__hero-shade { position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(38, 81, 80, .72), rgba(38, 81, 80, .38) 40%, transparent 70%), linear-gradient(0deg, rgba(28, 66, 63, .36), transparent 28%); }
+.hpg-bento__hero-copy { position: relative; max-width: 56%; }
+.hpg-bento__hero h3 { max-width: 15ch; color: #fff; font-size: clamp(31px, 3.3vw, 47px); font-weight: 400; line-height: 1.11; letter-spacing: -.045em; }
+.hpg-bento__hero p { color: #fff; max-width: 29ch; }
+
+/* Bottom block: receipt sits above the currency row */
+.hpg-bento__hero-bottom { position: relative; margin-top: 20px; }
+.hpg-bento__hero-foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.hpg-bento__team strong, .hpg-bento__team small { display: block; color: #fff; line-height: 1.25; }
+.hpg-bento__team strong { font-size: 14px; font-weight: 500; }
+.hpg-bento__team small { margin-top: 3px; font-size: 13px; opacity: .85; }
+
+.hpg-receipt {
+  position: relative;
+  z-index: 1;
+  width: min(260px, 100%);
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .96);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+}
+.hpg-receipt__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hpg-receipt__ref { font-size: 12px; color: var(--muted); }
+.hpg-paid { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: var(--lime); color: #1a2610; font-size: 12px; font-weight: 600; }
+.hpg-paid svg { width: 12px; height: 12px; }
+.hpg-amt { position: relative; height: 1.3em; margin-top: 12px; font-size: clamp(21px, 2.1vw, 28px); font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.hpg-amt span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.hpg-amt span:nth-child(2) { opacity: 0; }
+
+/* ---------- 02 Outstanding balances ---------- */
+.hpg-bento__status p { color: #245363; }
+.hpg-owe { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hpg-owe__row { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .55); }
+.hpg-owe__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.hpg-owe__who { display: block; font-size: 15px; font-weight: 500; color: #173e50; }
+.hpg-owe__ref { display: block; margin-top: 2px; font-size: 12px; color: #26576a; }
+.hpg-owe__amt { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; color: #173e50; }
+.hpg-owe__bar { height: 8px; margin-top: 10px; overflow: hidden; border-radius: 999px; background: rgba(23, 62, 80, .16); }
+.hpg-owe__bar i { display: block; width: var(--paid); height: 100%; border-radius: inherit; background: var(--lime); transform-origin: left center; }
+.hpg-owe__paid { display: block; margin-top: 6px; font-size: 12px; color: #26576a; }
+.hpg-bento__status .hpg-stat strong { color: #fff; }
+.hpg-bento__status .hpg-stat small { color: #214d60; font-size: 14px; }
+
+/* ---------- 03 Refunds ---------- */
+.hpg-flow { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+.hpg-flow__node { flex-shrink: 0; padding: 8px 14px; border-radius: 999px; background: #f1f3f2; font-size: 13px; font-weight: 500; }
+.hpg-flow__node--to { background: #151918; color: #fff; }
+.hpg-flow__line { position: relative; flex: 1; min-width: 40px; height: 2px; background: repeating-linear-gradient(90deg, #cfd6d3 0 6px, transparent 6px 11px); }
+.hpg-flow__coin {
+  position: absolute; z-index: 1; top: 50%; left: 100%;
+  transform: translate(-100%, -50%);
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--lime); color: #1a2610;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+}
+.hpg-status { display: inline-grid; align-self: flex-start; margin-top: 20px; }
+.hpg-status span { grid-area: 1 / 1; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.hpg-status__a { background: #f1f3f2; color: var(--muted); opacity: 0; }
+.hpg-status__b { background: var(--lime); color: #1a2610; }
+
+/* ---------- 03 Online payments (inside the Refunds card, horizontal steps) ---------- */
+.hpg-online { margin: 22px 0 18px; padding-top: 18px; border-top: 1px solid #eef0ee; }
+.hpg-online h4 { margin: 0; font-size: clamp(17px, 1.5vw, 21px); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; text-align: left; }
+.hpg-online p { margin-top: 6px; }
+.hpg-steps { display: flex; align-items: flex-start; width: 100%; margin: 18px 0 0; padding: 0; list-style: none; }
+.hpg-step { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 5px; width: 78px; text-align: center; }
+.hpg-step__dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #153c94; color: #fff; font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 2px #153c94; }
+.hpg-step__label { font-size: 12px; font-weight: 500; line-height: 1.25; }
+.hpg-step__sub { font-size: 11px; line-height: 1.25; color: var(--muted); }
+.hpg-steps__line { position: relative; flex: 1; min-width: 12px; height: 2px; margin-top: 15px; overflow: hidden; border-radius: 2px; background: #c3d1e6; }
+.hpg-steps__line i { position: absolute; inset: 0; background: #153c94; transform-origin: left center; }
+
+/* ---------- 04 Bank details and taxes ---------- */
+.hpg-setup { display: grid; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hpg-setup__row { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 6px 10px; align-items: center; }
+.hpg-setup__label { grid-column: 1 / -1; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.hpg-setup__field { display: flex; align-items: center; min-height: 42px; padding: 10px 13px; overflow: hidden; border: 1px solid #e8ecea; border-radius: 12px; background: #f3f5f4; font-size: 14px; }
+.hpg-setup__field span { display: block; white-space: nowrap; }
+.hpg-setup__tick { width: 28px; height: 28px; }
+.hpg-where { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid #eef0ee; }
+.hpg-where small { font-size: 13px; color: var(--muted); }
+.hpg-where strong { font-size: 14px; font-weight: 500; }
+
+/* ---------- 05 Reports ---------- */
+.hpg-rep { display: grid; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.hpg-rep__row { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 8px 10px; align-items: center; }
+.hpg-rep__name { font-size: 14px; font-weight: 500; }
+.hpg-rep__tick { width: 24px; height: 24px; }
+.hpg-rep__bar { position: relative; grid-column: 1 / -1; height: 9px; overflow: hidden; border-radius: 999px; background: #f0f1f0; }
+.hpg-rep__bar i { position: absolute; inset: 0 auto 0 0; width: var(--level); border-radius: inherit; background: linear-gradient(90deg, #acfbb1, #a9c518); transform-origin: left center; overflow: hidden; }
+.hpg-rep__bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%); transform: translateX(-120%); }
+
+/* ==================================================
+   ANIMATION (only when motion is allowed, and only while in view)
+   Without --animated every element simply shows its finished state.
+================================================== */
+
+.hpg-bento--animated [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .65s var(--ease-bento), transform .8s var(--ease-bento); transition-delay: calc(var(--i, 0) * 75ms); }
+.hpg-bento--animated [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* 01 — receipt rises in, check draws, amount swaps between currencies */
+.hpg-bento--animated .is-in-view .hpg-receipt { animation: hpgReceiptIn .8s var(--ease-bento) .3s both; }
+.hpg-bento--animated .is-in-view .hpg-paid { animation: hpgPop .5s var(--ease-bento) .9s both; }
+.hpg-bento--animated .is-in-view .hpg-paid path { animation: hpgDraw .5s ease 1.1s both; }
+.hpg-bento--animated .is-in-view .hpg-amt span:nth-child(1) { animation: hpgSwapA 6s ease-in-out 1.6s infinite both; }
+.hpg-bento--animated .is-in-view .hpg-amt span:nth-child(2) { animation: hpgSwapB 6s ease-in-out 1.6s infinite both; }
+.hpg-bento--animated .is-in-view .hpg-bento__hero-copy,
+.hpg-bento--animated .is-in-view .hpg-bento__hero-foot { animation: hpgContentIn .85s var(--ease-bento) .16s both; }
+
+/* 02 — rows slide in, paid bar fills */
+.hpg-bento--animated .is-in-view .hpg-owe__row { animation: hpgContentIn .7s var(--ease-bento) both; animation-delay: calc(.25s + var(--n) * .15s); }
+.hpg-bento--animated .is-in-view .hpg-owe__bar i { animation: hpgFill 1.1s var(--ease-bento) both; animation-delay: calc(.6s + var(--n) * .2s); }
+.hpg-bento--animated .is-in-view .hpg-bento__status .hpg-stat { animation: hpgContentIn .75s var(--ease-bento) .9s both; }
+
+/* 03 — the refund travels back to the guest, the status flips, then the online steps light up in order */
+.hpg-bento--animated .is-in-view .hpg-flow__coin { animation: hpgCoin 1.5s var(--ease-bento) .5s both; }
+.hpg-bento--animated .is-in-view .hpg-flow__line { animation: hpgLineGlow 1.5s ease .5s both; }
+.hpg-bento--animated .is-in-view .hpg-status__a { animation: hpgStatusOut .4s ease 2.1s both; }
+.hpg-bento--animated .is-in-view .hpg-status__b { animation: hpgStatusIn .5s var(--ease-bento) 2.1s both; }
+.hpg-bento--animated .is-in-view .hpg-step__dot { animation: hpgDot .7s var(--ease-bento) both; animation-delay: calc(2.5s + var(--n) * .7s); }
+.hpg-bento--animated .is-in-view .hpg-steps__line i { animation: hpgFill .5s ease both; animation-delay: calc(2.7s + var(--n) * .7s); }
+.hpg-bento--animated .is-in-view .hpg-step__label,
+.hpg-bento--animated .is-in-view .hpg-step__sub { animation: hpgContentIn .6s var(--ease-bento) both; animation-delay: calc(2.5s + var(--n) * .7s); }
+
+/* 04 — fields type in, then the tick pops */
+.hpg-bento--animated .is-in-view .hpg-setup__field span { animation: hpgType 1s steps(18) both; animation-delay: calc(.4s + var(--n) * .9s); }
+.hpg-bento--animated .is-in-view .hpg-setup__tick { animation: hpgPop .5s var(--ease-bento) both; animation-delay: calc(1.4s + var(--n) * .9s); }
+.hpg-bento--animated .is-in-view .hpg-setup__tick path { animation: hpgDraw .4s ease both; animation-delay: calc(1.55s + var(--n) * .9s); }
+.hpg-bento--animated .is-in-view .hpg-where { animation: hpgContentIn .7s var(--ease-bento) 2.4s both; }
+
+/* 05 — each report fills, shimmers, then gets a tick */
+.hpg-bento--animated .is-in-view .hpg-rep__bar i { animation: hpgFill 1s var(--ease-bento) both; animation-delay: calc(.35s + var(--n) * .35s); }
+.hpg-bento--animated .is-in-view .hpg-rep__bar i::after { animation: hpgShimmer .9s ease both; animation-delay: calc(1.1s + var(--n) * .35s); }
+.hpg-bento--animated .is-in-view .hpg-rep__tick { animation: hpgPop .5s var(--ease-bento) both; animation-delay: calc(1.3s + var(--n) * .35s); }
+.hpg-bento--animated .is-in-view .hpg-rep__tick path { animation: hpgDraw .4s ease both; animation-delay: calc(1.45s + var(--n) * .35s); }
+.hpg-bento--animated .is-in-view .hpg-bento__report .hpg-stat { animation: hpgContentIn .75s var(--ease-bento) 1.6s both; }
+
+@keyframes hpgContentIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes hpgReceiptIn { from { opacity: 0; transform: translateY(14px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes hpgPop { from { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes hpgDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hpgFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hpgShimmer { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+@keyframes hpgType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hpgSwapA { 0%, 42% { opacity: 1; transform: none; } 50%, 92% { opacity: 0; transform: translateY(-8px); } 100% { opacity: 1; transform: none; } }
+@keyframes hpgSwapB { 0%, 42% { opacity: 0; transform: translateY(8px); } 50%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(8px); } }
+@keyframes hpgCoin { from { left: 0; transform: translate(0, -50%); } to { left: 100%; transform: translate(-100%, -50%); } }
+@keyframes hpgLineGlow { from { background: repeating-linear-gradient(90deg, #cfd6d3 0 6px, transparent 6px 11px); } to { background: repeating-linear-gradient(90deg, #a9c518 0 6px, transparent 6px 11px); } }
+@keyframes hpgStatusOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
+@keyframes hpgStatusIn { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes hpgDot {
+  from { background: #fff; color: #153c94; box-shadow: inset 0 0 0 2px #c3d1e6; transform: scale(.9); }
+  60% { transform: scale(1.14); }
+  to { background: #153c94; color: #fff; box-shadow: inset 0 0 0 2px #153c94; transform: scale(1); }
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 950px) {
+  .hpg-bento__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hpg-bento__hero { grid-column: span 6; min-height: 380px; }
+  .hpg-bento__status, .hpg-bento__info, .hpg-bento__metric, .hpg-bento__report { grid-column: span 3; min-height: 340px; }
+  .hpg-bento__hero-copy { max-width: 60%; }
+  .hpg-bento__card { padding: 22px; }
+}
+
+@media (max-width: 700px) {
+  .hpg-bento__grid { grid-template-columns: 1fr; gap: 14px; }
+  .hpg-bento__grid > .hpg-bento__card { grid-column: 1; min-height: 0; }
+  .hpg-bento__hero { min-height: 360px; }
+  .hpg-bento__hero-copy { max-width: 70%; }
+  .hpg-bento__status, .hpg-bento__info, .hpg-bento__metric, .hpg-bento__report { min-height: 300px; }
+}
+
+@media (max-width: 560px) {
+  .hpg-bento__hero-copy { max-width: 100%; }
+  .hpg-bento__hero { justify-content: space-between; }
+}
+
+@media (max-width: 440px) {
+  .hpg-bento__card { padding: 20px; }
+  .hpg-flow__node { padding: 7px 10px; }
+  .hpg-step { width: 70px; }
+  .hpg-step__label { font-size: 11px; }
+  .hpg-step__sub { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hpg-bento *, .hpg-bento *::before, .hpg-bento *::after { animation: none !important; transition: none !important; }
+  .hpg-bento--animated [data-reveal] { opacity: 1; transform: none; }
+}

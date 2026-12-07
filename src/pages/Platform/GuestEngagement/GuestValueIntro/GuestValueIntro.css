@@ -1,0 +1,208 @@
+/* Website Value Intro — editorial two-card layout.
+   H2, H3, .lead and font family remain inherited from the existing site. */
+.ge-intro.gei-editorial {
+  width: 100%; min-width: 0; color: #101010;
+  font-family: var(--font-primary, inherit);
+  --gei-gap: clamp(16px, 2vw, 30px);
+  --gei-radius: clamp(24px, 2.3vw, 34px);
+  --gei-pad: clamp(20px, 2.2vw, 30px);
+  --gei-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.gei-editorial *, .gei-editorial *::before, .gei-editorial *::after { box-sizing: border-box; }
+.gei-editorial .gei-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch; gap: var(--gei-gap);
+  background: #edf2ec; border-radius: calc(var(--gei-radius) + 8px);
+  padding: clamp(10px, 1.4vw, 20px);
+}
+.gei-editorial .gei-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; min-width: 0;
+  min-height: clamp(510px, 46vw, 675px);
+  border-radius: var(--gei-radius); padding: var(--gei-pad);
+}
+.gei-editorial .gei-theme { background: #fff; color: #101010; }
+.gei-editorial .gei-collage {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 28px); align-items: stretch;
+}
+.gei-editorial .gei-collage-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 24px; min-width: 0; }
+.gei-editorial .gei-collage-copy .lead { margin: 0; text-align: left; }
+.gei-editorial .gei-photo { position: relative; margin: 0; overflow: hidden; background: #dce3d6; }
+.gei-editorial .gei-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--gei-ease); }
+.gei-editorial .gei-photo--small { width: 76%; aspect-ratio: 1.18; border-radius: clamp(14px, 1.7vw, 22px); }
+.gei-editorial .gei-photo--small img { object-position: center 70%; }
+.gei-editorial .gei-photo--large { min-height: clamp(235px, 25vw, 360px); border-radius: clamp(18px, 2vw, 27px); }
+.gei-editorial .gei-photo--large img { position: absolute; inset: 0; object-position: 52% center; }
+.gei-editorial .gei-card:hover .gei-photo img { transform: scale(1.045); }
+.gei-editorial .gei-copy { margin-top: auto; padding-top: clamp(35px, 6vw, 92px); }
+.gei-editorial .gei-label {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  border: 1px solid #10101026; border-radius: 999px; padding: 6px 12px;
+  font-size: clamp(11px, .95vw, 14px); font-weight: 500; line-height: 1.3;
+}
+.gei-editorial .gei-copy h2 { max-width: 17ch; text-align: left; margin: var(--space-2, 16px) 0 0; }
+.gei-editorial .gei-theme-note, .gei-editorial .gei-book-content > p {
+  margin: 0; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.55; color: inherit; text-align: left;
+}
+.gei-editorial .gei-theme-note { margin-top: 10px; opacity: .85; }
+
+/* Right card: editorial circular slideshow and independent resort cutout. */
+.gei-editorial .gei-book {
+  background:
+    radial-gradient(ellipse at 85% 30%, #a2b9c7 0%, transparent 55%),
+    linear-gradient(120deg, #30495e 0%, #567487 57%, #91aeba 100%);
+  color: #fff;
+}
+.gei-editorial .gei-resort-scene {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 0;
+  width: 72%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+}
+.gei-editorial .gei-resort-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(0 14px 24px rgba(33,25,16,.15));
+  transform-origin: right bottom;
+  transition: transform 900ms var(--gei-ease);
+}
+.gei-editorial .gei-book:hover .gei-resort-image {
+  transform: scale(1.035);
+}
+.gei-editorial .gei-book-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 26px; position: relative; z-index: 1; }
+.gei-editorial .gei-book-top { width: 54%; }
+.gei-editorial .gei-book .gei-label { border-color: #ffffff9c; color: #fff; }
+.gei-editorial .gei-book h3 { margin: var(--space-2,16px) 0 0; color: inherit; text-align: left; max-width: 17ch; }
+.gei-editorial .gei-book-content > p { max-width: 34ch; width: 58%; }
+.gei-editorial .gei-book-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 100%; }
+.gei-editorial .gei-icon { display: grid; place-items: center; width: clamp(48px,5vw,70px); aspect-ratio: 1; border-radius: 50%; background: #101010; color: #fff; }
+.gei-editorial .gei-icon svg { width: 46%; height: 46%; }
+.gei-editorial .gei-pills { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 6px; }
+.gei-editorial .gei-pills li { border-radius: 999px; background: #ffffff21; border: 1px solid #ffffff55; padding: 7px 10px; font-size: clamp(11px,.95vw,14px); font-weight: 500; color: #fff; }
+
+/* Motion: replay each time the cards enter the viewport; no additional libraries. */
+.gei-editorial.ge--animated .gei-card:not(.is-visible) .gei-photo img { transform: scale(1.12); }
+.gei-editorial.ge--animated .gei-card.is-visible .gei-photo img { animation: gei-image-reveal 1.25s var(--gei-ease) both; }
+.gei-editorial.ge--animated .gei-card.is-visible .gei-photo--small img { animation-delay: .16s; }
+.gei-editorial.ge--animated .gei-card.is-visible .gei-copy, .gei-editorial.ge--animated .gei-card.is-visible .gei-book-content { animation: gei-copy-in .85s var(--gei-ease) .15s both; }
+@keyframes gei-image-reveal { from { transform: scale(1.12); opacity: .65; } to { transform: scale(1); opacity: 1; } }
+/* Animate the artwork wrapper so hover zoom remains independent. */
+.gei-editorial.ge--animated .gei-book:not(.is-visible) .gei-resort-scene {
+  opacity: 0;
+  transform: translate(38px, 22px);
+}
+.gei-editorial.ge--animated .gei-book.is-visible .gei-resort-scene {
+  animation: gei-resort-reveal 1.6s var(--gei-ease) .12s both;
+}
+@keyframes gei-resort-reveal {
+  from { opacity: 0; transform: translate(38px, 22px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes gei-copy-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1050px) {
+  .gei-editorial .gei-card { min-height: 510px; }
+  .gei-editorial .gei-collage { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .gei-editorial .gei-photo--large { min-height: 225px; }
+}
+@media (max-width: 760px) {
+  .gei-editorial .gei-grid { grid-template-columns: 1fr; }
+  .gei-editorial .gei-card { min-height: 480px; }
+  .gei-editorial .gei-photo--large { min-height: clamp(200px, 48vw, 340px); }
+  .gei-editorial .gei-copy { padding-top: 35px; }
+  .gei-editorial .gei-resort-scene { width: 72%; height: auto; right: 0; }
+}
+@media (max-width: 400px) {
+  .gei-editorial .gei-grid { padding: 7px; }
+  .gei-editorial .gei-card { padding: 18px; min-height: 445px; }
+  .gei-editorial .gei-collage { grid-template-columns: 1fr; gap: 16px; }
+  .gei-editorial .gei-collage-copy { display: grid; grid-template-columns: minmax(0,1fr) 72px; align-items: center; gap: 10px; }
+  .gei-editorial .gei-photo--small { width: 100%; }
+  .gei-editorial .gei-photo--large { min-height: 190px; }
+  .gei-editorial .gei-book-top { width: 60%; }
+  .gei-editorial .gei-book-content > p { width: 65%; }
+  .gei-editorial .gei-resort-scene { width: 76%; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gei-editorial *, .gei-editorial *::before, .gei-editorial *::after { animation: none !important; transition: none !important; }
+  .gei-editorial.ge--animated .gei-card:not(.is-visible) .gei-photo img { transform: none; }
+  .gei-editorial.ge--animated .gei-book:not(.is-visible) .gei-resort-scene { opacity: 1; transform: none; }
+}
+
+
+/* Decorative arc, like the Free Hotel Website reference. */
+.gei-editorial .gei-book::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  width: 145%; height: 72%;
+  top: -16%; left: -27%;
+  background: #ffffff0c;
+  border: 1px solid #ffffff12;
+  border-radius: 48%;
+  transform: rotate(27deg);
+  pointer-events: none;
+}
+/* Explicitly reset all four insets. The old inset:0 caused the left alignment. */
+.gei-editorial .gei-book > .gei-return-photo {
+  position: absolute;
+  inset: auto;
+  left: auto;
+  bottom: auto;
+  top: 0;
+  right: -11%;
+  width: 60%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transform: translateY(-44%);
+  z-index: -1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: clamp(5px, .6vw, 9px) solid #ffffff30;
+  background: #7895a3;
+  box-shadow: 0 15px 45px #20344718;
+  pointer-events: none;
+}
+.gei-editorial .gei-return-photo::after { content: none; }
+.gei-editorial .gei-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity .95s var(--gei-ease);
+}
+.gei-editorial .gei-slide.is-active { opacity: 1; }
+.gei-editorial .gei-return-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  object-position: center; filter: none;
+}
+.gei-editorial.ge--animated .gei-book.is-visible .gei-slide.is-active img {
+  animation: gei-slide-pan 4.8s ease-out both;
+}
+@keyframes gei-slide-pan { from {transform:scale(1.015)} to {transform:scale(1.09) translate(-.6%,.5%)} }
+.gei-editorial .gei-pills li { padding:0; overflow:hidden; background:#30495e80; transition:background .4s,color .4s,border-color .4s; }
+.gei-editorial .gei-pills button { display:block; border:0; background:none; color:inherit; font:inherit; padding:7px 10px; cursor:pointer; }
+.gei-editorial .gei-pills li.is-active { background:#fff; color:#30495e; border-color:#fff; }
+.gei-editorial .gei-pills button:focus-visible { outline:2px solid #153c94; outline-offset:-3px; border-radius:99px; }
+.gei-editorial .gei-pause { position:absolute; top:var(--gei-pad); right:var(--gei-pad); z-index:3; display:grid; place-items:center; width:34px; height:34px; border:1px solid #ffffff70; border-radius:50%; background:#30495eaa; color:#fff; cursor:pointer; }
+.gei-editorial .gei-pause svg { width:17px; height:17px; }
+.gei-editorial .gei-pause:focus-visible { outline:2px solid white; outline-offset:3px; }
+.gei-editorial .gei-book-top, .gei-editorial .gei-book-content > p { text-shadow: 0 1px 8px #142c4140; }
+.gei-editorial.ge--paused .gei-slide, .gei-editorial.ge--paused .gei-pills li { transition:none; }
+.gei-editorial.ge--paused .gei-resort-scene { opacity:1; transform:none; }
+@media(max-width:760px) {
+  .gei-editorial .gei-book > .gei-return-photo {width:57%;right:-12%;transform:translateY(-43%);}
+}
+@media(max-width:400px) {
+  .gei-editorial .gei-book > .gei-return-photo {width:53%;right:-15%;transform:translateY(-42%);}
+  .gei-editorial .gei-book-content > p {width:72%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .gei-editorial .gei-slide {transition:none !important;}
+}

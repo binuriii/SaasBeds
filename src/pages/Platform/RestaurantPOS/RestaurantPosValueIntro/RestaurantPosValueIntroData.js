@@ -52,7 +52,17 @@ export const valueIntro = {
     'Room charges to folio',
     'Faster service',
     'Stock under control'
-  ]
+  ],
+
+  builtFor: {
+    label: 'Built for:',
+    items: [
+      'hotel restaurants',
+      'resorts',
+      'stand-alone restaurants and cafés',
+      'multi-outlet groups'
+    ]
+  }
 }
 
 export const portrait = {

@@ -1,0 +1,801 @@
+.tof-section {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.tof {
+  --tof-black: var(--color-black, #101010);
+  --tof-muted: var(--color-text-muted, #6a6f78);
+  --tof-blue: var(--color-blue-dark, #153c94);
+  --tof-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --tof-radius-lg: 34px;
+
+  width: 100%;
+  color: var(--tof-black);
+  font-family: var(--font-primary);
+}
+
+.tof *,
+.tof *::before,
+.tof *::after {
+  box-sizing: border-box;
+}
+
+.tof ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tof__head {text-align:center;max-width:760px;margin:0 auto clamp(24px,3.8vw,44px)}
+.tof__head h2 {margin:0 auto var(--space-2,12px)}
+.tof__head .lead {max-width:53ch;margin:0 auto;color:var(--muted);text-align:center}
+
+.tof__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 26px);
+}
+
+.tof__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 38px);
+  background: #ffffff;
+  border-radius: var(--tof-radius-lg);
+  box-shadow:
+    0 1px 0 rgba(16, 16, 16, 0.04),
+    0 18px 40px rgba(16, 16, 16, 0.05);
+}
+
+.tof__card h3 {
+  margin: 0;
+}
+
+.tof__card p {
+  margin: var(--space-1) 0 0;
+  color: var(--tof-muted);
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.5;
+}
+
+.tof__card-top {
+  position: relative;
+  z-index: 2;
+}
+
+.tof__mini {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(16, 16, 16, 0.55);
+}
+
+.tof__caption {
+  margin-top: 12px;
+  color: var(--tof-muted);
+  font-size: 13px;
+}
+
+/* ==================================================
+   01 — OPERATOR PROFILES (HERO)
+================================================== */
+
+.tof__card--hero {
+  grid-column: span 7;
+  min-height: 460px; /* taller card = less of the photo cropped */
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 24px;
+  background: linear-gradient(135deg, #17323a 0%, #2a5560 100%);
+}
+
+.tof__hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.tof__hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center; /* try 15%, 35%, or "right center" */
+  user-select: none;
+}
+
+/* Hover zoom removed so the photo is never cropped further */
+
+.tof__hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(119, 173, 227, 0.55) 0%,
+    rgba(42, 163, 163, 0.28) 35%,
+    rgba(100, 186, 233, 0) 70%
+  );
+}
+
+.tof__hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.tof__hero-content h3 {
+  max-width: 12ch;
+  color: #080808;
+  text-align: left;
+  overflow-wrap: normal;
+}
+
+.tof__hero-content p {
+  max-width: 34ch;
+  color: rgba(15, 14, 14, 0.92);
+  text-align: left;
+}
+
+.tof__card--hero .tof__mini {
+  color: rgba(23, 22, 22, 0.85);
+}
+
+.tof__hero-meta {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.tof__hero-meta strong,
+.tof__hero-meta small {
+  display: block;
+}
+
+.tof__hero-meta strong {
+  color: #080808;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.tof__hero-meta small {
+  color: rgba(12, 12, 12, 0.8);
+  font-size: 13px;
+}
+
+.tof__hero-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.tof-profile {
+  width: 100%;
+  max-width: 330px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--tof-black);
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(16, 16, 16, 0.16);
+}
+
+.tof-profile__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tof-profile__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  background: #d6ea44;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tof-profile__id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.tof-profile__id strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tof-profile__id small {
+  overflow: hidden;
+  color: var(--tof-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tof-profile__rows {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f3;
+}
+
+.tof-profile__rows div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tof-profile__rows small {
+  color: var(--tof-muted);
+  font-size: 13px;
+}
+
+.tof-profile__rows strong {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.tof-profile__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 5px 12px;
+  background: #e5f6e3;
+  color: #2f6b3d;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tof-profile__status i {
+  width: 7px;
+  height: 7px;
+  background: #2f6b3d;
+  border-radius: 50%;
+}
+
+/* ==================================================
+   02 — BOOKING VIEW
+================================================== */
+
+.tof__card--status {
+  grid-column: span 5;
+  min-height: 460px; /* matches the hero so the row lines up */
+  background: #abe879;
+}
+
+.tof__card--status h3 {
+  max-width: 10ch;
+}
+
+.tof__card--status p {
+  max-width: 34ch;
+}
+
+.tof-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.tof-list__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+}
+
+.tof-list__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.tof-list__info strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tof-list__info small {
+  color: var(--tof-muted);
+  font-size: 13px;
+}
+
+.tof-list__amount {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tof-list__arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: #101010;
+  color: #ffffff;
+  border-radius: 50%;
+}
+
+.tof-list__arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tof-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tof-totals div {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+}
+
+.tof-totals small,
+.tof-totals strong {
+  display: block;
+}
+
+.tof-totals small {
+  color: #26576a;
+  font-size: 13px;
+}
+
+.tof-totals strong {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tof__status-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.tof__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #bbf1f7;
+  color: #101010;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tof__big-number {
+  text-align: right;
+}
+
+.tof__big-number strong {
+  display: block;
+  font-size: clamp(42px, 4.2vw, 64px);
+  line-height: 1;
+  font-weight: 400;
+  color: #0a141d;
+}
+
+.tof__big-number small {
+  display: block;
+  font-size: 18px;
+  color: #151617;
+}
+
+/* ==================================================
+   03 — TOUR OPERATOR REPORT
+================================================== */
+
+.tof__card--report {
+  grid-column: span 6;
+  min-height: 338px;
+}
+
+.tof-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.tof-tools__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tof-tools__filters li {
+  padding: 7px 14px;
+  background: #f2f4f7;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tof-tools__export {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  background: #101010;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tof-tools__export svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tof-table {
+  margin-top: 14px;
+  padding: 4px 16px;
+  background: #f5f7f8;
+  border-radius: 16px;
+}
+
+.tof-table__row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e6ebea;
+  font-variant-numeric: tabular-nums;
+}
+
+.tof-table__row:last-child {
+  border-bottom: 0;
+}
+
+.tof-table__row strong {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tof-table__row strong i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  background: #f5bff7;
+  border-radius: 50%;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.tof-table__row span {
+  font-size: 14px;
+}
+
+.tof-table__row--head {
+  padding-block: 12px;
+}
+
+.tof-table__row--head span {
+  color: var(--tof-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==================================================
+   04 — BOOKINGS BY SOURCE
+================================================== */
+
+.tof__card--source {
+  grid-column: span 6;
+  min-height: 338px;
+}
+
+.tof-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 22px;
+}
+
+.tof-legend li {
+  padding-top: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.tof-legend i {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.tof-bar--direct {
+  background: var(--tof-blue);
+  color: #ffffff;
+}
+
+.tof-bar--ota {
+  background: #f7e1f6;
+  color: #101010;
+}
+
+.tof-bar--tour {
+  background: #f1f99c;
+  color: #101010;
+}
+
+.tof-cal {
+  margin-top: 14px;
+  padding: 6px 14px;
+  background: #f5f7f8;
+  border-radius: 16px;
+}
+
+.tof-cal__row {
+  display: grid;
+  grid-template-columns: 40px repeat(7, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e6ebea;
+}
+
+.tof-cal__row:last-child {
+  border-bottom: 0;
+}
+
+.tof-cal__row--head span {
+  color: var(--tof-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tof-cal__room {
+  grid-row: 1;
+  grid-column: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tof-cal__bar {
+  grid-row: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  overflow: hidden;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+
+/* ==================================================
+   MOTION (starts when a card enters the viewport)
+================================================== */
+
+.tof--animated .is-in-view .tof-list__row,
+.tof--animated .is-in-view .tof-table__row:not(.tof-table__row--head) {
+  animation: tofRowIn 700ms var(--tof-ease) both;
+  animation-delay: calc(200ms + var(--n, 0) * 120ms);
+}
+
+.tof--animated .is-in-view .tof-cal__bar {
+  animation: tofBarIn 800ms var(--tof-ease) both;
+  animation-delay: calc(250ms + var(--n, 0) * 160ms);
+}
+
+.tof--animated .is-in-view .tof-profile {
+  animation: tofRowIn 800ms var(--tof-ease) 250ms both;
+}
+
+@keyframes tofRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tofBarIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 1100px) {
+  .tof-table__row {
+    gap: 6px;
+  }
+
+  .tof-table__row span {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tof__card--hero {
+    grid-column: span 12;
+    min-height: 460px;
+  }
+
+  .tof__card--status,
+  .tof__card--report,
+  .tof__card--source {
+    grid-column: span 12;
+  }
+
+  .tof__card--status {
+    min-height: 372px;
+  }
+}
+
+@media (max-width: 700px) {
+  .tof__card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tof__head {
+    margin-bottom: 28px;
+  }
+
+  .tof__grid {
+    gap: 18px;
+  }
+
+  .tof__card {
+    border-radius: 24px;
+  }
+
+  .tof__card--hero {
+    grid-template-columns: 1fr;
+    min-height: 480px;
+    gap: 16px;
+  }
+
+  .tof__hero-image img {
+    object-position: 70% center; /* shift toward the subject */
+  }
+
+  .tof__card--status {
+    min-height: 350px;
+  }
+
+  .tof__card--report,
+  .tof__card--source {
+    min-height: 320px;
+  }
+
+  /* Light overlay: a little tint at the top (behind the text), clear below */
+  .tof__hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 20, 35, 0.45) 0%,
+      rgba(8, 20, 35, 0.15) 60%,
+      rgba(8, 20, 35, 0) 100%
+    );
+  }
+
+  .tof__hero-visual {
+    justify-content: flex-start;
+  }
+
+  .tof-table__row {
+    grid-template-columns:
+      minmax(0, 1.4fr)
+      repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .tof-table__row span,
+  .tof-table__row strong {
+    font-size: 12px;
+  }
+
+  .tof-table__row--head span {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (max-width: 480px) {
+  .tof-table__row strong i {
+    display: none;
+  }
+
+  .tof-cal__row {
+    grid-template-columns: 30px repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .tof-cal__bar {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .tof__card {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tof *,
+  .tof *::before,
+  .tof *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
