@@ -1,5 +1,5 @@
 // Put images in assets/HotelPaymentGateway/ (path is relative to THIS file).
-// Names (any extension, any case): HpgFeatureHero, HpgFeatureOnline
+// Names (any extension, any case): HpgFeatureHero
 const local = import.meta.glob(
   '../../../../assets/Platform/Payments/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' }
@@ -74,7 +74,7 @@ export const hpgRefunds = {
   note: 'Every refund stays tied to its booking and shows in the Refund report.'
 }
 
-// 04 — Bank details and taxes
+// 04 — Bank details and taxes (also holds Online payments)
 export const hpgSetup = {
   title: 'Bank details and taxes',
   description: 'Set up in Administration.',
@@ -84,6 +84,18 @@ export const hpgSetup = {
   ],
   whereLabel: 'Set up in',
   where: 'Administration'
+}
+
+// 04 — Online payments (shown inside the Bank details and taxes card)
+// TODO: confirm the payment gateway used by the booking engine, then name it in the steps.
+export const hpgOnline = {
+  title: 'Online payments',
+  description: 'Take payments online through the booking engine.',
+  steps: [
+    { label: 'Guest books', sub: 'Booking engine' },
+    { label: 'Pays online', sub: 'Payment gateway' },
+    { label: 'Payment recorded', sub: 'On the booking' }
+  ]
 }
 
 // 05 — Reports
@@ -98,20 +110,4 @@ export const hpgReports = {
   ],
   value: '3',
   suffix: 'reports'
-}
-
-// 06 — Online payments (full-width card)
-// TODO: confirm the payment gateway used by the booking engine, then name it in the steps.
-export const hpgOnline = {
-  title: 'Online payments',
-  description: 'Take payments online through the booking engine.',
-  steps: [
-    { label: 'Guest books', sub: 'Booking engine' },
-    { label: 'Pays online', sub: 'Payment gateway' },
-    { label: 'Payment recorded', sub: 'On the booking' }
-  ],
-  image: resolveImage('HpgFeatureOnline'),
-  alt: 'Guest paying for a booking online',
-  cta: 'Book a demo',
-  href: demo
 }

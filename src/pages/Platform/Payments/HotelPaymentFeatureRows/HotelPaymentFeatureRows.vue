@@ -61,34 +61,36 @@ onBeforeUnmount(() => observer?.disconnect())
           />
           <div class="hpg-bento__hero-shade" aria-hidden="true"></div>
 
-          <div class="hpg-receipt" aria-hidden="true">
-            <div class="hpg-receipt__top">
-              <span class="hpg-receipt__ref">{{ hpgHero.receipt.ref }}</span>
-              <span class="hpg-paid">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <path pathLength="1" d="m5 12 5 5 9-10" />
-                </svg>
-                {{ hpgHero.receipt.status }}
-              </span>
-            </div>
-            <div class="hpg-amt">
-              <span v-for="amount in hpgHero.receipt.amounts" :key="amount">{{ amount }}</span>
-            </div>
-          </div>
-
           <div class="hpg-bento__hero-copy">
             <h3>{{ hpgHero.title }}</h3>
             <p>{{ hpgHero.description }}</p>
           </div>
 
-          <div class="hpg-bento__hero-foot">
-            <div class="hpg-bento__team">
-              <strong>{{ hpgHero.badge }}</strong>
-              <small>{{ hpgHero.meta }}</small>
+          <div class="hpg-bento__hero-bottom">
+            <div class="hpg-receipt" aria-hidden="true">
+              <div class="hpg-receipt__top">
+                <span class="hpg-receipt__ref">{{ hpgHero.receipt.ref }}</span>
+                <span class="hpg-paid">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path pathLength="1" d="m5 12 5 5 9-10" />
+                  </svg>
+                  {{ hpgHero.receipt.status }}
+                </span>
+              </div>
+              <div class="hpg-amt">
+                <span v-for="amount in hpgHero.receipt.amounts" :key="amount">{{ amount }}</span>
+              </div>
             </div>
-            <a class="hpg-bento__cta" :href="hpgHero.href">
-              {{ hpgHero.cta }}<span aria-hidden="true">→</span>
-            </a>
+
+            <div class="hpg-bento__hero-foot">
+              <div class="hpg-bento__team">
+                <strong>{{ hpgHero.badge }}</strong>
+                <small>{{ hpgHero.meta }}</small>
+              </div>
+              <a class="hpg-bento__cta" :href="hpgHero.href">
+                {{ hpgHero.cta }}<span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -122,7 +124,7 @@ onBeforeUnmount(() => observer?.disconnect())
           </div>
         </article>
 
-        <!-- 03 — REFUNDS: money travels back to the guest, status flips -->
+        <!-- 03 — REFUNDS + ONLINE PAYMENTS -->
         <article class="hpg-bento__card hpg-bento__info" data-reveal style="--i:2">
           <h3>{{ hpgRefunds.title }}</h3>
           <p>{{ hpgRefunds.description }}</p>
@@ -140,13 +142,34 @@ onBeforeUnmount(() => observer?.disconnect())
             <span class="hpg-status__b">{{ hpgRefunds.done }} ✓</span>
           </div>
 
+          <!-- Online payments: horizontal checkout steps light up in order -->
+          <div class="hpg-online">
+            <h4>{{ hpgOnline.title }}</h4>
+            <p>{{ hpgOnline.description }}</p>
+
+            <ol class="hpg-steps">
+              <template v-for="(step, i) in hpgOnline.steps" :key="step.label">
+                <li class="hpg-step" :style="{ '--n': i }">
+                  <span class="hpg-step__dot">{{ i + 1 }}</span>
+                  <span class="hpg-step__label">{{ step.label }}</span>
+                  <span class="hpg-step__sub">{{ step.sub }}</span>
+                </li>
+                <li
+                  v-if="i < hpgOnline.steps.length - 1"
+                  class="hpg-steps__line"
+                  aria-hidden="true"
+                  :style="{ '--n': i }"
+                ><i></i></li>
+              </template>
+            </ol>
+          </div>
+
           <p class="hpg-bento__note">{{ hpgRefunds.note }}</p>
         </article>
 
         <!-- 04 — BANK DETAILS AND TAXES: fields fill in, ticks appear -->
         <article class="hpg-bento__card hpg-bento__metric" data-reveal style="--i:3">
           <div class="hpg-bento__title-row">
-
             <h3>{{ hpgSetup.title }}</h3>
           </div>
           <p>{{ hpgSetup.description }}</p>
@@ -170,7 +193,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
           <div class="hpg-where">
             <small>{{ hpgSetup.whereLabel }}</small>
-            <strong>{{ hpgSetup.where }} <span aria-hidden="true">→</span></strong>
+            <strong>{{ hpgSetup.where }} <span aria-hidden="true"></span></strong>
           </div>
         </article>
 
@@ -201,38 +224,6 @@ onBeforeUnmount(() => observer?.disconnect())
           <div class="hpg-stat">
             <strong>{{ hpgReports.value }}</strong>
             <small>{{ hpgReports.suffix }}</small>
-          </div>
-        </article>
-
-        <!-- 06 — ONLINE PAYMENTS: checkout steps light up in order -->
-        <article class="hpg-bento__card hpg-bento__rooms" data-reveal style="--i:5">
-          <div class="hpg-bento__rooms-copy">
-            <h3>{{ hpgOnline.title }}</h3>
-            <p>{{ hpgOnline.description }}</p>
-
-            <ol class="hpg-steps">
-              <template v-for="(step, i) in hpgOnline.steps" :key="step.label">
-                <li class="hpg-step" :style="{ '--n': i }">
-                  <span class="hpg-step__dot">{{ i + 1 }}</span>
-                  <span class="hpg-step__label">{{ step.label }}</span>
-                  <span class="hpg-step__sub">{{ step.sub }}</span>
-                </li>
-                <li
-                  v-if="i < hpgOnline.steps.length - 1"
-                  class="hpg-steps__line"
-                  aria-hidden="true"
-                  :style="{ '--n': i }"
-                ><i></i></li>
-              </template>
-            </ol>
-
-            <a class="hpg-bento__cta" :href="hpgOnline.href">
-              {{ hpgOnline.cta }}<span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <div v-if="hpgOnline.image" class="hpg-bento__rooms-image">
-            <img :src="hpgOnline.image" :alt="hpgOnline.alt" loading="lazy" decoding="async" />
           </div>
         </article>
 
