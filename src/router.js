@@ -106,10 +106,11 @@ export default createRouter({
       name: 'guest-engagement',
       component: GuestEngagement
     },
+
     { path: '/features/hotel-pbx-phone-system/',
-       name: 'hotel-pbx-phone-system',
-        component: HotelPBXPhoneSystem
-      },
+      name: 'hotel-pbx-phone-system',
+      component: HotelPBXPhoneSystem
+    },
 
     {
       path: '/features/hotel-rate-management',
