@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  '/src/assets/Payments/*.{png,jpg,jpeg,webp,avif,svg,PNG,JPG,JPEG,WEBP,AVIF,SVG}',
+  '../../../../assets/Platform/Payments/*.{png,jpg,jpeg,webp,avif,svg}',
   {
     eager: true,
     query: '?url',

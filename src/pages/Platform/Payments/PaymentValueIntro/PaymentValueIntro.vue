@@ -13,7 +13,7 @@ import './PaymentValueIntro.css'
 const root = ref(null)
 const visible = ref(false)
 const ready = ref(false)
-const activeIndex = ref(0)
+const activeIndex = ref(1)
 
 let observer
 
