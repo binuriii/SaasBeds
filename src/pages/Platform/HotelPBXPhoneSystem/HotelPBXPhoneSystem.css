@@ -1,0 +1,9 @@
+/* Scoped to this page; existing global section, container, font and heading styles remain intact. */
+.hotel-pbx-page{--pbx-ease:cubic-bezier(.22,1,.36,1)}
+.hotel-pbx-page .pbx--animated [data-pbx-reveal]{opacity:0;transform:translateY(25px) scale(.99);transition:opacity .75s var(--pbx-ease),transform .9s var(--pbx-ease)}
+.hotel-pbx-page .pbx--animated [data-pbx-reveal].is-visible,.hotel-pbx-page .pbx--animated [data-pbx-reveal]:focus-within{opacity:1;transform:none}
+.hotel-pbx-page .pbxf-card:nth-child(2),.hotel-pbx-page .pbxh-card:nth-child(2){transition-delay:.06s}.hotel-pbx-page .pbxf-card:nth-child(5),.hotel-pbx-page .pbxh-card:nth-child(3){transition-delay:.12s}
+.hotel-pbx-page .pbx-related{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;padding:clamp(24px,4vw,52px);border-radius:clamp(25px,3vw,42px);background:#edf4ee;color:#101010}.hotel-pbx-page .pbx-related h2{margin:0 0 10px;text-align:left;max-width:25ch}.hotel-pbx-page .pbx-related p{margin:0;max-width:58ch;color:#43505c}.hotel-pbx-page .pbx-related-links{display:flex;gap:14px 24px;flex-wrap:wrap;margin-top:18px}.hotel-pbx-page .pbx-related-links a{color:#153c94;text-decoration:underline;text-underline-offset:4px}.hotel-pbx-page .pbx-related-cta{display:inline-flex;align-items:center;gap:14px;padding:15px 23px;border-radius:99px;background:#153c94;color:#fff;text-decoration:none;font-size:14px;font-weight:500}.hotel-pbx-page .pbx-related-cta span{font-size:18px;transition:transform .25s}.hotel-pbx-page .pbx-related-cta:hover span{transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){.hotel-pbx-page .pbx--animated [data-pbx-reveal]{opacity:1;transform:none;transition:none}.hotel-pbx-page .pbx-related-cta span{transition:none}}
+
+.hotel-pbx-page .pbx--paused *, .hotel-pbx-page .pbx--paused *::before, .hotel-pbx-page .pbx--paused *::after {animation:none !important;}
