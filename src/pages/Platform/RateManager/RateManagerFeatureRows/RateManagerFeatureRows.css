@@ -1,0 +1,763 @@
+.fsh {
+  --fsh-gap: clamp(12px, 1.6vw, 24px);
+  --fsh-radius: clamp(24px, 3vw, 42px);
+  --fsh-padding: clamp(20px, 2.2vw, 32px);
+  --fsh-soft: #f5f7f8;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-black);
+  font-family: var(--font-primary);
+}
+
+.fsh *,
+.fsh *::before,
+.fsh *::after {
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   BENTO GRID: wide intro card and tall hotel card,
+   with a photo card and a dark info card beneath the intro
+================================================== */
+
+.fsh__grid {
+  display: grid;
+
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  grid-template-areas:
+    "intro    intro    intro    intro    intro    intro    intro    visual visual visual visual visual"
+    "portrait portrait portrait portrait info     info     info     visual visual visual visual visual";
+
+  gap: var(--fsh-gap);
+  padding: var(--fsh-gap);
+
+  background: #e9edf1;
+
+  border-radius: calc(var(--fsh-radius) + 10px);
+}
+
+/* ==================================================
+   SHARED CARD
+================================================== */
+
+.fsh-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: var(--fsh-padding);
+
+  background: var(--color-white);
+  color: var(--color-black);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--fsh-radius);
+}
+
+/* Scroll reveal */
+
+.fsh-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.985);
+
+  transition:
+    opacity 800ms var(--ease),
+    transform 900ms var(--ease);
+}
+
+.fsh--visible .fsh-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+
+  transition-delay: var(--delay, 0ms);
+}
+
+.fsh-reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==================================================
+   01 — INTRO (heading, text, tags)
+================================================== */
+
+.fsh-intro {
+  grid-area: intro;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.fsh-intro h2 {
+  margin: 0 0 var(--space-2);
+
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.fsh-intro .lead {
+  max-width: 52ch;
+  margin: 0;
+}
+
+.fsh__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fsh__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+  padding: 9px 14px;
+
+  background: var(--fsh-soft);
+  color: var(--color-black);
+
+  border: 1px solid #eef0f3;
+  border-radius: var(--radius-pill);
+
+  font-size: clamp(11px, 0.9vw, 14px);
+  font-weight: 500;
+  line-height: 1.3;
+
+  opacity: 0;
+  transform: translateY(10px);
+
+  transition:
+    opacity 450ms var(--ease),
+    transform 450ms var(--ease);
+}
+
+.fsh--visible .fsh__tag {
+  opacity: 1;
+  transform: none;
+
+  transition-delay: calc(350ms + var(--index) * 90ms);
+}
+
+/* ==================================================
+   02 — PORTRAIT (photo card)
+================================================== */
+
+.fsh-portrait {
+  grid-area: portrait;
+
+  min-height: clamp(260px, 25vw, 360px);
+  padding: 0;
+
+  background: #d9dedb;
+}
+
+.fsh__portrait-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 30%;
+
+  user-select: none;
+
+  transition: scale 700ms var(--ease);
+}
+
+.fsh-portrait:hover .fsh__portrait-image {
+  scale: 1.045;
+}
+
+.fsh__portrait-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+
+  pointer-events: none;
+}
+
+.fsh__portrait-content {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0 0;
+
+  padding: var(--fsh-padding);
+
+  color: var(--color-white);
+}
+
+.fsh__portrait-label {
+  display: block;
+  max-width: 20ch;
+
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fsh__portrait-caption {
+  display: block;
+  margin-top: 5px;
+
+  font-size: clamp(10px, 0.85vw, 12px);
+  line-height: 1.4;
+
+  opacity: 0.75;
+}
+
+.fsh__portrait-progress {
+  position: relative;
+  overflow: hidden;
+
+  height: 7px;
+  margin-top: var(--space-2);
+
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-pill);
+}
+
+.fsh__portrait-progress span {
+  display: block;
+
+  width: 65%;
+  height: 100%;
+
+  background: linear-gradient(90deg, var(--color-blue-light), #ffffff);
+  border-radius: inherit;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.fsh--visible .fsh__portrait-progress span {
+  animation: fsh-progress 1.6s var(--ease) 700ms both;
+}
+
+@keyframes fsh-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ==================================================
+   03 — INFO (dark card, same as the Seasons card)
+================================================== */
+
+.fsh-info {
+  grid-area: info;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  background: #010101;
+  color: var(--color-white);
+}
+
+.fsh-info h3 {
+  margin: 0;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.fsh__subtitle {
+  margin: var(--space-1) 0 0;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.5;
+}
+
+.fsh__highlight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: var(--space-2);
+  padding: 10px 12px;
+
+  background: rgba(255, 255, 255, 0.085);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 500;
+
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.fsh__highlight svg {
+  flex-shrink: 0;
+
+  width: 18px;
+  height: 18px;
+
+  color: #d6ea44;
+}
+
+.fsh__info-description {
+  max-width: 32ch;
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.5;
+}
+
+/* ==================================================
+   04 — VISUAL (tall hotel card with the rate card)
+================================================== */
+
+.fsh-visual {
+  grid-area: visual;
+
+  min-height: clamp(520px, 46vw, 700px);
+  padding: 0;
+
+  background: #c9d7cf;
+}
+
+.fsh__hotel-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  user-select: none;
+
+  transition: scale 900ms var(--ease);
+}
+
+.fsh-visual:hover .fsh__hotel-image {
+  scale: 1.035;
+}
+
+.fsh__visual-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1),
+    transparent 50%,
+    rgba(0, 0, 0, 0.05)
+  );
+
+  pointer-events: none;
+}
+
+.fsh__dashboard {
+  position: absolute;
+  z-index: 3;
+  top: clamp(18px, 3vw, 40px);
+  left: 50%;
+
+  width: calc(100% - 2 * var(--fsh-padding));
+  padding: clamp(16px, 1.6vw, 24px);
+
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: calc(var(--fsh-radius) * 0.7);
+
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  box-shadow: var(--shadow-md);
+
+  opacity: 0;
+  transform: translate(-50%, 24px) scale(0.95);
+}
+
+.fsh--visible .fsh__dashboard {
+  animation: fsh-dashboard-enter 1s var(--ease) 450ms both;
+}
+
+@keyframes fsh-dashboard-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.fsh__rates-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fsh__rates-title {
+  color: var(--color-text-muted);
+
+  font-size: clamp(9px, 0.75vw, 11px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.fsh__currency {
+  display: inline-flex;
+
+  padding: 3px;
+
+  background: #edf0f3;
+  border-radius: var(--radius-pill);
+}
+
+.fsh__currency-btn {
+  padding: 5px 12px;
+
+  background: transparent;
+  color: var(--color-text-muted);
+
+  border: 0;
+  border-radius: var(--radius-pill);
+
+  font: inherit;
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background var(--t-base),
+    color var(--t-base);
+}
+
+.fsh__currency-btn.is-active {
+  background: var(--color-blue-dark);
+  color: var(--color-white);
+}
+
+.fsh__rates {
+  display: grid;
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.fsh__rate {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.9fr)
+    auto;
+
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  background: var(--fsh-soft);
+  border-radius: 14px;
+
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.fsh--visible .fsh__rate {
+  animation: fsh-rate-in 700ms var(--ease) both;
+  animation-delay: calc(700ms + var(--index) * 130ms);
+}
+
+@keyframes fsh-rate-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fsh__rate-info {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 2px;
+}
+
+.fsh__rate-info strong {
+  overflow: hidden;
+
+  font-size: clamp(11px, 0.95vw, 14px);
+  font-weight: 500;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fsh__rate-info small {
+  color: var(--color-text-muted);
+
+  font-size: clamp(10px, 0.8vw, 12px);
+}
+
+.fsh__rate-bar {
+  height: 6px;
+
+  overflow: hidden;
+
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: var(--radius-pill);
+}
+
+.fsh__rate-bar span {
+  display: block;
+
+  width: var(--level, 100%);
+  height: 100%;
+
+  background: linear-gradient(90deg, #acfbb1, #eff171);
+  border-radius: inherit;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.fsh--visible .fsh__rate-bar span {
+  animation: fsh-rate-bar 900ms var(--ease) both;
+  animation-delay: calc(900ms + var(--index) * 130ms);
+}
+
+@keyframes fsh-rate-bar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.fsh__rate-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+
+  gap: 5px;
+  min-width: 4.5em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.fsh__rate-price small {
+  color: var(--color-text-muted);
+
+  font-size: clamp(9px, 0.75vw, 11px);
+  font-weight: 600;
+}
+
+.fsh__rate-price span {
+  font-size: clamp(13px, 1.2vw, 17px);
+  font-weight: 500;
+
+  animation: fsh-price-swap 450ms var(--ease) both;
+}
+
+@keyframes fsh-price-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fsh__rates-log {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 8px;
+  margin-top: 12px;
+
+  color: var(--color-text-muted);
+
+  font-size: clamp(10px, 0.85vw, 12px);
+
+  opacity: 0;
+}
+
+.fsh--visible .fsh__rates-log {
+  animation: fsh-rate-in 700ms var(--ease) 1300ms both;
+}
+
+.fsh__chart-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  font-weight: 500;
+  color: var(--color-blue-dark);
+}
+
+.fsh__chart-status i {
+  width: 6px;
+  height: 6px;
+
+  background: var(--color-blue-dark);
+  border-radius: 50%;
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 1100px) {
+
+  .fsh__grid {
+    grid-template-areas:
+      "intro    intro    intro    intro    intro    intro    intro    intro    intro    intro    intro    intro"
+      "visual   visual   visual   visual   visual   visual   visual   visual   visual   visual   visual   visual"
+      "portrait portrait portrait portrait portrait portrait info     info     info     info     info     info";
+  }
+
+  .fsh-visual {
+    min-height: clamp(460px, 62vw, 620px);
+  }
+
+  .fsh__dashboard {
+    width: min(78%, 520px);
+  }
+
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 700px) {
+
+  .fsh {
+    --fsh-radius: 25px;
+    --fsh-gap: 12px;
+    --fsh-padding: 22px;
+  }
+
+  .fsh__grid {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "intro"
+      "visual"
+      "portrait"
+      "info";
+
+    padding: 10px;
+
+    border-radius: 32px;
+  }
+
+  .fsh-visual {
+    min-height: clamp(430px, 100vw, 560px);
+  }
+
+  .fsh__dashboard {
+    width: calc(100% - 28px);
+    padding: 16px;
+  }
+
+  .fsh-portrait {
+    min-height: 300px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .fsh-card {
+    padding: 18px;
+  }
+
+  .fsh__rate {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .fsh__rate-bar {
+    display: none;
+  }
+
+}
+
+/* Touch devices */
+
+@media (hover: none) {
+
+  .fsh-portrait:hover .fsh__portrait-image,
+  .fsh-visual:hover .fsh__hotel-image {
+    scale: 1;
+  }
+
+}
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fsh *,
+  .fsh *::before,
+  .fsh *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fsh-reveal,
+  .fsh__tag,
+  .fsh__rate,
+  .fsh__rates-log {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fsh__dashboard {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .fsh__rate-bar span,
+  .fsh__portrait-progress span {
+    transform: none;
+  }
+
+}
