@@ -146,11 +146,7 @@ onBeforeUnmount(() => observer?.disconnect())
         <!-- 04 — BANK DETAILS AND TAXES: fields fill in, ticks appear -->
         <article class="hpg-bento__card hpg-bento__metric" data-reveal style="--i:3">
           <div class="hpg-bento__title-row">
-            <span class="hpg-bento__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" />
-              </svg>
-            </span>
+
             <h3>{{ hpgSetup.title }}</h3>
           </div>
           <p>{{ hpgSetup.description }}</p>
@@ -181,11 +177,6 @@ onBeforeUnmount(() => observer?.disconnect())
         <!-- 05 — REPORTS: each report bar fills, then gets a tick -->
         <article class="hpg-bento__card hpg-bento__report" data-reveal style="--i:4">
           <div class="hpg-bento__title-row">
-            <span class="hpg-bento__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 20V10M12 20V4M19 20v-7" />
-              </svg>
-            </span>
             <h3>{{ hpgReports.title }}</h3>
           </div>
           <p>{{ hpgReports.description }}</p>

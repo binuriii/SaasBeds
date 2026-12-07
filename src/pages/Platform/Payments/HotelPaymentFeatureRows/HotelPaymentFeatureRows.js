@@ -1,7 +1,7 @@
 // Put images in assets/HotelPaymentGateway/ (path is relative to THIS file).
 // Names (any extension, any case): HpgFeatureHero, HpgFeatureOnline
 const local = import.meta.glob(
-  '../../../../assets/Payments/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Platform/Payments/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' }
 )
 
