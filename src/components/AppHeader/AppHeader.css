@@ -141,6 +141,7 @@
 .sb-resource-card img { position: absolute; bottom: -15px; right: -5%; display: block; width: 95%; height: 154px; object-fit: contain; border-radius: 5px; transform: rotate(-2deg); transition: transform .25s; }
 .sb-resource-card:hover img { transform: rotate(0deg) translateY(-3px); }
 .sb-company-card { background: #e1f2ff; }
+
 /* AI Agents only: two image panels, matching the Resources menu. */
 .sb-mega-ai {
   grid-template-columns: 32% 28% 40%;
@@ -213,14 +214,21 @@
 .sb-search-submit { min-height: 40px; padding: 0 20px; border: none; border-radius: 999px; background: var(--sb-blue); color: #fff; font-size: 12px; font-weight: 800; text-transform: uppercase; }
 .sb-search-submit:hover { background: var(--sb-blue-dark); }
 .sb-mobile-drawer { display: none; }
-/* Remove coloured space around Platform images */
-.sb-mega-platform .sb-promo-image {
+
+/* Remove coloured space around promo images */
+.sb-mega-platform .sb-promo-image,
+.sb-mega-ai .sb-promo-image,
+.sb-mega-resources .sb-promo-image,
+.sb-mega-company .sb-promo-image {
   aspect-ratio: auto;
   background: transparent;
   padding: 0;
 }
 
-.sb-mega-platform .sb-promo-image img {
+.sb-mega-platform .sb-promo-image img,
+.sb-mega-ai .sb-promo-image img,
+.sb-mega-resources .sb-promo-image img,
+.sb-mega-company .sb-promo-image img {
   display: block;
   width: 100%;
   height: auto;
