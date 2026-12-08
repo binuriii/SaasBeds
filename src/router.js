@@ -20,6 +20,7 @@ import RateManager from './pages/Platform/RateManager/RateManager.vue'
 import Payments from './pages/Platform/Payments/Payments.vue'
 import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
 import HotelPBXPhoneSystem from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
+import AIAgentsOverview from './pages/AIAgents/AIAgentsOverview.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -130,6 +131,11 @@ export default createRouter({
       component: ReportsAnalytics
     },
 
+    {
+      path: '/ai',
+      name: 'ai-agents',
+      component: AIAgentsOverview
+    },
 
 
 
