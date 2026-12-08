@@ -128,9 +128,9 @@ export const aiAgents = {
     title: 'AI that works from your live hotel data',
     text: 'Discover AI tools designed to help hotel teams and guests using approved property information.',
     // Right-hand "AI Agents Overview" image.
-    image: img('Pastel AI Agents Hotel Operations Dashboard.png'),
+    image: img('AIAgent2.png'),
     // Left card image. Put your new file in src/assets/header and change the name here.
-    cardImage: img('AI-Powered Hotel Data Orb.png'),
+    cardImage: img('AIAgent1.png'),
     alt: 'SaaSBeds AI agents'
   },
   items: [
@@ -242,9 +242,9 @@ export const resources = {
     tag: 'SAASBEDS',
     title: 'Blog',
     // Right-hand "Blog" image.
-    image: img('Resource Center Bubble Waves.png'),
+    image: img('ResourceCenter1.png'),
     // Left card image. Put your new file in src/assets/header and change the name here.
-    cardImage: img('Resource Center Orb Banner.png'),
+    cardImage: img('ResourceCenter2.png'),
     alt: 'SaaSBeds blog'
   }
 }
@@ -276,7 +276,7 @@ export const company = {
   feature: {
     tag: 'SAASBEDS',
     title: 'About Us',
-    image: img('Glassy Green About Us Quote Card.png'),
+    image: img('Aboutus.png'),
     alt: 'About SaaSBeds'
   }
 }
