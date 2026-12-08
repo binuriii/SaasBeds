@@ -8,6 +8,7 @@ import {
   hero,
   aiAgentsFaq
 } from './AIAgentsOverview.js'
+import AIAgentsShowcase from './AIAgentsShowcase/AIAgentsShowcase.vue'
 </script>
 
 <template>
@@ -15,6 +16,8 @@ import {
   <div class="all-features">
 
     <InnerHero v-bind="hero" />
+
+    <AIAgentsShowcase/>
 
     <TestimonialsSection />
 
