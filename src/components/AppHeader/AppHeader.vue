@@ -310,12 +310,20 @@ function mobileGroups(menu) {
           </component>
         </div>
 
+        <!-- Resources: left card is now image + title + small paragraph. -->
         <div v-else-if="open === 'resources'" class="sb-container sb-mega-grid sb-mega-resources">
-          <div class="sb-mega-column sb-resource-intro">
-            <component :is="isInternalRoute(resources.feature.href) ? RouterLink : 'a'" v-bind="linkProps(resources.feature.href)" class="sb-resource-card" @click="closeAll">
-              <span class="sb-resource-tag">{{ resources.feature.tag }}</span>
+          <div class="sb-mega-column sb-promo-stack">
+            <component
+              class="sb-promo-card"
+              :is="isInternalRoute(resources.feature.href) ? RouterLink : 'a'" v-bind="linkProps(resources.feature.href)"
+              @click="closeAll"
+            >
+              <span class="sb-promo-image">
+                <img v-if="resources.feature.cardImage || resources.feature.image" :src="resources.feature.cardImage || resources.feature.image" :alt="resources.feature.alt" loading="lazy" />
+                <span v-else class="sb-image-fallback"></span>
+              </span>
               <strong>Resource Center</strong>
-              <span>A library of hospitality insights.</span>
+              <span class="sb-promo-description">A library of hospitality insights.</span>
             </component>
           </div>
           <div class="sb-mega-column">
@@ -337,13 +345,20 @@ function mobileGroups(menu) {
           </component>
         </div>
 
+        <!-- Company: left card is now image + title + small paragraph. -->
         <div v-else-if="open === 'company'" class="sb-container sb-mega-grid sb-mega-company">
-          <div class="sb-mega-column sb-resource-intro">
-            <component class="sb-resource-card sb-company-card" :is="isInternalRoute(company.feature.href) ? RouterLink : 'a'" v-bind="linkProps(company.feature.href)" @click="closeAll">
-              <span class="sb-resource-tag">{{ company.feature.tag }}</span>
+          <div class="sb-mega-column sb-promo-stack">
+            <component
+              class="sb-promo-card"
+              :is="isInternalRoute(company.feature.href) ? RouterLink : 'a'" v-bind="linkProps(company.feature.href)"
+              @click="closeAll"
+            >
+              <span class="sb-promo-image">
+                <img v-if="company.feature.image" :src="company.feature.image" :alt="company.feature.alt" loading="lazy" />
+                <span v-else class="sb-image-fallback"></span>
+              </span>
               <strong>{{ company.feature.title }}</strong>
-              <span>Get to know the team behind SaaSBeds.</span>
-              <img v-if="company.feature.image" :src="company.feature.image" :alt="company.feature.alt" loading="lazy" />
+              <span class="sb-promo-description">Get to know the team behind SaaSBeds.</span>
             </component>
           </div>
           <div v-for="column in company.cols" :key="column.label" class="sb-mega-column">
@@ -354,13 +369,20 @@ function mobileGroups(menu) {
           </div>
         </div>
 
+        <!-- AI Agents: left card is now image + title + small paragraph. -->
         <div v-else-if="open === 'ai-agents'" class="sb-container sb-mega-grid sb-mega-ai">
-          <div class="sb-mega-column sb-resource-intro">
-            <component class="sb-resource-card sb-ai-card" :is="isInternalRoute(aiAgents.feature.href) ? RouterLink : 'a'" v-bind="linkProps(aiAgents.feature.href)" @click="closeAll">
-              <span class="sb-resource-tag">{{ aiAgents.feature.tag }}</span>
+          <div class="sb-mega-column sb-promo-stack">
+            <component
+              class="sb-promo-card"
+              :is="isInternalRoute(aiAgents.feature.href) ? RouterLink : 'a'" v-bind="linkProps(aiAgents.feature.href)"
+              @click="closeAll"
+            >
+              <span class="sb-promo-image">
+                <img v-if="aiAgents.feature.cardImage || aiAgents.feature.image" :src="aiAgents.feature.cardImage || aiAgents.feature.image" :alt="aiAgents.feature.alt" loading="lazy" />
+                <span v-else class="sb-image-fallback"></span>
+              </span>
               <strong>{{ aiAgents.feature.title }}</strong>
-              <span class="sb-ai-card-description">{{ aiAgents.feature.text }}</span>
-       
+              <span class="sb-promo-description">{{ aiAgents.feature.text }}</span>
             </component>
           </div>
           <div class="sb-mega-column">
@@ -421,4 +443,3 @@ function mobileGroups(menu) {
   </div>
   </div>
 </template>
-

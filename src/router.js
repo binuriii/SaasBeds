@@ -19,6 +19,7 @@ import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vu
 import RateManager from './pages/Platform/RateManager/RateManager.vue'
 import Payments from './pages/Platform/Payments/Payments.vue'
 import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
+import HotelPBXPhoneSystem from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -104,6 +105,11 @@ export default createRouter({
       path: '/features/guest-engagement',
       name: 'guest-engagement',
       component: GuestEngagement
+    },
+
+    { path: '/features/hotel-pbx-phone-system/',
+      name: 'hotel-pbx-phone-system',
+      component: HotelPBXPhoneSystem
     },
 
     {
