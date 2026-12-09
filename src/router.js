@@ -131,12 +131,6 @@ export default createRouter({
       component: ReportsAnalytics
     },
 
-    {
-      path: '/ai',
-      name: 'ai-agents',
-      component: AIAgentsOverview
-    },
-
 
 
 
