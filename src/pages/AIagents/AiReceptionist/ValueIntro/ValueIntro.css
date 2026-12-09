@@ -1,0 +1,521 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+.vi-sec {
+  --vi-navy-deep: #09183a;
+  --vi-navy-mid: #102d70;
+  --vi-blue-bright: #1d4ed8;
+  --vi-radius-card: clamp(20px, 1.8vw, 26px);
+  --vi-radius-inner: 14px;
+
+  width: 100%;
+  padding-block: clamp(16px, 2.5vh, 36px);
+  color: var(--color-black, #0f172a);
+  font-family: 'Outfit', var(--font-primary), sans-serif;
+}
+
+.vi-sec *,
+.vi-sec *::before,
+.vi-sec *::after {
+  box-sizing: border-box;
+  font-family: 'Outfit', var(--font-primary), sans-serif;
+}
+
+/* Centered Section Header matching reference */
+.vi-sec__header {
+  max-width: 560px;
+  margin: 0 auto clamp(32px, 4vw, 48px);
+  text-align: center;
+}
+
+.vi-sec__eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--vi-blue-bright);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vi-sec__header h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--vi-navy-deep);
+  text-wrap: balance;
+}
+
+/* Bento Grid Container */
+.vi-sec__bento {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 24px);
+}
+
+/* ==================================================
+   TOP TWO BENTO CARDS
+================================================== */
+
+.vi-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--vi-radius-card);
+  padding: clamp(24px, 3vw, 34px) clamp(22px, 2.8vw, 32px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(16, 45, 112, 0.09);
+}
+
+.vi-card--blue-tint {
+  background: linear-gradient(180deg, #eef3fc 0%, #e4ecfa 100%);
+}
+
+.vi-card--ice-tint {
+  background: linear-gradient(180deg, #f3f7fc 0%, #e9f1fa 100%);
+}
+
+.vi-card__head {
+  text-align: center;
+  max-width: 34ch;
+  margin: 0 auto 24px;
+}
+
+.vi-card__head h3 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--vi-navy-deep);
+}
+
+.vi-card__head p {
+  margin: 0;
+  font-size: clamp(14px, 0.95vw, 15.5px);
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* Floating UI Mockups anchored cleanly at the bottom of the top cards */
+.vi-card__mockup-area {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding-top: 4px;
+}
+
+/* Left Card Mockup: Live Inventory Lookup */
+.vi-mock-panel {
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 16px 20px;
+  border: 1px solid rgba(16, 45, 112, 0.1);
+  border-bottom: none;
+  box-shadow: 0 14px 30px -10px rgba(9, 24, 58, 0.14);
+}
+
+.vi-mock-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vi-mock-panel__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vi-navy-deep);
+}
+
+.vi-mock-panel__pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef3fb;
+  color: var(--vi-navy-mid);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.vi-mock-panel__prompt {
+  padding: 8px 11px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1px solid rgba(16, 45, 112, 0.08);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.vi-mock-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vi-mock-panel__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 45, 112, 0.1);
+}
+
+.vi-mock-panel__room {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vi-navy-deep);
+}
+
+.vi-mock-panel__price {
+  display: block;
+  font-size: 10.5px;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.vi-mock-panel__tag {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--vi-navy-mid);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Right Card Mockup: Reservation Draft Card */
+.vi-mock-draft {
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 16px 20px;
+  border: 1px solid rgba(16, 45, 112, 0.1);
+  border-bottom: none;
+  box-shadow: 0 14px 30px -10px rgba(9, 24, 58, 0.14);
+}
+
+.vi-mock-draft__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vi-mock-draft__badge {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--vi-navy-deep);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vi-mock-draft__note {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--vi-navy-mid);
+}
+
+.vi-mock-draft__query {
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #f1f5fb;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vi-navy-deep);
+}
+
+.vi-mock-draft__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.vi-mock-draft__line {
+  display: flex;
+  justify-content: space-between;
+  color: #475569;
+}
+
+.vi-mock-draft__total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 7px;
+  margin-top: 3px;
+  border-top: 1px dashed rgba(16, 45, 112, 0.18);
+  font-weight: 700;
+  color: var(--vi-navy-deep);
+}
+
+/* ==================================================
+   BOTTOM FULL-WIDTH BENTO CARD (NO BUTTON)
+================================================== */
+
+.vi-wide {
+  grid-column: 1 / -1;
+  border-radius: var(--vi-radius-card);
+  padding: clamp(26px, 3.4vw, 42px) clamp(24px, 3.4vw, 42px) 0;
+  background: linear-gradient(135deg, #f2f6fd 0%, #e8f0fc 100%);
+  border: 1px solid rgba(16, 45, 112, 0.1);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 48px);
+  overflow: hidden;
+}
+
+.vi-wide__left {
+  padding-bottom: clamp(26px, 3.4vw, 42px);
+}
+
+.vi-wide__left h3 {
+  margin: 0 0 10px;
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--vi-navy-deep);
+}
+
+.vi-wide__desc {
+  margin: 0 0 20px;
+  font-size: clamp(14.5px, 1vw, 16px);
+  line-height: 1.55;
+  color: #475569;
+}
+
+.vi-wide__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.vi-wide__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.vi-wide__check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--vi-navy-mid);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.vi-wide__check svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Right Console Window inside Bottom Wide Card */
+.vi-wide__console {
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+  padding: 18px 20px 22px;
+  border: 1px solid rgba(16, 45, 112, 0.12);
+  border-bottom: none;
+  box-shadow: 0 16px 36px -12px rgba(9, 24, 58, 0.16);
+}
+
+.vi-wide__console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.vi-wide__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vi-navy-deep);
+}
+
+.vi-wide__mode-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vi-blue-bright);
+}
+
+.vi-wide__live {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--vi-navy-deep);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.vi-wide__question {
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  border-radius: 9px;
+  background: #f4f7fc;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.vi-wide__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vi-wide__kpi {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #f8fafd;
+  border: 1px solid rgba(16, 45, 112, 0.08);
+}
+
+.vi-wide__kpi-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.vi-wide__kpi-val {
+  display: block;
+  margin-top: 3px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vi-navy-deep);
+  letter-spacing: -0.02em;
+}
+
+.vi-wide__kpi-delta {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--vi-navy-mid);
+}
+
+.vi-wide__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vi-wide__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  font-size: 11.5px;
+}
+
+.vi-wide__row span:first-child {
+  color: #475569;
+  font-weight: 500;
+}
+
+.vi-wide__row span:last-child {
+  color: var(--vi-navy-deep);
+  font-weight: 600;
+}
+
+/* Scroll Reveal */
+.vi-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms var(--ease, ease),
+    transform 750ms var(--ease, ease);
+}
+
+.vi-sec--visible .vi-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vi-sec--visible .vi-card:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.vi-sec--visible .vi-wide {
+  transition-delay: 180ms;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 860px) {
+  .vi-sec__bento {
+    grid-template-columns: 1fr;
+  }
+
+  .vi-wide {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .vi-wide__left {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .vi-wide__kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .vi-sec *,
+  .vi-sec *::before,
+  .vi-sec *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .vi-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
