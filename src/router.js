@@ -22,6 +22,13 @@ import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics
 import HotelPBXPhoneSystem from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
 import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
 import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
+import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
+import AboutUs from './pages/AboutUs/AboutUs.vue'
+import ContactUs from './pages/ContactUs/ContactUs.vue'
+import BookADemo from './pages/BookADemo/BookADemo.vue'
+import PartnersAndResellers from './pages/Partners&Resellers/Partners&Resellers.vue'
+import Careers from './pages/Careers/Careers.vue'
+import NewsAndPress from './pages/News&Press/News&Press.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -142,6 +149,53 @@ export default createRouter({
       path: '/features/ai-receptionist',
       name: 'ai-receptionist',
       component: AiReceptionist
+    },
+
+    {
+      path: '/features/ai-front-desk-manager',
+      name: 'ai-front-desk-manager',
+      component: AiFrontDeskManager
+    },
+
+    {
+      path: '/about',
+      alias: '/about-us',
+      name: 'about',
+      component: AboutUs
+    },
+
+    {
+      path: '/contact',
+      alias: '/contact-us',
+      name: 'contact',
+      component: ContactUs
+    },
+
+    {
+      path: '/demo',
+      alias: '/book-a-demo',
+      name: 'book-a-demo',
+      component: BookADemo
+    },
+
+    {
+      path: '/partners',
+      alias: '/partners-and-resellers',
+      name: 'partners',
+      component: PartnersAndResellers
+    },
+
+    {
+      path: '/careers',
+      name: 'careers',
+      component: Careers
+    },
+
+    {
+      path: '/press',
+      alias: ['/news', '/news-and-press'],
+      name: 'press',
+      component: NewsAndPress
     },
     
 

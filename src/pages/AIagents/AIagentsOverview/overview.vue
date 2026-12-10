@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import InnerHero from '../../../components/InnerPages/InnerHero.vue'
 import TestimonialsSection from '../../../components/InnerPages/TestimonialsSection.vue'
 import FAQ from '../../../components/FAQ/FAQ.vue'
+import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 
 import { seo, hero, aiOverviewFaq } from './overview.js'
 import TwoAgents from './TwoAgents/TwoAgents.vue'
@@ -27,6 +28,7 @@ onMounted(() => {
     <TwoAgents />
     <ControlledAccess />
     <TestimonialsSection />
+    <AppShowcase />
     <FAQ v-bind="aiOverviewFaq" />
   </div>
 </template>
