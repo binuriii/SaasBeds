@@ -1,21 +1,20 @@
-// TODO: Replace copy with the exact Pricing Teaser wording from your Hotels document if different.
 export const pricingTeaser = {
   eyebrow: "Transparent pricing",
-  title: "Simple pricing built around your hotel size",
+  title: "Priced by package and number of rooms, monthly or annually.",
   description:
-    "One connected platform for front desk, distribution, revenue and daily operations—without paying extra for every core workflow.",
+    "Start with the package your hotel needs—every figure in LKR and USD, with free training materials and local Colombo support.",
   highlights: [
-    "All 4 core hotel modules included",
-    "27 built-in reports & mobile access",
-    "Scales from boutique hotels to multi-property groups",
+    "Front desk, separate direct & OTA rates and tour operators",
+    "27 ready-made reports, housekeeping and guided night audit",
+    "Monthly or annual billing sized to your room count",
   ],
   card: {
     badge: "Flexible plans",
     title: "Sized to your room count",
     subtitle:
-      "Compare what is included in each plan and find the best fit for your property.",
-    tiers: ["Boutique hotels", "Full-service hotels", "Multi-property"],
-    primaryText: "See pricing",
+      "Compare packages and use the calculator on the Pricing page to see your exact price.",
+    tiers: ["Independent hotels", "Boutique hotels", "Multi-property"],
+    primaryText: "See Pricing",
     primaryHref: "https://saasbeds.com/pricing/",
     secondaryText: "Book a demo",
     secondaryHref: "https://saasbeds.com/book-a-demo/",

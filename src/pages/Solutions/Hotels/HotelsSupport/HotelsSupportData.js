@@ -1,30 +1,33 @@
-// TODO: Replace copy and verify support hours, channels and [X] days placeholder against your Hotels document before publishing.
 export const supportHeading = {
-  eyebrow: "Onboarding & support",
-  title: "Dedicated support for your hotel team",
+  eyebrow: "Onboarding & local support",
+  title: "Setup, data import, staff training and local support from Colombo.",
   description:
-    "Switching hotel software should never slow down reception. Our team guides setup, configures your channels and trains every department before go-live.",
+    "Our Colombo team configures your rooms, rates, tour operators and OTA channels, imports existing bookings and trains your staff on site or online.",
 };
 
 export const supportSummary = {
-  statusLabel: "Human support team",
-  timelineLabel: "Typical switch timeline",
-  // Placeholder marked clearly to match the last FAQ item
+  statusLabel: "Local support · Colombo",
+  timelineLabel: "Dedicated onboarding",
   timelineValue: "1-on-1",
-  timelineNote: "Guided setup, room & rate configuration and live handover.",
-  tags: ["Setup assistance", "Department training", "Direct help"],
+  timelineNote:
+    "Setup, data import, on-site or online staff training and ongoing Colombo support.",
+  tags: [
+    "Setup & data import",
+    "On-site or online training",
+    "Colombo support",
+  ],
 };
 
 export const supportPillars = [
   {
-    id: "onboarding",
+    id: "setup-import",
     step: "01",
     icon: "setup",
     tone: "sky",
     tag: "Before go-live",
-    title: "Guided onboarding & configuration",
+    title: "Setup & data import",
     description:
-      "We help structure your room types, rate plans, taxes and OTA connections so everything is ready from day one.",
+      "We configure your rooms, seasonal direct rates, daily CM Rates, tour operators and channels, and bring your existing bookings across.",
   },
   {
     id: "training",
@@ -32,18 +35,18 @@ export const supportPillars = [
     icon: "team",
     tone: "mint",
     tag: "Team rollout",
-    title: "Practical staff training by department",
+    title: "Staff training on site or online",
     description:
-      "Hands-on walkthroughs for front desk, housekeeping, revenue and management teams so staff feel confident quickly.",
+      "Practical training for reception, housekeeping, restaurant and accounts teams, backed by a library of step-by-step guides and videos.",
   },
   {
-    id: "ongoing",
+    id: "local-support",
     step: "03",
     icon: "headset",
     tone: "lime",
     tag: "Day-to-day",
-    title: "Ongoing support when you need it",
+    title: "Local support from Colombo",
     description:
-      "Reach a real support team that understands hotel workflows whenever questions come up during daily operations.",
+      "Direct help from our team in Colombo on 0112 000 562 whenever your front desk or management needs a hand.",
   },
 ];
