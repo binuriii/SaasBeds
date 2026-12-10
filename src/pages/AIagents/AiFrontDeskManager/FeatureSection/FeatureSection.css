@@ -1,0 +1,481 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+.fdm-bento {
+  --fdm-navy-deep: #09183a;
+  --fdm-navy-mid: #102d70;
+  --fdm-blue-bright: #1d4ed8;
+  --fdm-card-neutral: #f4f5f7;
+  --fdm-radius-card: 24px;
+  --fdm-radius-inner: 18px;
+
+  width: 100%;
+  padding-block: clamp(20px, 3vh, 44px);
+  color: var(--color-black, #0f172a);
+  font-family: 'Outfit', var(--font-primary), sans-serif;
+}
+
+.fdm-bento *,
+.fdm-bento *::before,
+.fdm-bento *::after {
+  box-sizing: border-box;
+  font-family: 'Outfit', var(--font-primary), sans-serif;
+}
+
+.fdm-bento__container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ==================================================
+   TOP SECTION HEADER (LEFT TITLE + RIGHT PILL CTA)
+================================================== */
+
+.fdm-bento__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 3.8vw, 44px);
+}
+
+.fdm-bento__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--fdm-navy-mid);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fdm-bento__header h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--fdm-navy-deep);
+}
+
+.fdm-bento__header h2 span {
+  display: block;
+}
+
+.fdm-bento__header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 45, 112, 0.14);
+  color: var(--fdm-navy-deep);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+
+.fdm-bento__header-btn:hover {
+  background: #eef3fb;
+  border-color: var(--fdm-navy-mid);
+  transform: translateY(-1px);
+}
+
+/* ==================================================
+   6-COLUMN BENTO GRID:
+   - TOP 2 LARGE CARDS: span 3 each (50% / 50%)
+   - BOTTOM 3 CARDS: span 2 each (33.3% / 33.3% / 33.3%)
+================================================== */
+
+.fdm-bento__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 22px);
+}
+
+/* ==================================================
+   TOP-LEFT CARD — SAASBEDS BLUE GRADIENT + CHAT WINDOW
+================================================== */
+
+.fdm-chat-card {
+  grid-column: span 3;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 490px;
+  padding: clamp(24px, 3vw, 34px) clamp(22px, 2.8vw, 32px) 0;
+  border-radius: var(--fdm-radius-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: var(--fdm-navy-deep);
+  background-image:
+    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.55) 0px, transparent 54%),
+    radial-gradient(at 18% 22%, rgba(29, 78, 216, 0.85) 0px, transparent 60%),
+    radial-gradient(at 12% 92%, rgba(96, 165, 250, 0.34) 0px, transparent 52%),
+    linear-gradient(155deg, #0b2254 0%, #09183a 100%);
+  box-shadow: 0 20px 44px -16px rgba(9, 24, 58, 0.32);
+}
+
+.fdm-chat-card__head {
+  position: relative;
+  z-index: 1;
+  max-width: 30ch;
+}
+
+.fdm-chat-card__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.fdm-chat-card__head h3 {
+  margin: 0;
+  font-size: clamp(20px, 1.85vw, 25px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+/* Anchored White Chat Mockup Window */
+.fdm-chat-window {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  margin: 0 auto;
+  padding: 20px 18px 18px;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 28px rgba(4, 12, 34, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.fdm-chat-window__bot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.fdm-chat-window__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1d4ed8 0%, #93c5fd 100%);
+  flex-shrink: 0;
+}
+
+.fdm-chat-window__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fdm-navy-deep);
+}
+
+.fdm-chat-bubble {
+  max-width: 82%;
+  padding: 9px 13px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #1e293b;
+}
+
+.fdm-chat-bubble--guest {
+  align-self: flex-end;
+  background: #f1f5f9;
+  border-bottom-right-radius: 4px;
+  color: var(--fdm-navy-deep);
+  font-weight: 500;
+}
+
+.fdm-chat-bubble--bot {
+  align-self: flex-start;
+  background: #eef3fb;
+  border-bottom-left-radius: 4px;
+  color: #1e293b;
+}
+
+/* ==================================================
+   TOP-RIGHT CARD — NEUTRAL SURFACE + WORKFLOW DIAGRAM
+================================================== */
+
+.fdm-flow-card {
+  grid-column: span 3;
+  min-height: 490px;
+  padding: clamp(24px, 3vw, 34px) clamp(22px, 2.8vw, 32px);
+  border-radius: var(--fdm-radius-card);
+  background: var(--fdm-card-neutral);
+  border: 1px solid rgba(16, 45, 112, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.fdm-flow-card__head {
+  max-width: 32ch;
+}
+
+.fdm-flow-card__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.fdm-flow-card__head h3 {
+  margin: 0;
+  font-size: clamp(20px, 1.85vw, 25px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--fdm-navy-deep);
+}
+
+/* Connected Node Flowchart matching reference */
+.fdm-flow-diagram {
+  width: 100%;
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fdm-flow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 45, 112, 0.1);
+  box-shadow: 0 6px 18px -6px rgba(9, 24, 58, 0.08);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fdm-navy-deep);
+}
+
+.fdm-flow-pill__icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #eef3fb;
+  color: var(--fdm-navy-mid);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fdm-flow-pill__icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.fdm-flow-pill__dark-tag {
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--fdm-navy-deep);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.fdm-flow-arrow {
+  width: 16px;
+  height: 36px;
+  color: #475569;
+  display: block;
+}
+
+.fdm-flow-split-svg {
+  width: 240px;
+  height: 44px;
+  color: #475569;
+  display: block;
+}
+
+.fdm-flow-branches {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fdm-flow-branch-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 45, 112, 0.1);
+  box-shadow: 0 6px 16px -6px rgba(9, 24, 58, 0.07);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fdm-navy-deep);
+}
+
+.fdm-flow-branch-tag {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fdm-flow-branch-tag--blue {
+  background: #e0ecff;
+  color: var(--fdm-navy-mid);
+}
+
+.fdm-flow-branch-tag--amber {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+/* ==================================================
+   BOTTOM 3 CARDS — FLUSH WITH TOP ROW OUTER EDGES
+================================================== */
+
+.fdm-subcard {
+  grid-column: span 2;
+  min-height: 270px;
+  padding: clamp(22px, 2.4vw, 28px);
+  border-radius: var(--fdm-radius-card);
+  background: var(--fdm-card-neutral);
+  border: 1px solid rgba(16, 45, 112, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  transition:
+    transform 240ms var(--ease, ease),
+    border-color 240ms var(--ease, ease),
+    background-color 240ms var(--ease, ease);
+}
+
+.fdm-subcard:hover {
+  transform: translateY(-3px);
+  background: #eef3fb;
+  border-color: rgba(16, 45, 112, 0.16);
+}
+
+.fdm-subcard__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 45, 112, 0.1);
+  color: var(--fdm-navy-deep);
+  display: grid;
+  place-items: center;
+}
+
+.fdm-subcard__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.fdm-subcard__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fdm-subcard__copy h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.fdm-subcard__copy p {
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--fdm-navy-deep);
+}
+
+/* Scroll Reveal */
+.fdm-b-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 650ms var(--ease, ease),
+    transform 700ms var(--ease, ease);
+}
+
+.fdm-bento--visible .fdm-b-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 940px) {
+  .fdm-bento__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .fdm-chat-card,
+  .fdm-flow-card {
+    grid-column: span 6;
+    min-height: 420px;
+  }
+
+  .fdm-subcard {
+    grid-column: span 2;
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 720px) {
+  .fdm-subcard {
+    grid-column: span 6;
+    min-height: 190px;
+  }
+
+  .fdm-flow-branches {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .fdm-bento *,
+  .fdm-bento *::before,
+  .fdm-bento *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fdm-b-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

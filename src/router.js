@@ -1,28 +1,34 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter, createWebHistory } from 'vue-router'
 
-import Home from "./pages/Home/Home.vue";
-import PlatformOverview from "./pages/Platform/PlatformOverview/PlatformOverview.vue";
-import PropertyManagementSystem from "./pages/Platform/PropertyManagementSystem/PropertyManagementSystem.vue";
-import AllFeatures from "./pages/Platform/AllFeatures/AllFeatures.vue";
-import HouseKeeping from "./pages/Platform/HouseKeeping/HouseKeeping.vue";
-import NightAudit from "./pages/Platform/NightAudit/NightAudit.vue";
-import InventoryProcurement from "./pages/Platform/InventoryProcurement/InventoryProcurement.vue";
-import RestaurantPOS from "./pages/Platform/RestaurantPOS/RestaurantPOS.vue";
-import FoodOrderingSystem from "./pages/Platform/FoodOrderingSystem/FoodOrderingSystem.vue";
-import MobileAppForHoteliers from "./pages/Platform/MobileAppForHoteliers/MobileAppForHoteliers.vue";
-import ChannelManager from "./pages/Platform/ChannelManager/ChannelManager.vue";
-import BookingEngine from "./pages/Platform/BookingEngine/BookingEngine.vue";
-import TourOperatorPanel from "./pages/Platform/TourOperatorPanel/TourOperatorPanel.vue";
-import FreeHotelWebsite from "./pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue";
-import HRM from "./pages/Platform/HRM/HRM.vue";
-import GuestEngagement from "./pages/Platform/GuestEngagement/GuestEngagement.vue";
-import RateManager from "./pages/Platform/RateManager/RateManager.vue";
-import Payments from "./pages/Platform/Payments/Payments.vue";
-import ReportsAnalytics from "./pages/Platform/ReportsAnalytics/ReportsAnalytics.vue";
-import HotelPBXPhoneSystem from "./pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue";
-import Hotels from "./pages/Solutions/Hotels/Hotels.vue";
-import Resorts from "./pages/Solutions/Resorts/Resorts.vue";
-import Villas from "./pages/Solutions/Villas/Villas.vue";
+import Home from './pages/Home/Home.vue'
+import PlatformOverview from './pages/Platform/PlatformOverview/PlatformOverview.vue'
+import PropertyManagementSystem from './pages/Platform/PropertyManagementSystem/PropertyManagementSystem.vue'
+import AllFeatures from './pages/Platform/AllFeatures/AllFeatures.vue'
+import HouseKeeping from './pages/Platform/HouseKeeping/HouseKeeping.vue'
+import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
+import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
+import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
+import FoodOrderingSystem from './pages/Platform/FoodOrderingSystem/FoodOrderingSystem.vue'
+import MobileAppForHoteliers from './pages/Platform/MobileAppForHoteliers/MobileAppForHoteliers.vue'
+import ChannelManager from './pages/Platform/ChannelManager/ChannelManager.vue'
+import BookingEngine from './pages/Platform/BookingEngine/BookingEngine.vue'
+import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPanel.vue'
+import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
+import HRM from './pages/Platform/HRM/HRM.vue'
+import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue'
+import RateManager from './pages/Platform/RateManager/RateManager.vue'
+import Payments from './pages/Platform/Payments/Payments.vue'
+import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
+import HotelPBXPhoneSystem from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
+import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
+import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
+import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
+import AboutUs from './pages/AboutUs/AboutUs.vue'
+import ContactUs from './pages/ContactUs/ContactUs.vue'
+import BookADemo from './pages/BookADemo/BookADemo.vue'
+import PartnersAndResellers from './pages/Partners&Resellers/Partners&Resellers.vue'
+import Careers from './pages/Careers/Careers.vue'
+import NewsAndPress from './pages/News&Press/News&Press.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -148,6 +154,86 @@ export default createRouter({
       name: "villas",
       component: Villas,
     },
+    
+    {
+      path: '/ai',
+      name: 'ai-agents-overview',
+      component: AIagentsOverview
+    },
+
+    {
+      path: '/features/ai-receptionist',
+      name: 'ai-receptionist',
+      component: AiReceptionist
+    },
+
+    {
+      path: '/features/ai-front-desk-manager',
+      name: 'ai-front-desk-manager',
+      component: AiFrontDeskManager
+    },
+
+    {
+      path: '/about',
+      alias: '/about-us',
+      name: 'about',
+      component: AboutUs
+    },
+
+    {
+      path: '/contact',
+      alias: '/contact-us',
+      name: 'contact',
+      component: ContactUs
+    },
+
+    {
+      path: '/demo',
+      alias: '/book-a-demo',
+      name: 'book-a-demo',
+      component: BookADemo
+    },
+
+    {
+      path: '/partners',
+      alias: '/partners-and-resellers',
+      name: 'partners',
+      component: PartnersAndResellers
+    },
+
+    {
+      path: '/careers',
+      name: 'careers',
+      component: Careers
+    },
+
+    {
+      path: '/press',
+      alias: ['/news', '/news-and-press'],
+      name: 'press',
+      component: NewsAndPress
+    },
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     {
       path: "/:pathMatch(.*)*",
