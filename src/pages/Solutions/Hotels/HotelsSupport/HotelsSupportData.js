@@ -8,7 +8,7 @@ export const supportHeading = {
 export const supportSummary = {
   statusLabel: "Local support · Colombo",
   timelineLabel: "Dedicated onboarding",
-  timelineValue: "1-on-1",
+  timelineValue: "24 h",
   timelineNote:
     "Setup, data import, on-site or online staff training and ongoing Colombo support.",
   tags: [
