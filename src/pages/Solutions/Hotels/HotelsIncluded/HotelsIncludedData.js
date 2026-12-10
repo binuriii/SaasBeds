@@ -1,7 +1,7 @@
-import frontDeskImage from "../../../../assets/Solutions/front-desk.webp";
-import distributionImage from "../../../../assets/Solutions/distribution.webp";
-import revenueImage from "../../../../assets/Solutions/revenue.webp";
-import operationsImage from "../../../../assets/Solutions/operations.webp";
+import frontDeskImage from "../../../../assets/Solutions/Hotels/front-desk.webp";
+import distributionImage from "../../../../assets/Solutions/Hotels/distribution.webp";
+import revenueImage from "../../../../assets/Solutions/Hotels/revenue.webp";
+import operationsImage from "../../../../assets/Solutions/Hotels/operations.webp";
 
 // Illustrative preview and fictional example data, not live hotel records.
 export const includedHeading = {
