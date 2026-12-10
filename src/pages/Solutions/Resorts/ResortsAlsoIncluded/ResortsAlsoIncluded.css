@@ -1,0 +1,596 @@
+.resorts-also-section {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+.resorts-also {
+  --resorts-also-black: var(--color-black, #101010);
+  --resorts-also-muted: var(--color-text-muted, #5f6670);
+  --resorts-also-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --resorts-also-card: #ffffff;
+  --resorts-also-radius-lg: 34px;
+  --resorts-also-radius-sm: 18px;
+  width: 100%;
+  color: var(--resorts-also-black);
+  font-family: var(--font-primary);
+}
+.resorts-also *,
+.resorts-also *::before,
+.resorts-also *::after {
+  box-sizing: border-box;
+}
+.resorts-also__head {
+  max-width: 820px;
+  margin: 0 auto clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+.resorts-also__head h2 {
+  margin: 0 auto var(--space-2);
+  text-align: center;
+}
+.resorts-also__head .resorts-also__lead {
+  max-width: 54ch;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--resorts-also-muted);
+}
+.resorts-also__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 26px);
+}
+.resorts-also__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 38px);
+  border-radius: var(--resorts-also-radius-lg);
+  background: var(--resorts-also-card);
+  border: 1px solid rgba(16, 16, 16, 0.05);
+  box-shadow: 0 1px 0 rgba(16, 16, 16, 0.03), 0 16px 36px rgba(16, 16, 16, 0.04);
+}
+.resorts-also__card h3 {
+  margin: 0;
+}
+.resorts-also__card p {
+  margin: var(--space-1) 0 0;
+  color: var(--resorts-also-muted);
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.5;
+}
+.resorts-also__mini {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(16, 16, 16, 0.55);
+}
+.resorts-also__card-top {
+  position: relative;
+  z-index: 2;
+}
+
+/* 01 · Soft Mint Pastel */
+.resorts-also__card--hero {
+  grid-column: span 7;
+  min-height: 372px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 24px;
+  background: linear-gradient(135deg, #dff8ea 0%, #cef2e2 54%, #eefbf4 100%);
+  border-color: #bfe8d3;
+}
+
+/* 02 · Soft Lavender Pastel */
+.resorts-also__card--status {
+  grid-column: span 5;
+  min-height: 372px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #efeafd 0%, #dfd7fc 100%);
+  border-color: #d2c7f7;
+}
+
+/* 03 · Soft Butter Cream Pastel */
+.resorts-also__card--metric {
+  grid-column: span 6;
+  min-height: 356px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fffdf2 0%, #f8f4d9 100%);
+  border-color: #ece5be;
+}
+
+/* 04 · Soft Peach / Blush Pastel */
+.resorts-also__card--report {
+  grid-column: span 6;
+  min-height: 356px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fff7f3 0%, #fceae1 100%);
+  border-color: #f4d9cd;
+}
+
+.resorts-also__hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.resorts-also__hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  transition: transform 1200ms var(--resorts-also-ease);
+}
+.resorts-also__hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(216, 246, 231, 0.92) 0%,
+    rgba(206, 242, 226, 0.68) 38%,
+    rgba(190, 236, 216, 0.16) 72%
+  );
+}
+.resorts-also__card--hero:hover .resorts-also__hero-image img {
+  transform: scale(1.06);
+}
+.resorts-also__hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+}
+.resorts-also__hero-content h3 {
+  max-width: 14ch;
+  color: #0e1f17;
+  text-align: left;
+  overflow-wrap: normal;
+}
+.resorts-also__hero-content p {
+  max-width: 34ch;
+  color: rgba(14, 31, 23, 0.82);
+  text-align: left;
+}
+.resorts-also__card--hero .resorts-also__mini {
+  color: rgba(14, 31, 23, 0.65);
+}
+.resorts-also__hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.resorts-also__badges {
+  display: flex;
+  align-items: center;
+}
+.resorts-also__badges span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #153c94;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92);
+}
+.resorts-also__badges span:first-child {
+  margin-left: 0;
+}
+.resorts-also__badges span:nth-child(2) {
+  background: #164e3f;
+}
+.resorts-also__badges span:nth-child(3) {
+  background: #2563eb;
+}
+.resorts-also__hero-meta strong,
+.resorts-also__hero-meta small {
+  display: block;
+}
+.resorts-also__hero-meta strong {
+  color: #0e1f17;
+  font-size: 18px;
+  font-weight: 500;
+}
+.resorts-also__hero-meta small {
+  color: rgba(14, 31, 23, 0.72);
+  font-size: 13px;
+}
+.resorts-also__hero-visual {
+  position: relative;
+  z-index: 2;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.resorts-also__hero-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 58px;
+  padding: 6px 6px 6px 26px;
+  border-radius: 100px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  cursor: default;
+}
+.resorts-also__hero-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f172a;
+}
+.resorts-also__hero-arrow svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.resorts-also__card--status h3 {
+  max-width: 14ch;
+  color: #1f1940;
+}
+.resorts-also__card--status p {
+  max-width: 32ch;
+  color: rgba(31, 25, 64, 0.78);
+}
+.resorts-also__card--status .resorts-also__mini {
+  color: rgba(31, 25, 64, 0.58);
+}
+.resorts-also__bill-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 260px;
+  margin: 28px 0 34px auto;
+}
+.resorts-also__bill-grid span {
+  display: block;
+  height: 34px;
+  border-radius: 12px 12px 16px 16px;
+  background: rgba(255, 255, 255, 0.88);
+  animation: resortsAlsoPulse 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--resorts-also-tile-index, 0) * 90ms);
+}
+.resorts-also__bill-grid span:nth-child(3n) {
+  background: rgba(108, 92, 196, 0.35);
+}
+.resorts-also__status-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: auto;
+}
+.resorts-also__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #d6ea44;
+  color: #101010;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.resorts-also__big-number {
+  text-align: right;
+}
+.resorts-also__big-number strong {
+  display: block;
+  font-size: clamp(42px, 4.2vw, 64px);
+  line-height: 1;
+  font-weight: 400;
+  color: #2e236c;
+}
+.resorts-also__big-number small {
+  display: block;
+  font-size: 18px;
+  color: #463a8c;
+}
+.resorts-also__metric-top {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.resorts-also__metric-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+.resorts-also__metric-copy {
+  max-width: 44ch;
+}
+.resorts-also__metric-main {
+  margin-top: 20px;
+}
+.resorts-also__metric-main strong {
+  display: block;
+  font-size: clamp(58px, 5vw, 80px);
+  line-height: 0.98;
+  font-weight: 400;
+  color: #1e2310;
+}
+.resorts-also__metric-main small {
+  display: block;
+  margin-top: 4px;
+  color: var(--resorts-also-muted);
+}
+.resorts-also__bars {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  margin-top: 20px;
+}
+.resorts-also__bars span {
+  display: block;
+  height: 58px;
+  border-radius: 999px;
+  background: rgba(168, 198, 28, 0.92);
+  transform-origin: bottom;
+  animation: resortsAlsoGrow 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--resorts-also-bar-index, 0) * 75ms);
+}
+.resorts-also__bars span:nth-child(odd) {
+  height: 44px;
+}
+.resorts-also__bars span:nth-child(3n) {
+  height: 50px;
+}
+.resorts-also__bars span:nth-child(n + 15) {
+  background: rgba(255, 255, 255, 0.85);
+}
+.resorts-also__macro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.resorts-also__macro strong,
+.resorts-also__macro small {
+  display: block;
+}
+.resorts-also__macro strong {
+  font-size: 14px;
+}
+.resorts-also__macro small {
+  margin-top: 4px;
+  color: var(--resorts-also-muted);
+  font-size: 13px;
+}
+.resorts-also__report-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(160px, 15vw, 220px);
+  flex-grow: 1;
+  flex-shrink: 0;
+  margin: 22px 0 18px;
+  border-radius: var(--resorts-also-radius-sm);
+  background: linear-gradient(135deg, #f9d8c9 0%, #f3c4b2 100%);
+}
+.resorts-also__report-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  transition: transform 1000ms var(--resorts-also-ease);
+}
+.resorts-also__card--report:hover .resorts-also__report-image img {
+  transform: scale(1.08);
+}
+.resorts-also__report-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+}
+.resorts-also__report-bottom strong {
+  max-width: 14ch;
+  font-size: clamp(26px, 2.5vw, 38px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: #2c1810;
+}
+.resorts-also__report-bottom small {
+  max-width: 16ch;
+  color: rgba(44, 24, 16, 0.7);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: right;
+}
+@keyframes resortsAlsoPulse {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-4px) scale(0.96); opacity: 0.7; }
+}
+@keyframes resortsAlsoGrow {
+  0%, 100% { transform: scaleY(0.82); opacity: 1; }
+  50% { transform: scaleY(1); opacity: 0.88; }
+}
+@media (max-width: 1100px) {
+  .resorts-also__hero-cta {
+    gap: 10px;
+    min-height: 48px;
+    padding: 5px 5px 5px 16px;
+    font-size: 12px;
+  }
+  .resorts-also__hero-arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .resorts-also__metric-top {
+    gap: 8px;
+  }
+  .resorts-also__report-image {
+    height: 170px;
+  }
+  .resorts-also__bars {
+    gap: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .resorts-also__card--hero,
+  .resorts-also__card--status,
+  .resorts-also__card--metric,
+  .resorts-also__card--report {
+    grid-column: span 12;
+  }
+  .resorts-also__card--hero {
+    min-height: 420px;
+  }
+  .resorts-also__hero-visual {
+    min-height: 220px;
+  }
+  .resorts-also__bill-grid {
+    max-width: 300px;
+  }
+  .resorts-also__status-bottom {
+    align-items: center;
+  }
+  .resorts-also__report-image {
+    height: 240px;
+    flex-grow: 0;
+  }
+}
+@media (max-width: 700px) {
+  .resorts-also__card {
+    padding: 22px;
+  }
+}
+@media (max-width: 640px) {
+  .resorts-also__head {
+    margin-bottom: 28px;
+  }
+  .resorts-also__grid {
+    gap: 18px;
+  }
+  .resorts-also__card {
+    border-radius: 24px;
+  }
+  .resorts-also__card--hero {
+    grid-template-columns: 1fr;
+    min-height: 400px;
+    gap: 16px;
+  }
+  .resorts-also__card--status {
+    min-height: 350px;
+  }
+  .resorts-also__card--metric,
+  .resorts-also__card--report {
+    min-height: 320px;
+  }
+  .resorts-also__hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(223, 248, 234, 0.94) 0%,
+      rgba(206, 242, 226, 0.76) 55%,
+      rgba(206, 242, 226, 0.35) 100%
+    );
+  }
+  .resorts-also__hero-visual {
+    min-height: auto;
+    justify-content: flex-end;
+  }
+  .resorts-also__hero-cta {
+    min-height: 50px;
+    padding: 5px 5px 5px 18px;
+    gap: 12px;
+  }
+  .resorts-also__bill-grid {
+    max-width: 260px;
+    gap: 8px;
+  }
+  .resorts-also__bill-grid span {
+    height: 30px;
+  }
+  .resorts-also__metric-top {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+  .resorts-also__metric-main strong {
+    font-size: 62px;
+  }
+  .resorts-also__report-image {
+    height: 190px;
+  }
+  .resorts-also__report-bottom strong {
+    font-size: 28px;
+  }
+  .resorts-also__report-bottom small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .resorts-also__card {
+    padding: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .resorts-also__hero-meta strong {
+    font-size: 15px;
+  }
+  .resorts-also__hero-meta small {
+    font-size: 11px;
+  }
+  .resorts-also__badges span {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+  .resorts-also__pill {
+    padding: 0 14px;
+    font-size: 12px;
+  }
+  .resorts-also__macro strong {
+    font-size: 12px;
+  }
+  .resorts-also__report-image {
+    height: 170px;
+  }
+  .resorts-also__report-bottom strong {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resorts-also *,
+  .resorts-also *::before,
+  .resorts-also *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

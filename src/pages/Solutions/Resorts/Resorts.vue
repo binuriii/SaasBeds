@@ -6,8 +6,8 @@ import TestimonialsSection from "../../../components/InnerPages/TestimonialsSect
 import FAQ from "../../../components/FAQ/FAQ.vue";
 import AppShowcase from "../../../components/AppShowcase/AppShowcase.vue";
 import ResortsIntro from "./ResortsIntro/ResortsIntro.vue";
-// import ResortsIncluded from "./ResortsIncluded/ResortsIncluded.vue";
-// import ResortsAlsoIncluded from "./ResortsAlsoIncluded/ResortsAlsoIncluded.vue";
+import ResortsIncluded from "./ResortsIncluded/ResortsIncluded.vue";
+import ResortsAlsoIncluded from "./ResortsAlsoIncluded/ResortsAlsoIncluded.vue";
 import ResortsPricingTeaser from "./ResortsPricingTeaser/ResortsPricingTeaser.vue";
 import ResortsSupport from "./ResortsSupport/ResortsSupport.vue";
 import { hero, resortsFaq, seo, closingCta } from "./Resorts.js";
@@ -63,8 +63,8 @@ onBeforeUnmount(() => {
   <div class="all-features resorts-page">
     <InnerHero v-bind="hero" />
     <ResortsIntro />
-    <!-- <ResortsIncluded /> -->
-    <!-- <ResortsAlsoIncluded /> -->
+    <ResortsIncluded />
+    <ResortsAlsoIncluded />
     <ResortsPricingTeaser />
     <ResortsSupport />
 
