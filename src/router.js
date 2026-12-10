@@ -35,108 +35,124 @@ export default createRouter({
 
   routes: [
     {
-      path: '/',
-      name: 'home',
-      component: Home
+      path: "/",
+      name: "home",
+      component: Home,
     },
     {
-      path: '/platform',
-      name: 'platform-overview',
-      component: PlatformOverview
-    },
-        {
-      path: '/features/hotel-property-management-system',
-      name: 'hotel-property-management-system',
-      component: PropertyManagementSystem
+      path: "/platform",
+      name: "platform-overview",
+      component: PlatformOverview,
     },
     {
-      path: '/features',
-      name: 'all-features',
-      component: AllFeatures
+      path: "/features/hotel-property-management-system",
+      name: "hotel-property-management-system",
+      component: PropertyManagementSystem,
     },
     {
-      path: '/features/hotel-housekeeping-software',
-      name: 'hotel-housekeeping-software',
-      component: HouseKeeping
+      path: "/features",
+      name: "all-features",
+      component: AllFeatures,
     },
     {
-      path: '/features/hotel-night-audit',
-      name: 'hotel-night-audit',
-      component: NightAudit
+      path: "/features/hotel-housekeeping-software",
+      name: "hotel-housekeeping-software",
+      component: HouseKeeping,
     },
     {
-      path: '/features/hotel-inventory-procurement',
-      name: 'hotel-inventory-procurement',
-      component: InventoryProcurement
+      path: "/features/hotel-night-audit",
+      name: "hotel-night-audit",
+      component: NightAudit,
     },
     {
-      path: '/features/restaurant-pos',
-      name: 'restaurant-pos',
-      component: RestaurantPOS
+      path: "/features/hotel-inventory-procurement",
+      name: "hotel-inventory-procurement",
+      component: InventoryProcurement,
     },
     {
-      path: '/features/food-ordering-system',
-      name: 'food-ordering-system',
-      component: FoodOrderingSystem
+      path: "/features/restaurant-pos",
+      name: "restaurant-pos",
+      component: RestaurantPOS,
     },
     {
-      path: '/features/hotel-management-app',
-      name: 'hotel-management-app',
-      component: MobileAppForHoteliers
+      path: "/features/food-ordering-system",
+      name: "food-ordering-system",
+      component: FoodOrderingSystem,
     },
     {
-      path: '/features/hotel-channel-manager',
-      name: 'hotel-channel-manager',
-      component: ChannelManager
+      path: "/features/hotel-management-app",
+      name: "hotel-management-app",
+      component: MobileAppForHoteliers,
     },
     {
-      path: '/features/hotel-booking-engine',
-      name: 'hotel-booking-engine',
-      component: BookingEngine
+      path: "/features/hotel-channel-manager",
+      name: "hotel-channel-manager",
+      component: ChannelManager,
     },
     {
-      path: '/features/tour-operator-management/',
-      name: 'tour-operator-management',
-      component: TourOperatorPanel
+      path: "/features/hotel-booking-engine",
+      name: "hotel-booking-engine",
+      component: BookingEngine,
     },
     {
-      path: '/features/hotel-website-builder',
-      name: 'free-hotel-website',
-      component: FreeHotelWebsite
+      path: "/features/tour-operator-management/",
+      name: "tour-operator-management",
+      component: TourOperatorPanel,
     },
     {
-      path: '/features/hotel-hrm-software',
-      name: 'hotel-hrm-software',
-      component: HRM
+      path: "/features/hotel-website-builder",
+      name: "free-hotel-website",
+      component: FreeHotelWebsite,
+    },
+    {
+      path: "/features/hotel-hrm-software",
+      name: "hotel-hrm-software",
+      component: HRM,
     },
 
     {
-      path: '/features/guest-engagement',
-      name: 'guest-engagement',
-      component: GuestEngagement
-    },
-
-    { path: '/features/hotel-pbx-phone-system/',
-      name: 'hotel-pbx-phone-system',
-      component: HotelPBXPhoneSystem
+      path: "/features/guest-engagement",
+      name: "guest-engagement",
+      component: GuestEngagement,
     },
 
     {
-      path: '/features/hotel-rate-management',
-      name: 'hotel-rate-management',
-      component: RateManager
+      path: "/features/hotel-pbx-phone-system/",
+      name: "hotel-pbx-phone-system",
+      component: HotelPBXPhoneSystem,
     },
 
     {
-      path: '/features/hotel-payment-gateway',
-      name: 'hotel-payment-gateway',
-      component: Payments
+      path: "/features/hotel-rate-management",
+      name: "hotel-rate-management",
+      component: RateManager,
     },
 
     {
-      path: '/features/hotel-reports-analytics',
-      name: 'hotel-reports-analytics',
-      component: ReportsAnalytics
+      path: "/features/hotel-payment-gateway",
+      name: "hotel-payment-gateway",
+      component: Payments,
+    },
+
+    {
+      path: "/features/hotel-reports-analytics",
+      name: "hotel-reports-analytics",
+      component: ReportsAnalytics,
+    },
+    {
+      path: "/solutions/hotels",
+      name: "hotels",
+      component: Hotels,
+    },
+    {
+      path: "/solutions/resorts",
+      name: "resorts",
+      component: Resorts,
+    },
+    {
+      path: "/solutions/villas",
+      name: "villas",
+      component: Villas,
     },
     
     {
@@ -220,10 +236,10 @@ export default createRouter({
 
 
     {
-      path: '/:pathMatch(.*)*',
-      redirect: '/'
-    }
+      path: "/:pathMatch(.*)*",
+      redirect: "/",
+    },
   ],
 
-  scrollBehavior: () => ({ top: 0 })
-})
+  scrollBehavior: () => ({ top: 0 }),
+});
