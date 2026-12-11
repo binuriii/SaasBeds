@@ -1,3 +1,5 @@
+import partnerHeroImg from '../../assets/Partners&Sellers/Userschecking.webp'
+
 export const seo = {
   url: '/partners/',
   title: 'SaaSBeds Partner Program | Resellers & Agencies',
@@ -20,6 +22,103 @@ export const hero = {
   primaryHref: 'https://saasbeds.com/book-a-demo/'
 }
 
+/* ==================================================
+   SECTION 2 — PARTNER TRACKS BENTO (RateManagerFeatures Layout)
+================================================== */
+
+export const partnerTracksBento = {
+  heading: {
+    title: 'Four ways to partner with SaaSBeds',
+    description:
+      'Choose the partnership track that fits your business—from reselling our cloud hotel console to integrating hospitality hardware and payment tools.'
+  },
+
+  overviewCard: {
+    title: 'Resellers & regional partners',
+    description:
+      'Offer the full SaaSBeds cloud console—PMS, channel manager, booking engine, and restaurant POS—to hotels, resorts, and villas.',
+    tracks: ['Resellers', 'Agencies', 'Tech & Tours'],
+    currencies: ['LKR', 'USD'],
+    columns: [
+      { short: 'SUITE', label: 'Platform scope' },
+      { short: 'BILLING', label: 'Currency support' },
+      { short: 'SETUP', label: 'Colombo onboarding' }
+    ],
+    rows: [
+      { label: 'Resellers', values: ['Full Cloud', 'LKR & USD', 'Included'] },
+      { label: 'Agencies', values: ['Direct Web', '0% OTA Fee', 'Co-Selling'] },
+      { label: 'Operators', values: ['Allotments', 'Live Rates', 'Instant'] }
+    ]
+  },
+
+  agenciesCard: {
+    title: 'Hotel consultants & agencies',
+    description:
+      'Equip hospitality clients with unified front-desk operations and direct booking websites.',
+    chips: ['Consultants', 'Agencies'],
+    bundle: {
+      name: 'Complete Hospitality Stack',
+      includes: 'PMS · Channel Manager · Booking Engine · POS'
+    },
+    highlights: [
+      { label: 'Partner Join Fee', value: 'Free', tone: 'blue' },
+      { label: 'Commission', value: 'Recurring', tone: 'pink' }
+    ]
+  },
+
+  techCard: {
+    title: 'Technology partners',
+    description:
+      'Integrate OTAs, payment gateways, accounting tools, or hotel PBX phone systems.',
+    rows: [
+      { label: 'OTA & Payment APIs', value: 'Connected' },
+      { label: 'Hotel PBX & POS', value: 'Synced' }
+    ],
+    note: 'Certified integration'
+  },
+
+  operatorsCard: {
+    title: 'Tour operators',
+    description:
+      'Connect DMCs and tour operators with contracted hotel rates and live allotments.',
+    badge: 'B2B Operator Panel',
+    items: [
+      { name: 'Contracted room rates', status: 'Live' },
+      { name: 'Instant allotment sync', status: 'Confirmed' }
+    ]
+  },
+
+  tracksDirectory: {
+    title: 'Choose your partner track',
+    description:
+      'Select any partnership track below to jump directly to the application form.',
+    badge: 'Partner Program',
+    rows: [
+      {
+        id: 'Resellers',
+        name: 'Resellers',
+        status: 'Apply as reseller'
+      },
+      {
+        id: 'Hotel Consultants & Agencies',
+        name: 'Hotel Consultants & Agencies',
+        status: 'Apply as agency'
+      },
+      {
+        id: 'Technology Partners',
+        name: 'Technology Partners',
+        status: 'Apply as tech partner'
+      },
+      {
+        id: 'Tour Operators',
+        name: 'Tour Operators',
+        status: 'Apply as operator'
+      }
+    ],
+    footer: 'Backed by our Colombo onboarding, training & support team'
+  }
+}
+
 export const partnerTracksData = {
   eyebrow: 'Partner Program',
   headingLine1: 'Four Ways To Partner',
@@ -29,9 +128,6 @@ export const partnerTracksData = {
   partnerTypes: [
     {
       id: 'Resellers',
-      visual: 'resellers',
-      layout: 'media-top',
-      featured: false,
       title: 'Resellers',
       description:
         'Offer the full SaaSBeds cloud console—PMS, channel manager, booking engine, and restaurant POS—to hotels, resorts, and villas in your region.',
@@ -39,9 +135,6 @@ export const partnerTracksData = {
     },
     {
       id: 'Hotel Consultants & Agencies',
-      visual: 'agencies',
-      layout: 'media-bottom',
-      featured: true,
       title: 'Hotel Consultants & Agencies',
       description:
         'Equip your hospitality clients with unified front-desk operations, direct booking websites, and live OTA rate sync backed by our Colombo team.',
@@ -49,9 +142,6 @@ export const partnerTracksData = {
     },
     {
       id: 'Technology Partners',
-      visual: 'technology',
-      layout: 'media-top',
-      featured: false,
       title: 'Technology Partners',
       description:
         'Integrate online travel agencies, payment gateways, accounting tools, or hotel PBX phone systems directly with the SaaSBeds platform.',
@@ -59,15 +149,121 @@ export const partnerTracksData = {
     },
     {
       id: 'Tour Operators',
-      visual: 'operators',
-      layout: 'media-bottom',
-      featured: false,
       title: 'Tour Operators',
       description:
         'Connect destination management companies and tour operators with contracted hotel rates, allotments, and instant digital reservation tracking.',
       ctaText: 'Apply as operator'
     }
   ]
+}
+
+/* ==================================================
+   SECTION 3 — PARTNER BENEFITS & HOW IT WORKS (FoodOrderingFeatureRows Layout)
+================================================== */
+
+export const partnerBenefitsBentoIntro = {
+  eyebrow: '+ Partner Benefits',
+  title: 'Built To Help Your Hospitality Network Succeed',
+  description:
+    'Recurring commissions, dedicated product training from our Colombo team, co-marketing kits, and a clear four-step path to launch.'
+}
+
+export const partnerBenefitsBentoCards = {
+  program: {
+    title: 'How The Partner Program Works',
+    description:
+      'Apply, onboard with our Colombo specialists, introduce SaaSBeds to properties, and grow recurring revenue.',
+    image: partnerHeroImg,
+    alt: 'Hospitality specialists and partners collaborating on the SaaSBeds cloud console',
+    pills: ['01 Apply', '02 Onboard', '03 Sell', '04 Earn'],
+    cta: 'Apply now'
+  },
+
+  workflow: {
+    title: 'Four-Step Partner Path',
+    description:
+      'From application to recurring revenue while our team handles property setup and support.',
+    feed: [
+      {
+        id: '01 · Apply & 02 · Onboard',
+        time: 'Colombo training & sandbox demo access',
+        status: 'Free to join',
+        tone: 'lime'
+      },
+      {
+        id: '03 · Sell & Launch',
+        time: 'Refer hotels, resorts, villas or integrations',
+        status: 'Sales kits',
+        tone: 'white'
+      },
+      {
+        id: '04 · Earn Recurring Revenue',
+        time: 'Setup, data import & 0112 000 562 support included',
+        status: 'Active',
+        tone: 'green'
+      }
+    ],
+    note: 'Setup & support handled',
+    value: '4',
+    suffix: 'simple steps'
+  },
+
+  commission: {
+    title: 'Recurring Commission',
+    description:
+      'Earn structured referral and reseller commissions across active properties, tailored to your partnership tier and room volume.',
+    chip: 'Structured partner tiers',
+    listing: {
+      initial: '$',
+      name: 'Active Property Portfolio',
+      meta: 'LKR & USD recurring payout',
+      status: 'Tiered'
+    },
+    footnote: 'Free to join · Tailored to your tier and room volume'
+  },
+
+  training: {
+    title: 'Dedicated Product Training',
+    description:
+      'Receive hands-on onboarding sessions, sandbox demo accounts, and step-by-step video guides from our product specialists in Colombo.',
+    tickets: [
+      {
+        channel: 'Colombo Team',
+        id: 'Live',
+        tone: 'lime',
+        lines: ['Live onboarding sessions', 'Sandbox demo accounts']
+      },
+      {
+        channel: 'Self-Paced',
+        id: '24/7',
+        tone: 'green',
+        lines: ['Step-by-step video guides', 'Property setup guides']
+      }
+    ],
+    outputs: [
+      { label: 'Sandbox', value: 'Full demo console' },
+      { label: 'Specialists', value: 'Colombo product team' },
+      { label: 'Cost', value: 'Included free' }
+    ]
+  },
+
+  marketing: {
+    title: 'Co-Marketing & Sales Kits',
+    description:
+      'Access ready-to-share product decks, brochures, solution briefs, and joint promotional campaigns for your hospitality audience.',
+    week: [
+      { label: 'Decks', dineIn: 68, online: 34 },
+      { label: 'Briefs', dineIn: 76, online: 42 },
+      { label: 'Demos', dineIn: 84, online: 48 },
+      { label: 'Events', dineIn: 72, online: 44 },
+      { label: 'Social', dineIn: 88, online: 56 },
+      { label: 'Co-op', dineIn: 94, online: 62 },
+      { label: 'Leads', dineIn: 82, online: 52 }
+    ],
+    legend: ['Sales kits', 'Co-marketing'],
+    note: 'Partner enablement',
+    headline: 'Ready to share'
+  }
 }
 
 export const partnerBenefitsData = {

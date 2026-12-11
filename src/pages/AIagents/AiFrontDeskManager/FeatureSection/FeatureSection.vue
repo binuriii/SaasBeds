@@ -1,42 +1,53 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
+
 import {
-  featureSectionHeader,
-  topChatCard,
-  topWorkflowCard,
-  bottomFeatureCards
+  featuresHeading,
+  propertyKnowledge,
+  liveRates,
+  bookingGuide,
+  suggestExtras,
+  staffEscalation
 } from './FeatureSection.js'
+
 import './FeatureSection.css'
 
 const root = ref(null)
-const visible = ref(false)
+
+const escalationState = (item) => {
+  if (item.level <= item.threshold * 0.6) return 'is-critical'
+  if (item.level <= item.threshold * 1.4) return 'is-low'
+  return 'is-ok'
+}
+
 let observer = null
 
 onMounted(() => {
   if (!root.value) return
+
+  const elements = root.value.querySelectorAll('[data-fdm-reveal]')
 
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches
 
   if (reducedMotion || !('IntersectionObserver' in window)) {
-    visible.value = true
+    elements.forEach((el) => el.classList.add('is-visible'))
     return
   }
 
+  root.value.classList.add('fdm--animated')
+
   observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        visible.value = true
-      }
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting)
+      })
     },
-    {
-      threshold: 0.1
-    }
+    { threshold: 0 }
   )
 
-  observer.observe(root.value)
+  elements.forEach((el) => observer.observe(el))
 })
 
 onBeforeUnmount(() => {
@@ -45,227 +56,225 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <CurvedSection tone="white">
-    <div
-      ref="root"
-      class="fdm-bento"
-      :class="{ 'fdm-bento--visible': visible }"
-    >
-      <div class="fdm-bento__container">
-        <!-- Header Row matching reference (Left Title + Right Pill Button) -->
-        <div class="fdm-bento__header fdm-b-reveal">
-          <div>
-            <span class="fdm-bento__eyebrow">
-              + {{ featureSectionHeader.eyebrow }}
-            </span>
-            <h2>
-              <span>{{ featureSectionHeader.titleLine1 }}</span>
-              <span>{{ featureSectionHeader.titleLine2 }}</span>
-            </h2>
-          </div>
+  <section class="fdm-section section" aria-labelledby="fdm-title">
+    <div class="container">
+      <div ref="root" class="fdm">
 
-          <a
-            :href="featureSectionHeader.ctaHref"
-            class="fdm-bento__header-btn"
-          >
-            <span>{{ featureSectionHeader.ctaText }}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <header class="fdm__heading" data-fdm-reveal>
+          <h2 id="fdm-title">{{ featuresHeading.title }}</h2>
+          <p class="lead">{{ featuresHeading.description }}</p>
+        </header>
 
-        <!-- 6-Column Bento Grid: 2 Large Top Cards + 3 Equal Bottom Cards -->
-        <div class="fdm-bento__grid">
-          <!-- Top-Left Card: Knows your property (Blue Gradient + Guest Chat) -->
-          <article class="fdm-chat-card fdm-b-reveal">
-            <div class="fdm-chat-card__head">
-              <span class="fdm-chat-card__eyebrow">
-                {{ topChatCard.eyebrow }}
+        <div class="fdm__grid">
+
+          <!-- 01 KNOWS YOUR PROPERTY -->
+          <article class="fdm-card fdm-knowledge" data-fdm-reveal style="--delay: 0ms">
+            <div class="fdm-card__head">
+              <div>
+                <h3>{{ propertyKnowledge.title }}</h3>
+                <p>{{ propertyKnowledge.text }}</p>
+              </div>
+              <span class="fdm-pill fdm-pill--glass">
+                <span class="fdm-dot"></span>
+                {{ propertyKnowledge.pill }}
               </span>
-              <h3>{{ topChatCard.headline }}</h3>
             </div>
 
-            <div class="fdm-chat-window" aria-label="Guest chat preview">
-              <div class="fdm-chat-window__bot">
-                <span class="fdm-chat-window__avatar" aria-hidden="true"></span>
-                <span class="fdm-chat-window__name">{{ topChatCard.botName }}</span>
-              </div>
+            <ol class="fdm-timeline">
+              <li
+                v-for="(step, index) in propertyKnowledge.steps"
+                :key="step.label"
+                class="fdm-timeline__item fdm-stagger"
+                :class="{ 'is-open': step.status === 'Open' }"
+                :style="{ '--index': index }"
+              >
+                <span class="fdm-timeline__node">
+                  <svg
+                    v-if="step.status === 'Done'"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 5 5 9-10" />
+                  </svg>
+                  <span v-else>{{ index + 1 }}</span>
+                </span>
 
+                <span class="fdm-timeline__body">
+                  <span class="fdm-timeline__label">{{ step.label }}</span>
+                  <span class="fdm-timeline__meta">{{ step.who }} · {{ step.time }}</span>
+                </span>
+
+                <span class="fdm-timeline__status">{{ step.status }}</span>
+              </li>
+            </ol>
+          </article>
+
+          <!-- 02 LIVE AVAILABILITY AND PRICES -->
+          <article class="fdm-card fdm-rates" data-fdm-reveal style="--delay: 100ms">
+            <div class="fdm-card__head">
+              <div>
+                <h3>{{ liveRates.title }}</h3>
+                <p>{{ liveRates.text }}</p>
+              </div>
+              <span class="fdm-pill">{{ liveRates.pill }}</span>
+            </div>
+
+            <div class="fdm-chipgroup">
+              <span class="fdm-chipgroup__label">Rooms</span>
+              <span
+                v-for="(room, index) in liveRates.roomTypes"
+                :key="room"
+                class="fdm-chip fdm-chip--room fdm-stagger"
+                :style="{ '--index': index }"
+              >{{ room }}</span>
+            </div>
+
+            <div class="fdm-chipgroup">
+              <span class="fdm-chipgroup__label">Plans</span>
+              <span
+                v-for="(plan, index) in liveRates.mealPlans"
+                :key="plan"
+                class="fdm-chip fdm-chip--meal fdm-stagger"
+                :style="{ '--index': index + 2 }"
+              >{{ plan }}</span>
+            </div>
+
+            <div class="fdm-items">
               <div
-                v-for="(msg, idx) in topChatCard.messages"
-                :key="idx"
-                class="fdm-chat-bubble"
-                :class="
-                  msg.sender === 'guest'
-                    ? 'fdm-chat-bubble--guest'
-                    : 'fdm-chat-bubble--bot'
-                "
+                v-for="(item, index) in liveRates.items"
+                :key="item.name"
+                class="fdm-item fdm-stagger"
+                :style="{ '--index': index + 4 }"
               >
-                {{ msg.text }}
+                <span class="fdm-item__name">{{ item.name }}</span>
+                <span class="fdm-item__tags">
+                  <span class="fdm-tag">{{ item.roomType }}</span>
+                  <span class="fdm-tag fdm-tag--alt">{{ item.mealPlan }}</span>
+                </span>
               </div>
             </div>
           </article>
 
-          <!-- Top-Right Card: Guides guests to book (Neutral + Workflow Diagram) -->
-          <article
-            class="fdm-flow-card fdm-b-reveal"
-            style="transition-delay: 80ms"
-          >
-            <div class="fdm-flow-card__head">
-              <span class="fdm-flow-card__eyebrow">
-                {{ topWorkflowCard.eyebrow }}
+          <!-- 03 GUIDES GUESTS TO BOOK -->
+          <article class="fdm-card fdm-guide" data-fdm-reveal style="--delay: 150ms">
+            <div class="fdm-card__head">
+              <div>
+                <h3>{{ bookingGuide.title }}</h3>
+                <p>{{ bookingGuide.text }}</p>
+              </div>
+              <span class="fdm-pill">{{ bookingGuide.pill }}</span>
+            </div>
+
+            <div class="fdm-guide-list">
+              <div
+                v-for="(step, index) in bookingGuide.items"
+                :key="step.name"
+                class="fdm-guide-row fdm-stagger"
+                :style="{ '--index': index }"
+              >
+                <span class="fdm-guide-row__avatar" :class="`fdm-guide-row__avatar--${index}`">
+                  {{ index + 1 }}
+                </span>
+
+                <span class="fdm-guide-row__body">
+                  <span class="fdm-guide-row__name">{{ step.name }}</span>
+                  <span class="fdm-guide-row__meta">{{ step.detail }}</span>
+                </span>
+
+                <span class="fdm-spark" aria-hidden="true">
+                  <span
+                    v-for="(h, i) in step.history"
+                    :key="i"
+                    :style="{ '--h': h + '%', '--i': i }"
+                  ></span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 SUGGESTS EXTRAS -->
+          <article class="fdm-card fdm-extras" data-fdm-reveal style="--delay: 0ms">
+            <div class="fdm-card__head">
+              <div>
+                <h3>{{ suggestExtras.title }}</h3>
+                <p>{{ suggestExtras.text }}</p>
+              </div>
+              <span class="fdm-pill">{{ suggestExtras.pill }}</span>
+            </div>
+
+            <div class="fdm-move fdm-stagger" style="--index: 0">
+              <span class="fdm-node">{{ suggestExtras.from }}</span>
+
+              <span class="fdm-move__mid">
+                <span class="fdm-move__qty">
+                  {{ suggestExtras.moved.qty }} × {{ suggestExtras.moved.item }}
+                </span>
+                <span class="fdm-move__line">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12h16M14 6l6 6-6 6" />
+                  </svg>
+                </span>
               </span>
-              <h3>{{ topWorkflowCard.headline }}</h3>
+
+              <span class="fdm-node fdm-node--to">{{ suggestExtras.to }}</span>
             </div>
 
-            <div class="fdm-flow-diagram" aria-hidden="true">
-              <!-- Start Node -->
-              <div class="fdm-flow-pill">
-                <span>{{ topWorkflowCard.startNode }}</span>
-              </div>
-
-              <!-- Down Arrow -->
-              <svg class="fdm-flow-arrow" viewBox="0 0 16 36" fill="none">
-                <line x1="8" y1="0" x2="8" y2="31" stroke="currentColor" stroke-width="1.3" />
-                <path d="M4.5 28L8 32L11.5 28" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-
-              <!-- Middle Agent Node -->
-              <div class="fdm-flow-pill">
-                <span class="fdm-flow-pill__icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
+            <div class="fdm-highlight fdm-stagger" style="--index: 1">
+              <span class="fdm-highlight__name">{{ suggestExtras.highlight.item }}</span>
+              <span class="fdm-highlight__counts">
+                <span class="fdm-highlight__old">{{ suggestExtras.highlight.baseLabel }}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+                <span class="fdm-highlight__new">{{ suggestExtras.highlight.finalLabel }}</span>
+                <span class="fdm-highlight__diff">
+                  {{ suggestExtras.highlight.badge }}
                 </span>
-                <span>{{ topWorkflowCard.agentNode.label }}</span>
-                <span class="fdm-flow-pill__dark-tag">
-                  {{ topWorkflowCard.agentNode.badge }}
-                </span>
+              </span>
+            </div>
+          </article>
+
+          <!-- 05 PASSES COMPLEX REQUESTS TO STAFF -->
+          <article class="fdm-card fdm-handoff" data-fdm-reveal style="--delay: 100ms">
+            <div class="fdm-card__head">
+              <div>
+                <h3>{{ staffEscalation.title }}</h3>
+                <p>{{ staffEscalation.text }}</p>
               </div>
+              <span class="fdm-pill">
+                <span class="fdm-dot fdm-dot--dark"></span>
+                {{ staffEscalation.pill }}
+              </span>
+            </div>
 
-              <!-- Down Arrow -->
-              <svg class="fdm-flow-arrow" viewBox="0 0 16 36" fill="none">
-                <line x1="8" y1="0" x2="8" y2="31" stroke="currentColor" stroke-width="1.3" />
-                <path d="M4.5 28L8 32L11.5 28" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-
-              <!-- Router Node -->
-              <div class="fdm-flow-pill">
-                <span class="fdm-flow-pill__icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <line x1="12" y1="5" x2="12" y2="19" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
-                </span>
-                <span>{{ topWorkflowCard.routerNode }}</span>
-              </div>
-
-              <!-- Split Curved Arrows -->
-              <svg class="fdm-flow-split-svg" viewBox="0 0 240 44" fill="none">
-                <path
-                  d="M120 0V14C120 21 114 24 106 24H36C28 24 22 28 22 36V40"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                />
-                <path
-                  d="M18.5 36.5L22 40.5L25.5 36.5"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M120 0V14C120 21 126 24 134 24H204C212 24 218 28 218 36V40"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                />
-                <path
-                  d="M214.5 36.5L218 40.5L221.5 36.5"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-
-              <!-- Two Outcome Branches -->
-              <div class="fdm-flow-branches">
-                <div class="fdm-flow-branch-pill">
-                  <span>{{ topWorkflowCard.leftBranch.label }}</span>
-                  <span class="fdm-flow-branch-tag fdm-flow-branch-tag--blue">
-                    {{ topWorkflowCard.leftBranch.tag }}
-                  </span>
+            <div class="fdm-stock-list">
+              <div
+                v-for="(item, index) in staffEscalation.items"
+                :key="item.name"
+                class="fdm-stock fdm-stagger"
+                :class="escalationState(item)"
+                :style="{ '--index': index }"
+              >
+                <div class="fdm-stock__top">
+                  <span class="fdm-stock__name">{{ item.name }}</span>
+                  <span class="fdm-stock__badge">{{ item.badge }}</span>
                 </div>
 
-                <div class="fdm-flow-branch-pill">
-                  <span>{{ topWorkflowCard.rightBranch.label }}</span>
-                  <span class="fdm-flow-branch-tag fdm-flow-branch-tag--amber">
-                    {{ topWorkflowCard.rightBranch.tag }}
-                  </span>
+                <div class="fdm-stock__bar" aria-hidden="true">
+                  <span class="fdm-stock__fill" :style="{ '--level': item.level + '%' }"></span>
+                  <span class="fdm-stock__min" :style="{ left: item.threshold + '%' }"></span>
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Bottom 3 Equal-Width Cards aligned flush with outer edges -->
-          <article
-            v-for="(card, index) in bottomFeatureCards"
-            :key="card.id"
-            class="fdm-subcard fdm-b-reveal"
-            :style="{ transitionDelay: `${(index + 2) * 70}ms` }"
-          >
-            <div class="fdm-subcard__icon" aria-hidden="true">
-              <!-- Rates / Availability icon -->
-              <svg
-                v-if="card.icon === 'rates'"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <line x1="4" y1="6" x2="20" y2="6" />
-                <line x1="7" y1="12" x2="17" y2="12" />
-                <line x1="10" y1="18" x2="14" y2="18" />
-              </svg>
-
-              <!-- Suggests Extras icon -->
-              <svg
-                v-else-if="card.icon === 'extras'"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-              </svg>
-
-              <!-- Staff Handover icon -->
-              <svg
-                v-else
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <polyline points="16 11 18 13 22 9" />
-              </svg>
-            </div>
-
-            <div class="fdm-subcard__copy">
-              <h3>{{ card.title }}</h3>
-              <p>{{ card.description }}</p>
-            </div>
-          </article>
         </div>
       </div>
     </div>
-  </CurvedSection>
+  </section>
 </template>

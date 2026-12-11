@@ -1,47 +1,42 @@
-export const twoAgentsSection = {
-  eyebrow: 'Meet Your AI Team',
-  title: 'Two AI agents built around your live hotel data',
-  description:
-    'One assistant speeds up daily front-desk work inside your console, while the other helps website visitors book direct around the clock.'
+const local = import.meta.glob(
+  '../../../../assets/AiAgentsOverview/*.{png,jpg,jpeg,webp,avif,svg}',
+  { eager: true, query: '?url', import: 'default' }
+)
+
+const resolveImage = (name) => {
+  const stem = (value) =>
+    value
+      .split('/')
+      .pop()
+      .replace(/\.[^.]+$/, '')
+      .toLowerCase()
+  const key = Object.keys(local).find((k) => stem(k) === stem(name))
+  return key ? local[key] : ''
 }
 
-export const agentsList = [
+export const twoAgentsIntro = {
+  title: 'Two AI agents built around your live hotel data',
+  image: resolveImage('frontdesk'),
+  alt: 'Hotel front desk running on SaaSBeds',
+  primaryText: 'Book a demo',
+  primaryHref: 'https://saasbeds.com/book-a-demo/'
+}
+
+export const agentFeatures = [
   {
-    id: 'ai-receptionist',
-    tag: 'For Hotel Staff',
+    id: '01',
     title: 'AI Receptionist — for staff.',
     description:
       'On every page of the console. Answers availability and rate questions, drafts reservations and answers management questions.',
-    ctaText: 'Explore AI Receptionist',
-    ctaHref: '/features/ai-receptionist',
-    mockup: {
-      avatars: ['FD', 'GM', 'RS'],
-      statusLabel: 'Verified PMS Data',
-      actionBadge: 'Console AI',
-      promptText: 'Is there a room on the 20th?',
-      resultLabel: 'Deluxe Double • Half Board • LKR 32,000 / $105',
-      resultBadge: 'Draft Ready',
-      footerTitle: 'Reservation Draft Prepared',
-      footerSubtitle: 'Availability & rate re-checked before confirmation'
-    }
+    image: resolveImage('AIReceptionist'),
+    alt: 'AI Receptionist inside the SaaSBeds hotel console'
   },
   {
-    id: 'ai-front-desk-manager',
-    tag: 'For Website Guests',
+    id: '02',
     title: 'AI Front Desk Manager — for guests.',
     description:
       'On your website and booking engine. Answers questions at any hour and guides guests to book direct.',
-    ctaText: 'Explore AI Front Desk Manager',
-    ctaHref: '/features/ai-front-desk-manager',
-    mockup: {
-      avatars: ['GU', 'AI'],
-      statusLabel: '24/7 Live Website',
-      actionBadge: 'Direct Booking',
-      promptText: 'Do you have a family suite free this weekend?',
-      resultLabel: 'Family Suite • BB • 0% OTA Commission',
-      resultBadge: 'Book Direct',
-      footerTitle: 'Booking Engine Handover',
-      footerSubtitle: 'Guests guided straight to direct checkout'
-    }
+    image: resolveImage('AIFrontDesk'),
+    alt: 'AI Front Desk Manager assisting website guests'
   }
 ]
