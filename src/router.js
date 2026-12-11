@@ -24,6 +24,7 @@ import Hotels from "./pages/Solutions/Hotels/Hotels.vue";
 import Resorts from "./pages/Solutions/Resorts/Resorts.vue";
 import Villas from "./pages/Solutions/Villas/Villas.vue";
 import BoutiqueHotels from "./pages/Solutions/BoutiqueHotels/BoutiqueHotels.vue";
+import GuestHouses from "./pages/Solutions/GuestHouses/GuestHouses.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -153,6 +154,11 @@ export default createRouter({
       path: "/solutions/boutique-hotels",
       name: "boutique-hotels",
       component: BoutiqueHotels,
+    },
+    {
+      path: "/solutions/guest-houses",
+      name: "guest-houses",
+      component: GuestHouses,
     },
 
     {
