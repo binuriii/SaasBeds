@@ -1,0 +1,649 @@
+.ahinc-section {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.ahinc {
+  --ahinc-blue: var(--color-blue-dark, #153c94);
+  --ahinc-gap: clamp(12px, 1.6vw, 24px);
+  --ahinc-radius: clamp(24px, 3vw, 42px);
+  --ahinc-padding: clamp(20px, 2.5vw, 38px);
+
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-primary);
+}
+
+.ahinc *,
+.ahinc *::before,
+.ahinc *::after {
+  box-sizing: border-box;
+}
+
+.ahinc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ==================================================
+   SECTION HEADING
+================================================== */
+
+.ahinc__heading {
+  margin-bottom: clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+
+.ahinc__heading > * {
+  margin-inline: auto;
+}
+
+.ahinc__heading h2 {
+  margin: 0 auto var(--space-2);
+}
+
+.ahinc__heading .lead {
+  max-width: 52ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ==================================================
+   BENTO GRID
+================================================== */
+
+.ahinc__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    "units units units units units units units hk hk hk hk hk"
+    "audit audit audit audit summary summary summary summary summary summary summary summary"
+    "guests guests guests guests summary summary summary summary summary summary summary summary";
+  gap: var(--ahinc-gap);
+  padding: var(--ahinc-gap);
+  background: #e9edf1;
+  border-radius: calc(var(--ahinc-radius) + 10px);
+}
+
+/* ==================================================
+   SHARED CARD
+================================================== */
+
+.ahinc-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--ahinc-padding);
+  background: var(--color-white);
+  color: var(--color-black);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--ahinc-radius);
+}
+
+.ahinc-card__head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ahinc-card__head > div {
+  min-width: 0;
+}
+
+.ahinc-card h3 {
+  margin: 0;
+  text-align: left;
+}
+
+.ahinc-card p {
+  max-width: 44ch;
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ==================================================
+   SCROLL REVEAL
+================================================== */
+
+.ahinc--animated [data-ahinc-reveal] {
+  opacity: 0;
+  transform: translateY(30px) scale(0.985);
+  transition:
+    opacity 800ms var(--ease),
+    transform 900ms var(--ease);
+  transition-delay: 0ms;
+}
+
+.ahinc--animated [data-ahinc-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.ahinc--animated .ahinc-stagger {
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 500ms var(--ease),
+    translate 500ms var(--ease);
+}
+
+.ahinc--animated .is-visible .ahinc-stagger {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(250ms + var(--index, 0) * 85ms);
+}
+
+/* ==================================================
+   SHARED PILLS
+================================================== */
+
+.ahinc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 9px 13px;
+  background: #f5f6f8;
+  border: 1px solid #eef0f3;
+  border-radius: var(--radius-pill);
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ahinc-pill--dark {
+  align-self: flex-start;
+  background: #151918;
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.ahinc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ahinc-tone--blue {
+  background: var(--color-blue-light, #d3f4ff);
+}
+
+.ahinc-tone--pink {
+  background: var(--color-pink, #f7e1f6);
+}
+
+.ahinc-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--ahinc-blue);
+  border-radius: 50%;
+}
+
+/* ==================================================
+   01 — ROOM MANAGER & RATES (DARK)
+================================================== */
+
+.ahinc-units {
+  grid-area: units;
+  background: #010101;
+  color: var(--color-white);
+}
+
+.ahinc-units .ahinc-card__head p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ahinc-units__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-3);
+}
+
+.ahinc-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.ahinc-seg__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 6px 14px;
+  color: rgba(255, 255, 255, 0.65);
+  border-radius: 9px;
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 500;
+}
+
+.ahinc-seg__item.is-active {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.ahinc-rates {
+  margin-top: 18px;
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.ahinc-rates__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-variant-numeric: tabular-nums;
+}
+
+.ahinc-rates__row:last-child {
+  border-bottom: 0;
+}
+
+.ahinc-rates__row strong {
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 500;
+}
+
+.ahinc-rates__row span {
+  font-size: clamp(13px, 1.2vw, 17px);
+}
+
+.ahinc-rates__row--head {
+  padding-block: 12px;
+}
+
+.ahinc-rates__row--head span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ==================================================
+   02 — HOUSEKEEPING
+================================================== */
+
+.ahinc-hk {
+  grid-area: hk;
+}
+
+.ahinc-bundle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-3);
+  padding: 14px;
+  background: #f5f6f8;
+  border: 1px solid #eef0f3;
+  border-radius: 14px;
+}
+
+.ahinc-bundle__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--color-white);
+  color: var(--ahinc-blue);
+  border-radius: 50%;
+}
+
+.ahinc-bundle__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ahinc-bundle strong,
+.ahinc-bundle small {
+  display: block;
+}
+
+.ahinc-bundle strong {
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 500;
+}
+
+.ahinc-bundle small {
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: clamp(11px, 0.9vw, 13px);
+}
+
+.ahinc-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ahinc-price {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.ahinc-price small {
+  color: #26576a;
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 500;
+}
+
+.ahinc-price strong {
+  font-size: clamp(18px, 1.9vw, 27px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* ==================================================
+   03 — NIGHT AUDIT
+================================================== */
+
+.ahinc-audit {
+  grid-area: audit;
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.ahinc-audit__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.ahinc-audit__rows,
+.ahinc-guests__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ahinc-audit__row,
+.ahinc-guests__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f2f4f7;
+  border-radius: 12px;
+}
+
+.ahinc-audit__row span,
+.ahinc-guests__item span {
+  color: var(--color-text-muted);
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+.ahinc-audit__row strong,
+.ahinc-guests__item strong {
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ahinc-audit .ahinc-pill--dark {
+  margin-top: 14px;
+}
+
+/* ==================================================
+   04 — GUEST PROFILES & REPORTS
+================================================== */
+
+.ahinc-guests {
+  grid-area: guests;
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.ahinc-guests__room {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+.ahinc-guests__list {
+  margin-top: 12px;
+}
+
+/* ==================================================
+   05 — SUMMARY LIST
+================================================== */
+
+.ahinc-summary {
+  grid-area: summary;
+  padding: clamp(20px, 2.3vw, 34px);
+}
+
+.ahinc-summary__list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: 15px;
+}
+
+.ahinc-summary__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
+  flex: 1;
+  min-height: 46px;
+  padding: 8px 5px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.ahinc-summary__index {
+  flex-shrink: 0;
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  color: #252b32;
+}
+
+.ahinc-summary__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: transform 350ms var(--ease);
+}
+
+.ahinc-summary__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ahinc-summary__icon--0 {
+  background: var(--color-pink);
+  color: #94719d;
+}
+.ahinc-summary__icon--1 {
+  background: var(--color-green-light);
+  color: #558664;
+}
+.ahinc-summary__icon--2 {
+  background: var(--color-blue-light);
+  color: var(--ahinc-blue);
+}
+.ahinc-summary__icon--3 {
+  background: var(--color-lime);
+  color: #796b25;
+}
+.ahinc-summary__icon--4 {
+  background: #e3edff;
+  color: var(--ahinc-blue);
+}
+.ahinc-summary__icon--5 {
+  background: #d1f9d6;
+  color: #1f5c35;
+}
+
+.ahinc-summary__name {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(13px, 1.1vw, 15.5px);
+  font-weight: 500;
+}
+
+.ahinc-summary__status {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  background: var(--color-green-light);
+  color: #2f6b3d;
+  border-radius: var(--radius-pill);
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ahinc-summary__row:hover {
+  background: #f7f9fc;
+}
+
+.ahinc-summary__row:hover .ahinc-summary__icon {
+  transform: scale(1.1);
+}
+
+.ahinc-summary__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f3;
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 1100px) {
+  .ahinc__grid {
+    grid-template-areas:
+      "units units units units units units units units units units units units"
+      "hk hk hk hk hk hk audit audit audit audit audit audit"
+      "guests guests guests guests guests guests summary summary summary summary summary summary";
+  }
+
+  .ahinc-card__head {
+    flex-wrap: wrap;
+  }
+
+  .ahinc-chips {
+    justify-content: flex-start;
+  }
+
+  .ahinc-summary__status {
+    display: none;
+  }
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 700px) {
+  .ahinc {
+    --ahinc-radius: 25px;
+    --ahinc-gap: 12px;
+    --ahinc-padding: 22px;
+  }
+
+  .ahinc__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "units"
+      "hk"
+      "audit"
+      "guests"
+      "summary";
+    padding: 10px;
+    border-radius: 32px;
+  }
+
+  .ahinc-summary__status {
+    display: inline-flex;
+  }
+
+  .ahinc-summary__row {
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ahinc-card {
+    padding: 18px;
+  }
+
+  .ahinc-pill {
+    font-size: 10px;
+  }
+
+  .ahinc-summary__status {
+    display: none;
+  }
+
+  .ahinc-prices {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================
+   TOUCH DEVICES
+================================================== */
+
+@media (hover: none) {
+  .ahinc-summary__row:hover .ahinc-summary__icon {
+    transform: none;
+  }
+}
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ahinc *,
+  .ahinc *::before,
+  .ahinc *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ahinc--animated [data-ahinc-reveal],
+  .ahinc--animated .ahinc-stagger {
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+}
