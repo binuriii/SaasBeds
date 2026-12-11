@@ -1,357 +1,300 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from "vue";
 import {
-  resortsIncludedIntro,
-  packagesCard,
-  fnbCard,
-  operationsCard,
-  b2bCard
-} from './ResortsIncludedData.js'
-import './ResortsIncluded.css'
+  heading,
+  packagesBlock,
+  fnbBlock,
+  operationsBlock,
+  b2bBlock,
+  summaryBlock,
+} from "./ResortsIncludedData.js";
+import "./ResortsIncluded.css";
 
-const root = ref(null)
-let observer
+const root = ref(null);
+let observer = null;
+
+/* Line icons matching the 4 core resort blocks */
+const rowIcons = [
+  "M3 8h18v13H3zM12 8v13M3 12h18M12 8C2 8 5-2 12 8M12 8C22 8 19-2 12 8",
+  "M4 3v7a3 3 0 0 0 6 0V3M7 3v18M16 3v18M16 3c3 0 4 3 4 6s-1 5-4 5",
+  "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 12l2 2 4-4",
+  "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
+];
 
 onMounted(() => {
-  if (!root.value) return
-  const els = root.value.querySelectorAll('[data-ri-reveal]')
-  if (
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    !('IntersectionObserver' in window)
-  ) {
-    els.forEach((el) => el.classList.add('is-visible'))
-    return
-  }
-  root.value.classList.add('ri--animated')
-  observer = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((entry) =>
-        entry.target.classList.toggle('is-visible', entry.isIntersecting)
-      ),
-    { threshold: 0.08 }
-  )
-  els.forEach((el) => observer.observe(el))
-})
+  if (!root.value) return;
 
-onBeforeUnmount(() => observer?.disconnect())
+  const elements = root.value.querySelectorAll("[data-rsi-reveal]");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    elements.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  root.value.classList.add("rsi--animated");
+
+  observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+      });
+    },
+    { threshold: 0 },
+  );
+
+  elements.forEach((el) => observer.observe(el));
+});
+
+onBeforeUnmount(() => {
+  observer?.disconnect();
+});
 </script>
 
 <template>
-  <section class="ri-section section" aria-labelledby="resorts-included-title">
+  <section class="rsi-section section" aria-labelledby="rsi-title">
     <div class="container">
-      <div ref="root" class="ri">
-        <header class="ri__head" data-ri-reveal>
-          <h2 id="resorts-included-title">{{ resortsIncludedIntro.title }}</h2>
-          <p class="lead">{{ resortsIncludedIntro.description }}</p>
+      <div ref="root" class="rsi">
+        <!-- SECTION HEADING -->
+        <header class="rsi__heading" data-rsi-reveal>
+          <h2 id="rsi-title">{{ heading.title }}</h2>
+          <p class="lead">{{ heading.description }}</p>
         </header>
 
-        <div class="ri__bento">
-          <!-- 01 · Top-left card: Packages -->
-          <article class="ri-card ri-card--packages" data-ri-reveal style="--ri-i: 0">
-            <div class="ri-card__copy">
-              <h3>{{ packagesCard.title }}</h3>
-              <p>{{ packagesCard.description }}</p>
+        <div class="rsi__grid">
+          <!-- 01 PACKAGES (DARK) -->
+          <article
+            class="rsi-card rsi-packages"
+            data-rsi-reveal
+            style="--delay: 0ms"
+          >
+            <div class="rsi-card__head">
+              <div>
+                <h3>{{ packagesBlock.title }}</h3>
+                <p>{{ packagesBlock.description }}</p>
+              </div>
             </div>
 
-            <div class="ri-packages__media">
-              <img
-                v-if="packagesCard.image"
-                :src="packagesCard.image"
-                :alt="packagesCard.alt"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="ri-packages__shade" aria-hidden="true"></div>
-
-              <div class="ri-packages__pills" aria-label="Included package capabilities">
+            <div class="rsi-packages__controls">
+              <div class="rsi-seg">
                 <span
-                  v-for="pill in packagesCard.pills"
-                  :key="pill"
-                  class="ri-packages__pill"
+                  v-for="(market, index) in packagesBlock.markets"
+                  :key="market"
+                  class="rsi-seg__item rsi-stagger"
+                  :class="{ 'is-active': index === 0 }"
+                  :style="{ '--index': index }"
+                  >{{ market }}</span
                 >
-                  {{ pill }}
-                </span>
+              </div>
 
-                <span class="ri-packages__arrow" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </span>
+              <div class="rsi-seg rsi-seg--small">
+                <span
+                  v-for="(currency, index) in packagesBlock.currencies"
+                  :key="currency"
+                  class="rsi-seg__item"
+                  :class="{ 'is-active': index === 0 }"
+                  >{{ currency }}</span
+                >
+              </div>
+            </div>
 
-                <span class="ri-packages__pill">{{ packagesCard.endPill }}</span>
+            <div
+              class="rsi-rates"
+              role="table"
+              aria-label="Sample resort package matrix"
+            >
+              <div class="rsi-rates__row rsi-rates__row--head" role="row">
+                <span role="columnheader"></span>
+                <span
+                  v-for="plan in packagesBlock.plans"
+                  :key="plan.short"
+                  role="columnheader"
+                  :title="plan.label"
+                  >{{ plan.short }}</span
+                >
+              </div>
+
+              <div
+                v-for="(row, index) in packagesBlock.rows"
+                :key="row.label"
+                class="rsi-rates__row rsi-stagger"
+                :style="{ '--index': index }"
+                role="row"
+              >
+                <strong role="rowheader">{{ row.label }}</strong>
+                <span v-for="(value, i) in row.values" :key="i" role="cell">{{
+                  value
+                }}</span>
               </div>
             </div>
           </article>
 
-          <!-- 02 · Top-middle card: Food and beverage -->
-          <article class="ri-card ri-card--fnb" data-ri-reveal style="--ri-i: 1">
-            <div class="ri-card__copy">
-              <h3>{{ fnbCard.title }}</h3>
-              <p>{{ fnbCard.description }}</p>
+          <!-- 02 FOOD AND BEVERAGE -->
+          <article
+            class="rsi-card rsi-fnb"
+            data-rsi-reveal
+            style="--delay: 100ms"
+          >
+            <div class="rsi-card__head">
+              <div>
+                <h3>{{ fnbBlock.title }}</h3>
+                <p>{{ fnbBlock.description }}</p>
+              </div>
+
+              <ul class="rsi-chips">
+                <li v-for="chip in fnbBlock.chips" :key="chip" class="rsi-pill">
+                  {{ chip }}
+                </li>
+              </ul>
             </div>
 
-            <div class="ri-fnb__diagram">
-              <svg
-                class="ri-fnb__lines"
-                viewBox="0 0 320 140"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M160 28 C 110 34, 62 56, 36 106"
-                  stroke="#c8d8ee"
-                  stroke-width="1.4"
-                  stroke-dasharray="4 4"
-                />
-                <path
-                  d="M160 28 C 138 50, 124 76, 118 112"
-                  stroke="#c8d8ee"
-                  stroke-width="1.4"
-                  stroke-dasharray="4 4"
-                />
-                <path
-                  d="M160 28 C 182 50, 196 76, 202 112"
-                  stroke="#c8d8ee"
-                  stroke-width="1.4"
-                  stroke-dasharray="4 4"
-                />
-                <path
-                  d="M160 28 C 210 34, 258 56, 284 106"
-                  stroke="#c8d8ee"
-                  stroke-width="1.4"
-                  stroke-dasharray="4 4"
-                />
-              </svg>
-
-              <div class="ri-fnb__hub" :title="fnbCard.hubLabel">
+            <div class="rsi-bundle rsi-stagger" :style="{ '--index': 0 }">
+              <span class="rsi-bundle__icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.7"
+                  stroke-width="1.6"
                   stroke-linecap="round"
                   stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M16 3v18M16 3c3 0 4 3 4 6s-1 5-4 5"
+                  />
+                </svg>
+              </span>
+              <div>
+                <strong>{{ fnbBlock.bundle.name }}</strong>
+                <small>{{ fnbBlock.bundle.includes }}</small>
+              </div>
+            </div>
+
+            <div class="rsi-prices">
+              <div
+                v-for="(price, index) in fnbBlock.prices"
+                :key="price.label"
+                class="rsi-price rsi-stagger"
+                :class="`rsi-tone--${price.tone}`"
+                :style="{ '--index': index + 1 }"
+              >
+                <small>{{ price.label }}</small>
+                <strong>{{ price.value }}</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 OPERATIONS -->
+          <article
+            class="rsi-card rsi-ops"
+            data-rsi-reveal
+            style="--delay: 0ms"
+          >
+            <div class="rsi-ops__body">
+              <h3>{{ operationsBlock.title }}</h3>
+              <p>{{ operationsBlock.description }}</p>
+
+              <div class="rsi-ops__rows">
+                <div
+                  v-for="(row, index) in operationsBlock.rows"
+                  :key="row.label"
+                  class="rsi-ops__row rsi-stagger"
+                  :style="{ '--index': index }"
+                >
+                  <span>{{ row.label }}</span>
+                  <strong>{{ row.value }}</strong>
+                </div>
+              </div>
+
+              <span class="rsi-pill rsi-pill--dark">{{
+                operationsBlock.note
+              }}</span>
+            </div>
+          </article>
+
+          <!-- 04 B2B -->
+          <article
+            class="rsi-card rsi-b2b"
+            data-rsi-reveal
+            style="--delay: 100ms"
+          >
+            <div class="rsi-b2b__head">
+              <div>
+                <h3>{{ b2bBlock.title }}</h3>
+                <p>{{ b2bBlock.description }}</p>
+              </div>
+            </div>
+
+            <span class="rsi-pill rsi-b2b__room">{{ b2bBlock.tag }}</span>
+
+            <div class="rsi-b2b__list">
+              <div
+                v-for="(item, index) in b2bBlock.items"
+                :key="item.name"
+                class="rsi-b2b__item rsi-stagger"
+                :style="{ '--index': index }"
+              >
+                <span>{{ item.name }}</span>
+                <strong>{{ item.status }}</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 SUMMARY LIST -->
+          <article
+            class="rsi-card rsi-summary"
+            data-rsi-reveal
+            style="--delay: 100ms"
+          >
+            <div class="rsi-card__head">
+              <div>
+                <h3>{{ summaryBlock.title }}</h3>
+                <p>{{ summaryBlock.description }}</p>
+              </div>
+
+              <span class="rsi-pill">{{ summaryBlock.badge }}</span>
+            </div>
+
+            <div class="rsi-summary__list">
+              <div
+                v-for="(row, index) in summaryBlock.rows"
+                :key="row.name"
+                class="rsi-summary__row rsi-stagger"
+                :style="{ '--index': index }"
+              >
+                <span class="rsi-summary__index">
+                  {{ String(index + 1).padStart(2, "0") }}
+                </span>
+
+                <span
+                  class="rsi-summary__icon"
+                  :class="`rsi-summary__icon--${index}`"
                   aria-hidden="true"
                 >
-                  <rect x="3" y="4" width="18" height="12" rx="2.5" />
-                  <path d="M8 20h8M12 16v4" />
-                </svg>
-                <span class="ri-fnb__hub-dot" aria-hidden="true"></span>
-              </div>
-
-              <ul class="ri-fnb__nodes">
-                <li
-                  v-for="(node, idx) in fnbCard.nodes"
-                  :key="node.id"
-                  class="ri-fnb__node"
-                  :class="[`ri-fnb__node--${idx}`, `ri-tone--${node.tone}`]"
-                >
-                  <span class="ri-fnb__circle" aria-hidden="true">
-                    <svg
-                      v-if="node.icon === 'utensils'"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M16 3v18M16 3c3 0 4 3 4 6s-1 5-4 5" />
-                    </svg>
-                    <svg
-                      v-else-if="node.icon === 'glass'"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M6 3h12l-6 8-6-8ZM12 11v10M8 21h8" />
-                    </svg>
-                    <svg
-                      v-else-if="node.icon === 'folio'"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
-                      <path d="M9 8h6M9 12h6" />
-                    </svg>
-                    <svg
-                      v-else
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect x="3" y="4" width="18" height="12" rx="2" />
-                      <path d="m8 10 2.5 2.5L16 7.5M8 20h8" />
-                    </svg>
-                    <i class="ri-fnb__status"></i>
-                  </span>
-                  <small>{{ node.label }}</small>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- 03 · Bottom-left wide card: Operations -->
-          <article class="ri-card ri-card--ops" data-ri-reveal style="--ri-i: 2">
-            <div class="ri-ops__copy">
-              <h3>{{ operationsCard.title }}</h3>
-              <p>{{ operationsCard.description }}</p>
-
-              <div class="ri-ops__tags">
-                <span class="ri-ops__tag ri-ops__tag--dark">{{ operationsCard.primaryTag }}</span>
-                <span class="ri-ops__tag ri-ops__tag--light">{{ operationsCard.secondaryTag }}</span>
-              </div>
-            </div>
-
-            <div class="ri-ops__visual">
-              <div class="ri-ops__sheet">
-                <div class="ri-ops__sheet-head">
-                  <strong>{{ operationsCard.docTitle }}</strong>
-                  <small>{{ operationsCard.docSubtitle }}</small>
-                </div>
-
-                <ul class="ri-ops__list">
-                  <li v-for="item in operationsCard.docItems" :key="item.label">
-                    <div>
-                      <strong>{{ item.label }}</strong>
-                      <small>{{ item.detail }}</small>
-                    </div>
-                    <span>{{ item.status }}</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="ri-ops__photo">
-                <img
-                  v-if="operationsCard.image"
-                  :src="operationsCard.image"
-                  :alt="operationsCard.alt"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-          </article>
-
-          <!-- 04 · Right tall card: B2B & Tour Operators -->
-          <article class="ri-card ri-card--b2b" data-ri-reveal style="--ri-i: 3">
-            <div class="ri-b2b__topbar">
-              <span class="ri-b2b__brand">
-                <i aria-hidden="true"></i>
-                {{ b2bCard.brand }}
-              </span>
-              <span class="ri-b2b__menu" aria-hidden="true">
-                <span></span>
-                <span></span>
-              </span>
-            </div>
-
-            <div class="ri-b2b__body">
-              <span class="ri-b2b__badge">
-                {{ b2bCard.badge }}
-                <i aria-hidden="true"></i>
-              </span>
-
-              <h3>{{ b2bCard.title }}</h3>
-              <p>{{ b2bCard.description }}</p>
-
-              <div class="ri-b2b__search" aria-hidden="true">
-                <span>{{ b2bCard.searchPlaceholder }}</span>
-                <span class="ri-b2b__search-btn">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                   >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m20 20-3.5-3.5" />
+                    <path :d="rowIcons[index]" />
                   </svg>
                 </span>
+
+                <span class="rsi-summary__name">{{ row.name }}</span>
+
+                <span class="rsi-summary__status">{{ row.status }}</span>
               </div>
             </div>
 
-            <div class="ri-b2b__waves">
-              <svg
-                class="ri-b2b__wave-svg"
-                viewBox="0 0 400 280"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="riWaveGrad1" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#f0f8ff" stop-opacity="0.96" />
-                    <stop offset="100%" stop-color="#c3e5fb" stop-opacity="0.98" />
-                  </linearGradient>
-                  <linearGradient id="riWaveGrad2" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#8ec4f5" />
-                    <stop offset="100%" stop-color="#4884de" />
-                  </linearGradient>
-                  <linearGradient id="riWaveGrad3" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#2c63c9" />
-                    <stop offset="100%" stop-color="#153c94" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0 44 Q 90 12, 180 56 T 400 38 L 400 280 L 0 280 Z"
-                  fill="url(#riWaveGrad1)"
-                />
-                <path
-                  d="M0 86 Q 110 40, 215 92 T 400 72 L 400 280 L 0 280 Z"
-                  fill="none"
-                  stroke="#ffffff"
-                  stroke-opacity="0.72"
-                  stroke-width="1.2"
-                />
-                <path
-                  d="M0 112 Q 115 62, 225 118 T 400 96 L 400 280 L 0 280 Z"
-                  fill="none"
-                  stroke="#ffffff"
-                  stroke-opacity="0.6"
-                  stroke-width="1.2"
-                />
-                <path
-                  d="M0 138 Q 100 92, 210 144 T 400 124 L 400 280 L 0 280 Z"
-                  fill="url(#riWaveGrad2)"
-                />
-                <path
-                  d="M0 166 Q 120 124, 230 172 T 400 152 L 400 280 L 0 280 Z"
-                  fill="none"
-                  stroke="#d3f4ff"
-                  stroke-opacity="0.55"
-                  stroke-width="1.2"
-                />
-                <path
-                  d="M0 198 Q 110 162, 220 206 T 400 184 L 400 280 L 0 280 Z"
-                  fill="url(#riWaveGrad3)"
-                />
-              </svg>
-
-              <ul class="ri-b2b__footer" aria-label="Included B2B features">
-                <li v-for="item in b2bCard.highlights" :key="item">
-                  <span></span>{{ item }}
-                </li>
-              </ul>
-            </div>
+            <p class="rsi-summary__footer">
+              <span class="rsi-dot" aria-hidden="true"></span>
+              {{ summaryBlock.footer }}
+            </p>
           </article>
         </div>
       </div>
