@@ -23,6 +23,7 @@ import HotelPBXPhoneSystem from "./pages/Platform/HotelPBXPhoneSystem/HotelPBXPh
 import Hotels from "./pages/Solutions/Hotels/Hotels.vue";
 import Resorts from "./pages/Solutions/Resorts/Resorts.vue";
 import Villas from "./pages/Solutions/Villas/Villas.vue";
+import BoutiqueHotels from "./pages/Solutions/BoutiqueHotels/BoutiqueHotels.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -147,6 +148,11 @@ export default createRouter({
       path: "/solutions/villas",
       name: "villas",
       component: Villas,
+    },
+    {
+      path: "/solutions/boutique-hotels",
+      name: "boutique-hotels",
+      component: BoutiqueHotels,
     },
 
     {
