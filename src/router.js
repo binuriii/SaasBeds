@@ -27,6 +27,7 @@ import BoutiqueHotels from "./pages/Solutions/BoutiqueHotels/BoutiqueHotels.vue"
 import GuestHouses from "./pages/Solutions/GuestHouses/GuestHouses.vue";
 import Aparthotels from "./pages/Solutions/Aparthotels/Aparthotels.vue";
 import ServicedApartments from "./pages/Solutions/ServicedApartments/ServicedApartments.vue";
+import MultiProperty from "./pages/Solutions/MultiProperty/MultiProperty.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -166,13 +167,17 @@ export default createRouter({
       path: "/solutions/aparthotels",
       name: "aparthotels",
       component: Aparthotels,
-    },  
+    },
     {
       path: "/solutions/serviced-apartments",
       name: "serviced-apartments",
       component: ServicedApartments,
     },
-
+    {
+      path: "/solutions/multi-property",
+      name: "multi-property",
+      component: MultiProperty,
+    },
     {
       path: "/:pathMatch(.*)*",
       redirect: "/",
