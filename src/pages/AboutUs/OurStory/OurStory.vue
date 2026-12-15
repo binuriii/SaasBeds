@@ -1,53 +1,39 @@
 <script setup>
-import {
-  ref,
-  onMounted,
-  onBeforeUnmount
-} from 'vue'
-
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import CurvedSection from '../../../components/InnerPages/CurvedSection.vue'
-
 import {
-  showcase,
-  teamImage,
-  hotelImage,
-  features,
-  dashboard
+  ourStory,
+  mission,
+  storyImage,
+  founded,
+  numbers
 } from './OurStory.js'
-
 import './OurStory.css'
 
 const root = ref(null)
 const visible = ref(false)
+const ready = ref(false)
 
 let observer = null
-
-/* =========================================
-   SCROLL ANIMATION
-========================================= */
 
 onMounted(() => {
   if (!root.value) return
 
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches
-
   if (
-    reducedMotion ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     !('IntersectionObserver' in window)
   ) {
     visible.value = true
     return
   }
 
+  ready.value = true
+
   observer = new IntersectionObserver(
     ([entry]) => {
       visible.value = entry.isIntersecting
     },
-    {
-      threshold: 0.08
-    }
+    { threshold: 0.08 }
   )
 
   observer.observe(root.value)
@@ -60,276 +46,90 @@ onBeforeUnmount(() => {
 
 <template>
   <CurvedSection tone="white">
-
     <div
       ref="root"
-      class="os-bev"
-      :class="{ 'os-bev--visible': visible }"
+      class="os"
+      :class="{ 'os--js': ready, 'os--visible': visible }"
+      role="region"
+      aria-labelledby="our-story-title"
     >
+      <!-- Heading -->
+      <header class="os__heading os__reveal">
+        <h2 id="our-story-title">{{ ourStory.title }}</h2>
+        <p class="lead">{{ ourStory.story }}</p>
+      </header>
 
-      <div class="os-bev__grid">
-
-        <!-- =====================================
-             LEFT SIDE
-        ====================================== -->
-
-        <div class="os-bev__left">
-
-          <!-- Heading and paragraph -->
-
-          <div class="os-bev__heading os-bev-reveal">
-
-            <h2>
-              {{ showcase.title }}
-            </h2>
-
-            <p class="lead">
-              {{ showcase.description }}
-            </p>
-
-          </div>
-
-          <!-- Feature tags -->
-
-          <div class="os-bev__tags">
-
-            <span
-              v-for="(tag, index) in showcase.tags"
-              :key="tag"
-              class="os-bev__tag"
-              :style="{ '--index': index }"
+      <!-- Three cards -->
+      <div class="os__grid os__reveal">
+        <!-- Mission -->
+        <article class="os-card os-mission">
+          <span class="os-mission__icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
-              {{ tag }}
-            </span>
+              <path d="M3 21h18M5 21V8l7-5 7 5v13" />
+              <path d="M9 21v-6h6v6" />
+            </svg>
+          </span>
 
-          </div>
+          <p class="os-mission__text">
+            <template v-for="(part, index) in mission.parts" :key="index">
+              <span :class="{ 'is-dim': part.dim }">{{ part.text }}</span>{{ ' ' }}
+            </template>
+          </p>
 
-          <!-- =====================================
-               BOTTOM LEFT AREA
-          ====================================== -->
+          <span class="os-mission__pill">
+            <span class="os-mission__dot" aria-hidden="true"></span>
+            {{ mission.pill }}
+          </span>
+        </article>
 
-          <div class="os-bev__bottom">
-
-            <!-- Small portrait image (OneCloudConsole.webp) -->
-
-            <article class="os-bev__portrait os-bev-reveal">
-
-              <img
-                v-if="teamImage.src"
-                :src="teamImage.src"
-                :alt="teamImage.alt"
-                class="os-bev__portrait-image"
-                loading="lazy"
-                decoding="async"
-              />
-
-              <div class="os-bev__portrait-overlay"></div>
-
-              <div class="os-bev__portrait-content">
-
-                <span class="os-bev__portrait-label">
-                  {{ teamImage.label }}
-                </span>
-
-                <span class="os-bev__portrait-caption">
-                  {{ teamImage.caption }}
-                </span>
-
-                <!-- Decorative animated line -->
-
-                <div
-                  class="os-bev__portrait-progress"
-                  aria-hidden="true"
-                >
-                  <span></span>
-                </div>
-
-              </div>
-
-            </article>
-
-            <!-- Why We Started & Our Mission -->
-
-            <article class="os-bev__info os-bev-reveal">
-
-              <h3>
-                {{ features.title }}
-              </h3>
-
-              <ul class="os-bev__list">
-
-                <li
-                  v-for="(item, index) in features.items"
-                  :key="item.title"
-                  class="os-bev__item"
-                  :style="{ '--index': index }"
-                >
-
-                  <span class="os-bev__item-icon" aria-hidden="true">
-
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <circle cx="12" cy="12" r="9"/>
-                      <path d="m8 12 3 3 5-6"/>
-                    </svg>
-
-                  </span>
-
-                  <div class="os-bev__item-text">
-
-                    <strong>{{ item.title }}</strong>
-
-                    <p>{{ item.description }}</p>
-
-                  </div>
-
-                </li>
-
-              </ul>
-
-            </article>
-
-          </div>
-
-        </div>
-
-        <!-- =====================================
-             RIGHT SIDE — LARGE IMAGE WITH APP MOCK
-        ====================================== -->
-
-        <article class="os-bev__visual os-bev-reveal">
-
+        <!-- Image -->
+        <article class="os-card os-image">
           <img
-            v-if="hotelImage.src"
-            :src="hotelImage.src"
-            :alt="hotelImage.alt"
-            class="os-bev__hotel-image"
+            v-if="storyImage.image"
+            :src="storyImage.image"
+            :alt="storyImage.alt"
             loading="lazy"
             decoding="async"
           />
-
-          <div class="os-bev__visual-overlay"></div>
-
-          <!-- Floating dashboard -->
-
-          <div class="os-bev__dashboard">
-
-            <div class="os-bev__metrics">
-
-              <div
-                v-for="metric in dashboard.metrics"
-                :key="metric.label"
-                class="os-bev__metric"
-              >
-
-                <span class="os-bev__metric-label">
-                  {{ metric.label }}
-                </span>
-
-                <div class="os-bev__metric-main">
-
-                  <span class="os-bev__metric-value">
-                    {{ metric.value }}
-                  </span>
-
-                  <span class="os-bev__metric-unit">
-                    {{ metric.unit }}
-                  </span>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <!-- Regional cloud activity bars -->
-
-            <div class="os-bev__chart">
-
-              <div class="os-bev__chart-header">
-
-                <span>{{ dashboard.activity.label }}</span>
-
-                <span class="os-bev__chart-status">
-                  {{ dashboard.activity.value }}
-                </span>
-
-              </div>
-
-              <div
-                class="os-bev__bars"
-                aria-hidden="true"
-              >
-
-                <span
-                  v-for="n in dashboard.activity.bars"
-                  :key="n"
-                  :class="{
-                    'is-active': n <= dashboard.activity.activeBars
-                  }"
-                  :style="{ '--index': n }"
-                ></span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Floating highlights -->
-
-          <div class="os-bev__alerts">
-
-            <div
-              v-for="(alert, index) in dashboard.alerts"
-              :key="alert.detail"
-              class="os-bev__alert"
-              :style="{ '--index': index }"
-            >
-
-              <span class="os-bev__alert-icon" aria-hidden="true">
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="m8 12 3 3 5-6"/>
-                </svg>
-
-              </span>
-
-              <div class="os-bev__alert-text">
-
-                <strong>{{ alert.title }}</strong>
-
-                <small>{{ alert.detail }}</small>
-
-              </div>
-
-              <span class="os-bev__alert-time">
-                {{ alert.time }}
-              </span>
-
-            </div>
-
-          </div>
-
+          <span class="os-image__pill">{{ storyImage.pill }}</span>
         </article>
 
+        <!-- Founded -->
+        <article class="os-card os-founded">
+          <p class="os-founded__year">{{ founded.year }}</p>
+          <p class="os-founded__label">{{ founded.label }}</p>
+          <p class="os-founded__desc">{{ founded.description }}</p>
+
+          <ul class="os-founded__rows">
+            <li
+              v-for="row in founded.rows"
+              :key="row.label"
+              class="os-founded__row"
+            >
+              <span class="os-founded__row-label">{{ row.label }}</span>
+              <span class="os-founded__row-value">{{ row.value }}</span>
+            </li>
+          </ul>
+        </article>
       </div>
 
+      <!-- Numbers -->
+      <div class="os-numbers os__reveal">
+        <h3 class="os-numbers__title">{{ numbers.title }}</h3>
+        <ul class="os-numbers__list">
+          <li v-for="item in numbers.items" :key="item.label" class="os-stat">
+            <span class="os-stat__value">{{ item.value }}</span>
+            <span class="os-stat__label">{{ item.label }}</span>
+          </li>
+        </ul>
+      </div>
     </div>
-
   </CurvedSection>
 </template>

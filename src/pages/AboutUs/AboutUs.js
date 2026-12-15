@@ -10,7 +10,6 @@ export const hero = {
   secondLine: 'who know Sri Lankan hospitality',
   rotatingLines: [
     'who know Sri Lankan hospitality',
-    'for independent hotels and resorts',
     'with local support from Colombo',
     'in one unified cloud console'
   ],

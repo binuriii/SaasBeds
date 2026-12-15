@@ -26,7 +26,6 @@ onMounted(() => {
   <div class="about-us-page">
     <InnerHero v-bind="hero" />
     <OurStory />
-    <WhatWeBuild />
     <TestimonialsSection />
     <AppShowcase />
     <FAQ v-bind="aboutUsFaq" />
