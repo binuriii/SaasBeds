@@ -1,5 +1,5 @@
-import aiReceptionistImg from '../../../../assets/AIAgents/AIReceptionist/AIReceptionist.webp'
-import aiManagerImg from '../../../../assets/AIAgents/AIReceptionist/AIManager.webp'
+import aiReceptionistImg from '../../../../assets/AIAgents/AIReceptionist/AIReceptionist.jpg'
+import aiManagerImg from '../../../../assets/AIAgents/AIReceptionist/AI.jpg'
 
 export const valueIntro = {
   title: 'Faster answers at the front desk',
