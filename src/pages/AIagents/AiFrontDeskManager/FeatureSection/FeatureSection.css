@@ -1,8 +1,3 @@
-.fdm-section {
-  background: var(--color-white);
-  color: var(--color-black);
-}
-
 .fdm {
   --fdm-blue: var(--color-blue-dark, #153c94);
   --fdm-gap: clamp(12px, 1.6vw, 24px);
@@ -11,6 +6,7 @@
 
   width: 100%;
   min-width: 0;
+  color: var(--color-black);
   font-family: var(--font-primary);
 }
 
@@ -23,18 +19,22 @@
 /* ---------- Heading ---------- */
 
 .fdm__heading {
+  padding-top: 5vh;
   margin-bottom: clamp(24px, 4vw, 56px);
-  text-align: center;
+  text-align: left;
 }
 
 .fdm__heading h2 {
-  margin: 0 auto var(--space-2);
+  margin: 0 0 var(--space-2);
+  max-width: 18ch;
+  text-align: left;
+  text-wrap: balance;
 }
 
 .fdm__heading .lead {
   max-width: 54ch;
-  margin: 0 auto;
-  text-align: center;
+  margin: 0;
+  text-align: left;
 }
 
 /* ---------- Bento grid ---------- */
