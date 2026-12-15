@@ -479,3 +479,18 @@
     clip-path: none;
   }
 }
+
+.ai-value-intro__note {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.ai-value-intro__note p {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--ai-value-intro-muted);
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.65;
+  text-align: left;
+}

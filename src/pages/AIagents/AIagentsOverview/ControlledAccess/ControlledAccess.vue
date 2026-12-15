@@ -47,7 +47,6 @@ onBeforeUnmount(() => observer?.disconnect())
   >
     <div class="container">
       <header class="ca-bento__head" data-reveal>
-        <span class="ca-bento__eyebrow">+ {{ controlledAccessIntro.eyebrow }}</span>
         <h2 id="controlled-access-title">{{ controlledAccessIntro.title }}</h2>
         <p class="lead">{{ controlledAccessIntro.description }}</p>
       </header>

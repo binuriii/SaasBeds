@@ -7,7 +7,7 @@ import './TwoAgents.css'
 const root = ref(null),
   visible = ref(false),
   ready = ref(false),
-  activeIndex = ref(0)
+  activeIndex = ref(1)
 let observer
 
 const toggleFeature = (index) => {
@@ -125,7 +125,11 @@ onBeforeUnmount(() => observer?.disconnect())
                   </div>
                 </div>
               </div>
+              
             </article>
+          </div>
+          <div v-if="twoAgentsIntro.note" class="ai-value-intro__note">
+            <p>{{ twoAgentsIntro.note }}</p>
           </div>
         </div>
       </div>

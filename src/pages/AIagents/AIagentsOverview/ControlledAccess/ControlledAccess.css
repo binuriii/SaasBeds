@@ -14,14 +14,7 @@
 .ca-bento *::after {
   box-sizing: border-box;
 }
-.ca-bento__eyebrow {
-  display: inline-block;
-  margin-bottom: 10px;
-  color: #153c94;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
+
 .ca-bento__head {
   text-align: center;
   max-width: 760px;

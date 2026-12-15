@@ -17,7 +17,7 @@ export const controlledAccessIntro = {
   eyebrow: 'Controlled access',
   title: 'Safe by design',
   description:
-    'SaaSBeds AI works only through approved PMS tools, and its answers are marked as verified PMS data. Reservations it drafts are confirmed by staff, with availability and price re-checked at confirmation.'
+    'SaaSBeds AI works only through approved PMS tools, and its answers are marked as verified PMS data.'
 }
 
 const demo = 'https://saasbeds.com/book-a-demo/'

@@ -18,6 +18,7 @@ export const twoAgentsIntro = {
   title: 'Two AI agents built around your live hotel data',
   image: resolveImage('frontdesk'),
   alt: 'Hotel front desk running on SaaSBeds',
+  note: 'Both agents work from the same live availability, rates and reservations, so staff and guests always get the same answer. Replace this with your own copy.',
   primaryText: 'Book a demo',
   primaryHref: 'https://saasbeds.com/book-a-demo/'
 }
