@@ -1,0 +1,419 @@
+.ot {
+  --ot-gap: clamp(16px, 2vw, 32px);
+  --ot-radius: clamp(18px, 1.7vw, 29px);
+  --ot-black: var(--color-black, #101010);
+  --ot-white: var(--color-white, #ffffff);
+  --ot-blue: var(--color-blue-dark, #153c94);
+  --ot-muted: var(--color-text-muted, #666b75);
+  --ot-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ot-soft: color-mix(in srgb, var(--ot-black) 4%, var(--ot-white));
+  --ot-border: color-mix(in srgb, var(--ot-black) 10%, var(--ot-white));
+  --ot-height: clamp(420px, 40vw, 600px);
+
+  width: 100%;
+  color: var(--ot-black);
+  font-family: var(--font-primary, inherit);
+}
+
+.ot *,
+.ot *::before,
+.ot *::after {
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   HEADING
+================================================== */
+
+.ot__heading {
+  padding-top: 5vh;
+  margin-bottom: clamp(28px, 3vw, 48px);
+  text-align: left;
+}
+
+.ot__heading h2 {
+  margin: 0;
+  max-width: 18ch;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--ot-black);
+}
+
+.ot__heading .lead {
+  max-width: 52ch;
+  margin: var(--space-2, 16px) 0 0;
+  text-align: left;
+  color: var(--ot-muted);
+}
+/* ==================================================
+   LAYOUT
+================================================== */
+
+.ot__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+/* ==================================================
+   LEFT: PHOTO + PILL
+================================================== */
+
+.ot-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: var(--ot-height);
+  background: linear-gradient(160deg, #e3e6e4, #c9cdca);
+  border-radius: var(--ot-radius);
+}
+
+.ot-photo__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ot-photo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  user-select: none;
+  transition: transform 900ms var(--ot-ease);
+}
+
+.ot-photo:hover .ot-photo__img {
+  transform: scale(1.03);
+}
+
+.ot-photo__fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #709cab, var(--ot-blue));
+  color: var(--ot-white);
+  font-size: clamp(56px, 8vw, 120px);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+}
+
+/* Switcher pill */
+
+.ot-pill {
+  position: absolute;
+  z-index: 2;
+  left: clamp(14px, 1.6vw, 24px);
+  bottom: clamp(14px, 1.6vw, 24px);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100% - clamp(28px, 3.2vw, 48px));
+  padding: 8px 20px 8px 8px;
+  background: var(--ot-white);
+  border-radius: 999px;
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--ot-black) 12%, transparent);
+}
+
+.ot-pill__avatars {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ot-pill__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-left: -6px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ot-soft);
+  border: 2px solid var(--ot-white);
+  border-radius: 50%;
+  color: var(--ot-black);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    transform 350ms var(--ot-ease),
+    background 300ms ease,
+    color 300ms ease;
+}
+
+.ot-pill__avatar:first-child {
+  margin-left: 0;
+}
+
+.ot-pill__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ot-pill__avatar:hover {
+  transform: translateY(-2px);
+}
+
+.ot-pill__avatar.is-active {
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  background: var(--ot-blue);
+  color: var(--ot-white);
+  box-shadow: 0 0 0 2px var(--ot-blue);
+}
+
+.ot-pill__text {
+  color: var(--ot-black);
+  font-size: clamp(11px, 0.9vw, 14px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ==================================================
+   RIGHT: CONTENT
+================================================== */
+
+.ot-content {
+  min-width: 0;
+  min-height: var(--ot-height);
+}
+
+.ot-content__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 4vw, 56px);
+  height: 100%;
+  min-height: var(--ot-height);
+  padding: 4px 0;
+}
+
+.ot-content__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(16px, 2vw, 28px);
+  color: var(--ot-black);
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.ot-content__eyebrow span {
+  color: var(--ot-muted);
+}
+
+.ot-content__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--ot-blue);
+  border-radius: 50%;
+}
+
+.ot-content__quote {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--ot-black);
+  font-size: clamp(26px, 3.2vw, 48px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.ot-content__text {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--ot-black);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.ot-content__author {
+  margin: clamp(12px, 1.4vw, 18px) 0 0;
+  color: var(--ot-muted);
+  font-size: clamp(13px, 1vw, 15px);
+  text-align: left;
+}
+
+.ot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ot-chip {
+  padding: 12px 22px;
+  background: var(--ot-soft);
+  border-radius: 999px;
+  color: var(--ot-black);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ==================================================
+   MEMBER SWAP
+================================================== */
+
+.ot-fade-enter-active,
+.ot-fade-leave-active {
+  transition:
+    opacity 300ms ease,
+    transform 450ms var(--ot-ease);
+}
+
+.ot-fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.ot-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.ot-photo .ot-fade-enter-from,
+.ot-photo .ot-fade-leave-to {
+  transform: scale(1.02);
+}
+
+.ot-pill__avatar:focus-visible {
+  outline: 2px solid var(--ot-blue);
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   SCROLL REVEAL
+================================================== */
+
+.ot__reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.ot--js .ot__reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 850ms var(--ot-ease),
+    transform 950ms var(--ot-ease);
+}
+
+.ot--js.ot--visible .ot__reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ot--js.ot--visible .ot__layout {
+  transition-delay: 120ms;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 1050px) {
+  .ot {
+    --ot-height: clamp(380px, 56vw, 520px);
+  }
+
+  .ot__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ot-content,
+  .ot-content__inner {
+    min-height: 0;
+  }
+
+  .ot-content__quote {
+    max-width: 28ch;
+  }
+}
+
+@media (max-width: 900px) {
+  .ot__heading {
+    padding-top: 0;
+  }
+
+  .ot__heading h2 {
+    max-width: 24ch;
+  }
+}
+
+@media (max-width: 700px) {
+  .ot {
+    --ot-height: clamp(360px, 100vw, 480px);
+  }
+}
+
+@media (max-width: 600px) {
+  .ot {
+    --ot-radius: 16px;
+  }
+
+  .ot__heading h2 {
+    max-width: 100%;
+    text-wrap: initial;
+  }
+
+  .ot-pill {
+    padding-right: 14px;
+  }
+
+  .ot-pill__avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ot-pill__avatar.is-active {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ot-chip {
+    padding: 10px 16px;
+  }
+}
+
+@media (hover: none) {
+  .ot-photo:hover .ot-photo__img {
+    transform: none;
+  }
+
+  .ot-pill__avatar:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot *,
+  .ot *::before,
+  .ot *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ot__reveal,
+  .ot--js .ot__reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

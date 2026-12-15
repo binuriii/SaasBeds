@@ -8,6 +8,7 @@ import { seo, hero, aboutUsFaq } from './AboutUs.js'
 import OurStory from './OurStory/OurStory.vue'
 import WhatWeBuild from './WhatWeBuild/WhatWeBuild.vue'
 import AppShowcase from '../../components/AppShowcase/AppShowcase.vue'
+import OurTeam from './OurTeam/OurTeam.vue'
 
 onMounted(() => {
   document.title = seo.title
@@ -26,6 +27,8 @@ onMounted(() => {
   <div class="about-us-page">
     <InnerHero v-bind="hero" />
     <OurStory />
+    <WhatWeBuild/>
+    <OurTeam/>
     <TestimonialsSection />
     <AppShowcase />
     <FAQ v-bind="aboutUsFaq" />

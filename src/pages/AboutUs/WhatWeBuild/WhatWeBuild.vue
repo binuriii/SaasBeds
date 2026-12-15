@@ -1,42 +1,98 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import CurvedSection from '../../../components/InnerPages/CurvedSection.vue'
-import {
-  valueIntro,
-  platformPillar,
-  growthPillar,
-  images
-} from './WhatWeBuild.js'
+import { whatWeBuild, builds } from './WhatWeBuild.js'
 import './WhatWeBuild.css'
 
 const root = ref(null)
+const track = ref(null)
+const visible = ref(false)
+const ready = ref(false)
+const active = ref(0)
+
 let observer = null
+let reducedMotion = false
+
+const total = builds.length
+const pad = (n) => String(n).padStart(2, '0')
+const current = computed(() => builds[active.value])
+
+const getCards = () => [...(track.value?.querySelectorAll('.wb-card') ?? [])]
+
+const maxScroll = () => {
+  const el = track.value
+  return el ? el.scrollWidth - el.clientWidth : 0
+}
+
+const goTo = async (index) => {
+  const nextIndex = Math.max(0, Math.min(index, total - 1))
+  active.value = nextIndex
+
+  await nextTick()
+
+  const cards = getCards()
+  const target = cards[nextIndex]
+  if (!track.value || !target) return
+
+  // Clamp so the last cards end flush with the right edge (no empty space)
+  const left = Math.min(target.offsetLeft - cards[0].offsetLeft, maxScroll())
+
+  track.value.scrollTo({
+    left,
+    behavior: reducedMotion ? 'auto' : 'smooth'
+  })
+}
+
+// Arrows wrap around
+const prev = () => goTo(active.value <= 0 ? total - 1 : active.value - 1)
+const next = () => goTo(active.value >= total - 1 ? 0 : active.value + 1)
+
+const onScroll = () => {
+  const container = track.value
+  const cards = getCards()
+  if (!container || !cards.length) return
+
+  // At the very end, the last card is the active one
+  if (container.scrollLeft >= maxScroll() - 2) {
+    active.value = total - 1
+    return
+  }
+
+  const left = container.getBoundingClientRect().left
+  let closest = 0
+  let best = Infinity
+
+  cards.forEach((card, i) => {
+    const d = Math.abs(card.getBoundingClientRect().left - left)
+    if (d < best) {
+      best = d
+      closest = i
+    }
+  })
+
+  active.value = closest
+}
 
 onMounted(() => {
   if (!root.value) return
 
-  const cards = root.value.querySelectorAll('[data-wwb-reveal]')
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches
+  reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (reducedMotion || !('IntersectionObserver' in window)) {
-    cards.forEach((card) => card.classList.add('is-visible'))
+    visible.value = true
     return
   }
 
-  root.value.classList.add('wwb--animated')
+  ready.value = true
 
   observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle('is-visible', entry.isIntersecting)
-      })
+    ([entry]) => {
+      visible.value = entry.isIntersecting
     },
     { threshold: 0.08 }
   )
 
-  cards.forEach((card) => observer.observe(card))
+  observer.observe(root.value)
 })
 
 onBeforeUnmount(() => {
@@ -48,103 +104,107 @@ onBeforeUnmount(() => {
   <CurvedSection tone="white">
     <div
       ref="root"
-      class="wwb-intro wwbi-editorial"
-      aria-labelledby="wwbi-title"
+      class="wb"
+      :class="{ 'wb--js': ready, 'wb--visible': visible }"
+      role="region"
+      aria-labelledby="what-we-build-title"
     >
-      <div class="wwbi-grid">
-        <!-- LEFT: editorial collage with POS_Tab.webp and Hotel_Exterior.webp -->
-        <article class="wwbi-card wwbi-theme" data-wwb-reveal>
-          <div class="wwbi-collage">
-            <div class="wwbi-collage-copy">
-              <p class="lead">{{ valueIntro.description }}</p>
-              <figure class="wwbi-photo wwbi-photo--small">
-                <img
-                  :src="images.detail.src"
-                  :alt="images.detail.alt"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            </div>
-            <figure class="wwbi-photo wwbi-photo--large">
+      <!-- Heading -->
+      <header class="wb__heading wb__reveal">
+        <h2 id="what-we-build-title">{{ whatWeBuild.title }}</h2>
+        <p class="lead">{{ whatWeBuild.description }}</p>
+      </header>
+
+      <div class="wb__layout wb__reveal">
+        <!-- Left: counter, summary, controls -->
+        <aside class="wb__side">
+          <div class="wb__side-copy">
+            <p class="wb__counter" aria-live="polite">
+              <Transition name="wb-fade" mode="out-in">
+                <span :key="active" class="wb__current">{{ pad(active + 1) }}</span>
+              </Transition>
+              <span class="wb__total">/{{ pad(total) }}</span>
+            </p>
+
+            <Transition name="wb-fade" mode="out-in">
+              <p :key="current.id" class="wb__summary">{{ current.summary }}</p>
+            </Transition>
+          </div>
+
+          <div class="wb__controls">
+            <button
+              type="button"
+              class="wb__btn"
+              aria-label="Previous module"
+              @click="prev"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="wb__btn wb__btn--next"
+              aria-label="Next module"
+              @click="next"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right: cards -->
+        <div class="wb__carousel">
+          <div
+            ref="track"
+            class="wb__track"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="What we build"
+            tabindex="0"
+            @scroll.passive="onScroll"
+          >
+            <article
+              v-for="(item, index) in builds"
+              :key="item.id"
+              class="wb-card"
+              :class="{ 'wb-card--active': index === active }"
+              :aria-label="`${index + 1} of ${total}: ${item.title}`"
+              @click="goTo(index)"
+            >
               <img
-                :src="images.feature.src"
-                :alt="images.feature.alt"
+                v-if="item.image"
+                :src="item.image"
+                :alt="item.alt"
+                class="wb-card__image"
                 loading="lazy"
                 decoding="async"
+                draggable="false"
               />
-            </figure>
-          </div>
-          <div class="wwbi-copy">
-            <span class="wwbi-label">{{ platformPillar.badge }}</span>
-            <h2 id="wwbi-title">{{ valueIntro.title }}</h2>
-            <p class="wwbi-theme-note">{{ platformPillar.description }}</p>
-          </div>
-        </article>
+              <div class="wb-card__shade" aria-hidden="true"></div>
 
-        <!-- RIGHT: warm image composition with oversized curved photo crops -->
-        <article class="wwbi-card wwbi-book" data-wwb-reveal>
-          <img
-            class="wwbi-backdrop"
-            :src="images.backdrop.src"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="wwbi-book-shade" aria-hidden="true"></div>
-          <figure class="wwbi-photo wwbi-orb wwbi-orb--top">
-            <img
-              :src="images.topRight.src"
-              :alt="images.topRight.alt"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <figure class="wwbi-photo wwbi-orb wwbi-orb--bottom">
-            <img
-              :src="images.booking.src"
-              :alt="images.booking.alt"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <img
-            class="wwbi-resort-image"
-            :src="images.resort.src"
-            :alt="images.resort.alt"
-            loading="lazy"
-            decoding="async"
-          />
+              <div class="wb-card__top">
+                <span class="wb-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path v-for="d in item.icon" :key="d" :d="d" />
+                  </svg>
+                </span>
+                <span class="wb-card__num" aria-hidden="true">{{ pad(index + 1) }}</span>
+              </div>
 
-          <div class="wwbi-book-content">
-            <div class="wwbi-book-top">
-              <span class="wwbi-label">{{ growthPillar.badge }}</span>
-              <h3>{{ growthPillar.title }}</h3>
-            </div>
-            <p>{{ growthPillar.description }}</p>
-            <div class="wwbi-book-bottom">
-              <span class="wwbi-icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                  <polyline points="2 17 12 22 22 17" />
-                  <polyline points="2 12 12 17 22 12" />
-                </svg>
-              </span>
-              <ul class="wwbi-pills" aria-label="Platform capabilities">
-                <li v-for="label in growthPillar.labels" :key="label">
-                  {{ label }}
-                </li>
-              </ul>
-            </div>
+              <div class="wb-card__body">
+                <div class="wb-card__heading">
+                  <h3 class="wb-card__title">{{ item.title }}</h3>
+                  <span v-if="item.badge" class="wb-card__badge">{{ item.badge }}</span>
+                </div>
+                <p class="wb-card__text">{{ item.description }}</p>
+                <a :href="item.href" class="wb-card__cta" @click.stop>Explore More</a>
+              </div>
+            </article>
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </CurvedSection>
