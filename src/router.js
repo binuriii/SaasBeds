@@ -25,10 +25,10 @@ import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
 import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
 import AboutUs from './pages/AboutUs/AboutUs.vue'
 import ContactUs from './pages/ContactUs/ContactUs.vue'
-import BookADemo from './pages/BookADemo/BookADemo.vue'
 import PartnersAndResellers from './pages/Partners&Resellers/Partners&Resellers.vue'
 import Careers from './pages/Careers/Careers.vue'
 import NewsAndPress from './pages/News&Press/News&Press.vue'
+import BookaDemo from './pages/BookaDemo/BookaDemo.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -175,7 +175,7 @@ export default createRouter({
       path: '/demo',
       alias: '/book-a-demo',
       name: 'book-a-demo',
-      component: BookADemo
+      component: BookaDemo
     },
 
     {
