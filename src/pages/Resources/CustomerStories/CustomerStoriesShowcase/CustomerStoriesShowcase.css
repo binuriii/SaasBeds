@@ -52,6 +52,36 @@
 ========================================== */
 
 .csshow__header {
+  padding-top: 5vh;
+}
+
+.csshow-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 750ms var(--cs-ease),
+    transform 850ms var(--cs-ease);
+}
+
+.csshow--js:not(.csshow--visible) .csshow-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.csshow--visible .csshow__carousel {
+  transition-delay: 180ms;
+}
+
+.csshow--visible .csshow__pagination {
+  transition-delay: 250ms;
+}
+
+.csshow--js:not(.csshow--visible) .csshow-reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.csshow__header {
   display: flex;
 
   align-items: flex-end;
@@ -542,6 +572,26 @@
   border-radius: var(--cs-card-radius);
 
   background: var(--cs-navy);
+
+  transition:
+    opacity 750ms var(--cs-ease),
+    transform 850ms var(--cs-ease);
+}
+
+.csshow--js:not(.csshow--visible) .csshow__card-media {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.csshow--visible .csshow__card-media {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 250ms;
+}
+
+.csshow--js:not(.csshow--visible) .csshow__card-media:focus-within {
+  opacity: 1;
+  transform: none;
 }
 
 
@@ -1035,6 +1085,10 @@
 ========================================== */
 
 @media (max-width: 768px) {
+
+  .csshow__header {
+    padding-top: 0;
+  }
 
   .csshow {
     --cs-card-radius: 24px;

@@ -41,7 +41,7 @@ export const featureGroups = [
     features: [
       {
         name: 'Explore integrations',
-        href: '/resources/integrations'
+        href: '/integrations'
       }
     ]
   },

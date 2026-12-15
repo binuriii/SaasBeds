@@ -9,7 +9,10 @@ import NightAudit from './pages/Platform/NightAudit/NightAudit.vue'
 import InventoryProcurement from './pages/Platform/InventoryProcurement/InventoryProcurement.vue'
 import RestaurantPOS from './pages/Platform/RestaurantPOS/RestaurantPOS.vue'
 import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
-
+import Integrations from './pages/Resources/Integrations/Integrations.vue'
+import IntegrationDetails from './pages/Resources/Integrations/IntegrationDetails/IntegrationDetails.vue'
+import Glossary from './pages/Resources/Glossary/Glossary.vue'
+import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
 import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
 import FoodOrderingSystem from './pages/Platform/FoodOrderingSystem/FoodOrderingSystem.vue'
 import MobileAppForHoteliers from './pages/Platform/MobileAppForHoteliers/MobileAppForHoteliers.vue'
@@ -19,7 +22,7 @@ import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPa
 import { tourOperatorFaq } from './pages/Platform/TourOperatorPanel/TourOperatorPanel.js'
 import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
 import HRM from './pages/Platform/HRM/HRM.vue'
-import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue'
+import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue' 
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -153,6 +156,130 @@ export default createRouter({
         robots: 'index, follow'
       }
     },
+
+
+    {
+      path: '/integrations',
+      name: 'integrations',
+      component: Integrations,
+
+      meta: {
+        title: 'Channel Manager Integrations & OTA List | SaaSBeds',
+
+        description:
+          'The OTAs and tools SaaSBeds connects to, including Booking.com, Agoda, Expedia, Airbnb, 3CX and SappyEats.'
+      }
+    },
+
+    // =========================================
+    // BOOKING.COM
+    // =========================================
+
+    {
+      path: '/integrations/booking-com',
+      name: 'integration-booking-com',
+      component: IntegrationDetails,
+
+      props: {
+        channel: 'booking-com'
+      },
+
+      meta: {
+        title: 'Booking.com Channel Manager Integration | SaaSBeds',
+
+        description:
+          'Explore Booking.com connectivity with SaaSBeds, rates and availability, booking sync, setup requirements and channel tips.'
+      }
+    },
+
+    // =========================================
+    // AGODA
+    // =========================================
+
+    {
+      path: '/integrations/agoda',
+      name: 'integration-agoda',
+      component: IntegrationDetails,
+
+      props: {
+        channel: 'agoda'
+      },
+
+      meta: {
+        title: 'Agoda Channel Manager Integration | SaaSBeds',
+
+        description:
+          'Explore Agoda connectivity with SaaSBeds, rates and availability, booking sync, setup requirements and channel tips.'
+      }
+    },
+
+    // =========================================
+    // EXPEDIA
+    // =========================================
+
+    {
+      path: '/integrations/expedia',
+      name: 'integration-expedia',
+      component: IntegrationDetails,
+
+      props: {
+        channel: 'expedia'
+      },
+
+      meta: {
+        title: 'Expedia Channel Manager Integration | SaaSBeds',
+
+        description:
+          'Explore Expedia connectivity with SaaSBeds, rates and availability, booking sync, setup requirements and channel tips.'
+      }
+    },
+
+    // =========================================
+    // AIRBNB
+    // =========================================
+
+    {
+      path: '/integrations/airbnb',
+      name: 'integration-airbnb',
+      component: IntegrationDetails,
+
+      props: {
+        channel: 'airbnb'
+      },
+
+      meta: {
+        title: 'Airbnb Channel Manager Integration | SaaSBeds',
+
+        description:
+          'Explore Airbnb connectivity with SaaSBeds, listing availability, booking sync, setup requirements and channel tips.'
+      }
+    },
+
+    {
+      path: '/glossary',
+      name: 'glossary',
+      component: Glossary,
+
+      meta: {
+        title: 'Hotel Terms Glossary: ADR, RevPAR, OTA, PMS | SaaSBeds',
+
+        description:
+          'Plain-language definitions of hotel industry terms, from ADR and RevPAR to channel manager, night audit and rate parity.'
+      }
+    },
+
+    {
+      path: '/product-updates',
+      name: 'product-updates',
+      component: ProductUpdates,
+
+      meta: {
+        title: 'SaaSBeds Product Updates & Release Notes',
+
+        description:
+          'The latest SaaSBeds features and improvements, released month by month.'
+      }
+    },
     
     {
       path: '/:pathMatch(.*)*',
@@ -160,5 +287,29 @@ export default createRouter({
     }
   ],
 
-  scrollBehavior: () => ({ top: 0 })
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+
+    if (to.hash) {
+      const target = document.getElementById(
+        to.hash.slice(1)
+      )
+
+      if (target) {
+        const reducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches
+
+        return {
+          el: target,
+          top: 115,
+          behavior: reducedMotion ? 'auto' : 'smooth'
+        }
+      }
+    }
+
+    return { top: 0 }
+  }
 })

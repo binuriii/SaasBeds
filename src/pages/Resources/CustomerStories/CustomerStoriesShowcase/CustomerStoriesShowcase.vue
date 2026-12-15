@@ -22,11 +22,15 @@ import './CustomerStoriesShowcase.css'
 // ==========================================
 
 const track = ref(null)
+const root = ref(null)
 const activeIndex = ref(0)
 const selectedPhotos = ref({})
+const visible = ref(false)
+const ready = ref(false)
 
 let resizeObserver = null
 let scrollFrame = null
+let revealObserver = null
 
 const totalStories = computed(
   () => customerStories.length
@@ -176,6 +180,27 @@ onMounted(async () => {
   goToStory(0, 'instant')
 
   if (
+    root.value &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    'IntersectionObserver' in window
+  ) {
+    ready.value = true
+
+    revealObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible.value = entry.isIntersecting
+      },
+      {
+        threshold: 0.08
+      }
+    )
+
+    revealObserver.observe(root.value)
+  } else {
+    visible.value = true
+  }
+
+  if (
     track.value &&
     'ResizeObserver' in window
   ) {
@@ -189,6 +214,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
+  revealObserver?.disconnect()
 
   if (scrollFrame) {
     cancelAnimationFrame(scrollFrame)
@@ -201,8 +227,13 @@ onBeforeUnmount(() => {
   <CurvedSection tone="white">
 
     <section
+      ref="root"
       id="customer-stories"
       class="csshow"
+      :class="{
+        'csshow--js': ready,
+        'csshow--visible': visible
+      }"
       aria-labelledby="customer-showcase-title"
     >
 
@@ -210,7 +241,7 @@ onBeforeUnmount(() => {
            SECTION HEADER
       ====================================== -->
 
-      <div class="csshow__header">
+      <div class="csshow__header csshow-reveal">
 
         <div class="csshow__heading">
 
@@ -289,7 +320,7 @@ onBeforeUnmount(() => {
 
       <template v-if="totalStories">
 
-        <div class="csshow__carousel">
+        <div class="csshow__carousel csshow-reveal">
 
           <div
             ref="track"
@@ -522,7 +553,7 @@ onBeforeUnmount(() => {
 
         <div
           v-if="totalStories > 1"
-          class="csshow__pagination"
+          class="csshow__pagination csshow-reveal"
           aria-label="Customer story pagination"
         >
 
