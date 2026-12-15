@@ -28,6 +28,7 @@ import GuestHouses from "./pages/Solutions/GuestHouses/GuestHouses.vue";
 import Aparthotels from "./pages/Solutions/Aparthotels/Aparthotels.vue";
 import ServicedApartments from "./pages/Solutions/ServicedApartments/ServicedApartments.vue";
 import MultiProperty from "./pages/Solutions/MultiProperty/MultiProperty.vue";
+import HotelPMS from "./pages/Solutions/HotelPMS/HotelPMS.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -177,6 +178,11 @@ export default createRouter({
       path: "/solutions/multi-property",
       name: "multi-property",
       component: MultiProperty,
+    },
+    {
+      path: "/solutions/hotel-pms",
+      name: "hotel-pms",
+      component: HotelPMS,
     },
     {
       path: "/:pathMatch(.*)*",
