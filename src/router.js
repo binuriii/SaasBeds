@@ -135,21 +135,6 @@ export default createRouter({
       name: "hotel-reports-analytics",
       component: ReportsAnalytics,
     },
-    {
-      path: "/solutions/hotels",
-      name: "hotels",
-      component: Hotels,
-    },
-    {
-      path: "/solutions/resorts",
-      name: "resorts",
-      component: Resorts,
-    },
-    {
-      path: "/solutions/villas",
-      name: "villas",
-      component: Villas,
-    },
     
     {
       path: '/ai',
