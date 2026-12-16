@@ -1,13 +1,13 @@
 <script setup>
 import { onMounted } from 'vue'
-import InnerHero from '../../components/InnerPages/InnerHero.vue'
-import TestimonialsSection from '../../components/InnerPages/TestimonialsSection.vue'
-import FAQ from '../../components/FAQ/FAQ.vue'
+import InnerHero from '../../../components/InnerPages/InnerHero.vue'
+import TestimonialsSection from '../../../components/InnerPages/TestimonialsSection.vue'
+import FAQ from '../../../components/FAQ/FAQ.vue'
 
 import { seo, hero, aboutUsFaq } from './AboutUs.js'
 import OurStory from './OurStory/OurStory.vue'
 import WhatWeBuild from './WhatWeBuild/WhatWeBuild.vue'
-import AppShowcase from '../../components/AppShowcase/AppShowcase.vue'
+import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 import OurTeam from './OurTeam/OurTeam.vue'
 import OfficeDirectory from './OfficeDirectory/OfficeDirectory.vue'
 

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import CurvedSection from '../../../components/InnerPages/CurvedSection.vue'
+import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
 import { whatWeBuild, builds } from './WhatWeBuild.js'
 import './WhatWeBuild.css'
 

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import CurvedSection from '../../../components/InnerPages/CurvedSection.vue'
+import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
 import {
   ourStory,
   mission,
