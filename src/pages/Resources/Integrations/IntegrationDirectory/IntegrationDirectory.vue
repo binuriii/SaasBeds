@@ -158,46 +158,7 @@ onBeforeUnmount(() => {
             aria-hidden="true"
           ></div>
 
-          <!-- OTA LOGOS -->
-
-          <div
-            class="igd-logos"
-            role="group"
-            aria-label="Select a booking channel"
-          >
-
-            <button
-              v-for="channel in channels"
-              :key="channel.slug"
-              type="button"
-              class="igd-logo"
-              :class="{
-                'is-active': activeChannel === channel.slug
-              }"
-              :aria-pressed="activeChannel === channel.slug"
-              :aria-label="channel.name"
-              aria-controls="igd-channel-panel"
-              @click="selectChannel(channel)"
-            >
-
-              <img
-                v-if="logos[channel.slug]"
-                :src="logos[channel.slug]"
-                alt=""
-                @error="logos[channel.slug] = ''"
-              />
-
-              <span
-                v-else
-                :style="{ color: channel.color }"
-              >
-                {{ channel.name }}
-              </span>
-
-            </button>
-
-          </div>
-
+         
           <!-- SELECTED CHANNEL -->
 
           <Transition

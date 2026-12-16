@@ -46,48 +46,6 @@
 }
 
 /* =========================================
-   OTA LOGOS
-========================================= */
-
-.integration-directory .igd-logos {
-  display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
-  gap: 4px;
-
-  padding: 6px;
-
-  border-radius: 14px;
-
-  background: rgba(233, 244, 254, .94);
-
-  backdrop-filter: blur(12px);
-}
-
-.integration-directory .igd-logo {
-  display: grid;
-  place-items: center;
-
-  min-width: 0;
-  min-height: 52px;
-
-  border: 0;
-  border-radius: 9px;
-
-  background: transparent;
-
-  padding: 8px 5px;
-
-  cursor: pointer;
-
-  font: inherit;
-
-  transition: background .25s ease;
-}
-
-/* =========================================
    ACTIVE LOGO — NO UNDERLINE
 ========================================= */
 
@@ -126,6 +84,10 @@
   font-weight: 600;
 
   overflow-wrap: anywhere;
+}
+/* Remove OTA logo strip from the image card */
+.integration-directory .igd-logos {
+  display: none !important;
 }
 
 @media (hover: hover) {
