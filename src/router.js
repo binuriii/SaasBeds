@@ -39,6 +39,12 @@ import OutdoorStays from "./pages/Solutions/OutdoorStays/OutdoorStays.vue";
 import HomeRentals from "./pages/Solutions/HomeRentals/HomeRentals.vue";
 import RentalPropertyManagement from "./pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue";
 import RealEstatePropertyManagement from "./pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue";
+import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
+import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
+import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
+import BookADemo from './pages/BookADemo/BookADemo.vue'
+import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
+
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -175,6 +181,21 @@ export default createRouter({
       component: AboutUs
     },
     {
+      path: "/solutions/hotels",
+      name: "hotels",
+      component: Hotels,
+    },
+    {
+      path: "/solutions/resorts",
+      name: "resorts",
+      component: Resorts,
+    },
+    {
+      path: "/solutions/Villas",
+      name: "Villas",
+      component: Villas,
+    },
+    {
       path: "/solutions/boutique-hotels",
       name: "boutique-hotels",
       component: BoutiqueHotels,
@@ -258,7 +279,7 @@ export default createRouter({
       path: '/demo',
       alias: '/book-a-demo',
       name: 'book-a-demo',
-      component: BookaDemo
+      component: BookADemo
     },
 
 
