@@ -6,7 +6,7 @@ import './PartnerBenefits.css'
 const root = ref(null)
 const visible = ref(false)
 const ready = ref(false)
-const activeIndex = ref(0)
+const activeIndex = ref(2)
 
 let observer = null
 

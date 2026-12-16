@@ -1,5 +1,20 @@
-// Local asset: change this path to your own image, then uncomment and use it below.
-// import formImage from '../../../../assets/Partners/PartnerForm.webp'
+const local = import.meta.glob(
+  '../../../../assets/Company/Partners/*.{png,jpg,jpeg,webp,avif,svg}',
+  { eager: true, query: '?url', import: 'default' }
+)
+
+// { 'Consultants.jpg': '/assets/Consultants-abc123.jpg', ... }
+const byName = Object.fromEntries(
+  Object.entries(local).map(([path, url]) => [path.split('/').pop(), url])
+)
+
+const resolveImage = (name) => {
+  const url = byName[name]
+  if (!url && import.meta.env.DEV) {
+    console.warn(`[PartnerForm] Image not found: "${name}". Found:`, Object.keys(byName))
+  }
+  return url || ''
+}
 
 export const partnerFormIntro = {
   title: "Let's Grow Together",
@@ -7,7 +22,9 @@ export const partnerFormIntro = {
 }
 
 export const partnerFormImage = {
-  src: '' /* formImage */,
+  // Available files: Consultants.jpg, Resellers.jpg, Technology.jpg, TourOperators.jpg,
+  // Benefit1.jpg, Benefit2.jpg, BenefitMain.jpg (names are case-sensitive)
+  src: resolveImage('Form.jpg'),
   alt: 'Hotel team working together',
   badge: 'Become a SaaSBeds Partner'
 }
