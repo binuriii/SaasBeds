@@ -10,6 +10,7 @@ import {
   partnersFaq
 } from './PartnersResellers.js'
 import PartnerTypes from './PartnerTypes/PartnerTypes.vue'
+import PartnerBenefits from './PartnerBenefits/PartnerBenefits.vue'
 </script>
 
 <template>
@@ -18,6 +19,7 @@ import PartnerTypes from './PartnerTypes/PartnerTypes.vue'
 
     <InnerHero v-bind="hero" />
     <PartnerTypes/>
+    <PartnerBenefits/>
 
     <TestimonialsSection />
     <AppShowcase />
