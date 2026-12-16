@@ -36,6 +36,7 @@ import VacationRentals from "./pages/Solutions/VacationRentals/VacationRentals.v
 import HolidayLets from "./pages/Solutions/HolidayLets/HolidayLets.vue";
 import UrbanRentals from "./pages/Solutions/UrbanRentals/UrbanRentals.vue";
 import OutdoorStays from "./pages/Solutions/OutdoorStays/OutdoorStays.vue";
+import HomeRentals from "./pages/Solutions/HomeRentals/HomeRentals.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -225,6 +226,11 @@ export default createRouter({
       path: "/solutions/outdoor-stays/",
       name: "outdoor-stays",
       component: OutdoorStays,
+    },
+    {
+      path: "/solutions/home-rentals/",
+      name: "home-rentals",
+      component: HomeRentals,
     },
     {
       path: "/:pathMatch(.*)*",
