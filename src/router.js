@@ -30,6 +30,7 @@ import ServicedApartments from "./pages/Solutions/ServicedApartments/ServicedApa
 import MultiProperty from "./pages/Solutions/MultiProperty/MultiProperty.vue";
 import HotelPMS from "./pages/Solutions/HotelPMS/HotelPMS.vue";
 import FirstHotelPMS from "./pages/Solutions/FirstHotelPMS/FirstHotelPMS.vue";
+import SwitchHotelSoftware from "./pages/Solutions/SwitchHotelSoftware/SwitchHotelSoftware.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -189,6 +190,12 @@ export default createRouter({
       path: "/solutions/first-hotel-pms/",
       name: "first-hotel-pms",
       component: FirstHotelPMS,
+    },
+    {
+      path: "/solutions/switch-hotel-software/",
+      name: "switch-hotel-software",
+      component: SwitchHotelSoftware,
+
     },
     {
       path: "/:pathMatch(.*)*",
