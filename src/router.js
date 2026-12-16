@@ -149,20 +149,30 @@ export default createRouter({
       name: "hotel-reports-analytics",
       component: ReportsAnalytics,
     },
+    
     {
-      path: "/solutions/hotels",
-      name: "hotels",
-      component: Hotels,
+      path: '/ai',
+      name: 'ai-agents-overview',
+      component: AIagentsOverview
     },
+
     {
-      path: "/solutions/resorts",
-      name: "resorts",
-      component: Resorts,
+      path: '/features/ai-receptionist',
+      name: 'ai-receptionist',
+      component: AiReceptionist
     },
+
     {
-      path: "/solutions/villas",
-      name: "villas",
-      component: Villas,
+      path: '/features/ai-front-desk-manager',
+      name: 'ai-front-desk-manager',
+      component: AiFrontDeskManager
+    },
+
+    {
+      path: '/about',
+      alias: '/about-us',
+      name: 'about',
+      component: AboutUs
     },
     {
       path: "/solutions/boutique-hotels",
@@ -244,6 +254,33 @@ export default createRouter({
       name: "real-estate-property-management",
       component: RealEstatePropertyManagement,
     },
+    {
+      path: '/demo',
+      alias: '/book-a-demo',
+      name: 'book-a-demo',
+      component: BookaDemo
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     {
       path: "/:pathMatch(.*)*",
       redirect: "/",
