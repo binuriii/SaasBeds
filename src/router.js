@@ -39,6 +39,12 @@ import OutdoorStays from "./pages/Solutions/OutdoorStays/OutdoorStays.vue";
 import HomeRentals from "./pages/Solutions/HomeRentals/HomeRentals.vue";
 import RentalPropertyManagement from "./pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue";
 import RealEstatePropertyManagement from "./pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue";
+import AIagentsOverview from "./pages/AIagents/AIagentsOverview/overview.vue";
+import AiReceptionist from "./pages/AIagents/AIReceptionist/AIReceptionist.vue";
+import AiFrontDeskManager from "./pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue";
+import AboutUs from "./pages/Company/AboutUs/AboutUs.vue";
+import BookaDemo from "./pages/BookaDemo/BookaDemo.vue";
+import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsiteDesign.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -149,30 +155,45 @@ export default createRouter({
       name: "hotel-reports-analytics",
       component: ReportsAnalytics,
     },
-    
+
     {
-      path: '/ai',
-      name: 'ai-agents-overview',
-      component: AIagentsOverview
+      path: "/ai",
+      name: "ai-agents-overview",
+      component: AIagentsOverview,
     },
 
     {
-      path: '/features/ai-receptionist',
-      name: 'ai-receptionist',
-      component: AiReceptionist
+      path: "/features/ai-receptionist",
+      name: "ai-receptionist",
+      component: AiReceptionist,
     },
 
     {
-      path: '/features/ai-front-desk-manager',
-      name: 'ai-front-desk-manager',
-      component: AiFrontDeskManager
+      path: "/features/ai-front-desk-manager",
+      name: "ai-front-desk-manager",
+      component: AiFrontDeskManager,
     },
 
     {
-      path: '/about',
-      alias: '/about-us',
-      name: 'about',
-      component: AboutUs
+      path: "/about",
+      alias: "/about-us",
+      name: "about",
+      component: AboutUs,
+    },
+    {
+      path: "/solutions/hotels",
+      name: "hotels",
+      component: Hotels,
+    },
+    {
+      path: "/solutions/resorts",
+      name: "resorts",
+      component: Resorts,
+    },
+    {
+      path: "/solutions/villas",
+      name: "villas",
+      component: Villas,
     },
     {
       path: "/solutions/boutique-hotels",
@@ -255,31 +276,16 @@ export default createRouter({
       component: RealEstatePropertyManagement,
     },
     {
-      path: '/demo',
-      alias: '/book-a-demo',
-      name: 'book-a-demo',
-      component: BookaDemo
+      path: "/services/hotel-website-design/",
+      name: "hotel-website-design",
+      component: HotelWebsiteDesign,
     },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    {
+      path: "/demo",
+      alias: "/book-a-demo",
+      name: "book-a-demo",
+      component: BookaDemo,
+    },
 
     {
       path: "/:pathMatch(.*)*",
