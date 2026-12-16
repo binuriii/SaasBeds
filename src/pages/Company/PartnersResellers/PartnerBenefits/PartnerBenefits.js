@@ -1,6 +1,5 @@
-// Local images from src/assets/Partners/Benefits
 const local = import.meta.glob(
-  '../../../../assets/Partners/Benefits/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Company/Partners/*.{png,jpg,jpeg,webp,avif,svg}',
   {
     eager: true,
     query: '?url',

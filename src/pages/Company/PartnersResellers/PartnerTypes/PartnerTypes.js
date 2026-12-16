@@ -1,6 +1,6 @@
 // Adjust this path to wherever your partner images live.
 const local = import.meta.glob(
-  '../../../../assets/Partners/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Company/Partners/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' }
 )
 
@@ -30,7 +30,7 @@ export const partners = [
     summary: 'Grow your software sales portfolio with SaaSBeds.',
     description:
       'Introduce SaaSBeds to hospitality businesses and grow your software sales portfolio.',
-    cta: 'Become a reseller →',
+    cta: 'Become a reseller',
     href: '/partners/resellers',
     image: resolveImage('Resellers'),
     alt: 'Reseller presenting hotel management software to a client',
@@ -42,7 +42,7 @@ export const partners = [
     summary: 'Help your clients run better with connected tools.',
     description:
       'Help your hospitality clients improve operations with connected hotel management solutions.',
-    cta: 'Partner with us →',
+    cta: 'Partner with us',
     href: '/partners/consultants',
     image: resolveImage('Consultants'),
     alt: 'Hotel consultants reviewing operations with a client',
@@ -58,7 +58,7 @@ export const partners = [
     summary: 'Connect OTAs, payments and PBX systems to SaaSBeds.',
     description:
       'Connect your technology with SaaSBeds, including OTAs, payment systems and PBX solutions.',
-    cta: 'Explore integrations →',
+    cta: 'Explore integrations',
     href: '/partners/technology',
     image: resolveImage('Technology'),
     alt: 'Connected technology integrations for hotels',
@@ -74,7 +74,7 @@ export const partners = [
     summary: 'Streamline accommodation booking with hotels.',
     description:
       'Connect with hospitality businesses and streamline accommodation booking operations.',
-    cta: 'Become a partner →',
+    cta: 'Become a partner',
     href: '/partners/tour-operators',
     image: resolveImage('TourOperators'),
     alt: 'Tour operator planning travel itineraries',

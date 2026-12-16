@@ -186,11 +186,7 @@ onBeforeUnmount(() => {
               <div class="pt-card__shade" aria-hidden="true"></div>
 
               <div class="pt-card__top">
-                <span class="pt-card__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path v-for="d in item.icon" :key="d" :d="d" />
-                  </svg>
-                </span>
+                
                 <span class="pt-card__num" aria-hidden="true">{{ pad(index + 1) }}</span>
               </div>
 
