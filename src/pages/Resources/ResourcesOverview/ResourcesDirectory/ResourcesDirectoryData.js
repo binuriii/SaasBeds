@@ -1,5 +1,5 @@
-import customerStoriesImage from '../../../../assets/Resources/Resources3.jpg'
-import productUpdatesImage from '../../../../assets/Resources/Resources4.avif'
+import customerStoriesImage from '../../../../assets/Resources/Overview/Resources3.jpg'
+import productUpdatesImage from '../../../../assets/Resources/Overview/Resources4.avif'
 
 export const directoryHeading = {
   title: 'Resource directory',

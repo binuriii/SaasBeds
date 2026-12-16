@@ -1,5 +1,5 @@
-import resourceImage from '../../../../assets/Resources/Resources1.JPG'
-import resourceImage2 from '../../../../assets/Resources/Resources2.jpg'
+import resourceImage from '../../../../assets/Resources/Overview/Resources1.JPG'
+import resourceImage2 from '../../../../assets/Resources/Overview/Resources2.jpg'
 
 const local = import.meta.glob(
   '../../../../assets/Platform/AllFeatures/*.{png,jpg,jpeg,webp,avif,svg}',
