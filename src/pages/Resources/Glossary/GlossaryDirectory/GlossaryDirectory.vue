@@ -1,442 +1,139 @@
 <script setup>
-import { ref, computed } from 'vue'
-
-import {
-  RouterLink,
-  useRouter,
-  useRoute
-} from 'vue-router'
-
-import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
-
-import {
-  directory,
-  terms,
-  alphabet
-} from './GlossaryDirectoryData.js'
-
+import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { terms, directoryHeading, categories } from './GlossaryDirectoryData.js'
 import './GlossaryDirectory.css'
 
-const router = useRouter()
 const route = useRoute()
-
-const search = ref('')
-const searchInput = ref(null)
-
-/* =========================================
-   SEARCH FUNCTIONALITY
-========================================= */
-
-function normalise(value) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-}
-
-const filteredTerms = computed(() => {
-  const words = normalise(search.value)
-    .split(' ')
-    .filter(Boolean)
-
-  return terms.filter(item => {
-    const text = normalise([
-      item.term,
-      item.fullName,
-      item.definition,
-      item.feature.name
-    ].join(' '))
-
-    return words.every(word => text.includes(word))
+const router = useRouter()
+const root = ref(null)
+const query = ref('')
+const letter = ref('')
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+const firstLetter = item => item.term[0].toUpperCase()
+const available = new Set(terms.map(firstLetter))
+const sorted = [...terms].sort((a, b) => a.term.localeCompare(b.term, 'en'))
+const normalize = value => value.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+const results = computed(() => {
+  const words = normalize(query.value).split(' ').filter(Boolean)
+  return sorted.filter(item => {
+    const haystack = normalize([item.term, item.meaning, item.definition, item.category, item.feature].join(' '))
+    return (!letter.value || firstLetter(item) === letter.value) && words.every(word => haystack.includes(word))
   })
 })
+const tone = item => categories.find(category => category.name === item.category)?.tone || 'blue'
+const isFirst = (item, index) => index === 0 || firstLetter(results.value[index - 1]) !== firstLetter(item)
+function clearFilters() { query.value = ''; letter.value = '' }
+function onSearch() { letter.value = '' }
+function selectLetter(key) { query.value = ''; letter.value = key }
 
-/* =========================================
-   ALPHABETICAL GROUPING
-========================================= */
-
-const groups = computed(() =>
-  alphabet
-    .map(letter => ({
-      letter,
-
-      items: filteredTerms.value.filter(
-        item => item.term[0].toUpperCase() === letter
-      )
-    }))
-    .filter(group => group.items.length)
-)
-
-const availableLetters = computed(() =>
-  new Set(
-    groups.value.map(group => group.letter)
-  )
-)
-
-function clearSearch() {
-  search.value = ''
-  searchInput.value?.focus()
-}
-
-function letterId(letter) {
-  return 'glossary-letter-' + letter.toLowerCase()
-}
-
-function letterLink(letter) {
-  return {
-    path: route.path,
-    query: route.query,
-    hash: '#' + letterId(letter)
+function applyHash(hash) {
+  if (hash.startsWith('#letter-')) {
+    const key = hash.slice(8).toUpperCase()
+    if (available.has(key)) selectLetter(key)
+  } else if (hash === '#glossary-directory' || terms.some(item => '#' + item.id === hash)) {
+    clearFilters()
   }
 }
+watch(() => route.hash, applyHash, { immediate: true })
 
-/* =========================================
-   RELATED FEATURE LINKS
-========================================= */
-
-function featureLink(feature) {
-  const matched = router.resolve(feature.href).matched
-
-  const record = matched[matched.length - 1]
-
-  const exists = Boolean(
-    record &&
-    !record.redirect &&
-    !record.path.includes(':pathMatch') &&
-    !record.path.includes('(.*)')
-  )
-
-  return exists
-    ? {
-        href: feature.href,
-        label: feature.name,
-        available: true
-      }
-    : {
-        href: '/features',
-        label: 'Explore all features',
-        available: false
-      }
+// Handle clicks to the current hash, including when a filter hid that term.
+let removeAfterEach
+onMounted(() => {
+  removeAfterEach = router.afterEach((to, from, failure) => {
+    if (to.name !== route.name || !to.hash || to.fullPath !== from.fullPath || !failure) return
+    if (to.hash === '#glossary-directory' || to.hash.startsWith('#letter-') || terms.some(item => '#' + item.id === to.hash)) {
+      applyHash(to.hash)
+      nextTick(() => scrollToHash(to.hash))
+    }
+  })
+})
+function scrollToHash(hash) {
+  const target = document.getElementById(hash.slice(1))
+  if (!target || !root.value?.contains(target)) return
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  target.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
+}
+async function jumpLetter(key) {
+  selectLetter(key)
+  await nextTick()
+  const hash = '#letter-' + key.toLowerCase()
+  if (route.hash === hash) scrollToHash(hash)
+  else await router.push({ path: route.path, query: route.query, hash })
 }
 
-const links = computed(() =>
-  Object.fromEntries(
-    terms.map(item => [
-      item.id,
-      featureLink(item.feature)
-    ])
-  )
-)
+// Observe cards individually. Filter changes register newly rendered cards.
+let observer
+function observeCards() {
+  if (!observer || !root.value) return
+  observer.disconnect()
+  root.value.querySelectorAll('[data-gld-card]').forEach(el => observer.observe(el))
+}
+onMounted(() => {
+  if (!root.value || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      // Replay a short entrance on every re-entry; never hide accessible content.
+      entry.target.classList.toggle('gld-in-view', entry.isIntersecting)
+    })
+  }, { threshold: 0.08 })
+  observeCards()
+})
+watch(results, observeCards, { flush: 'post' })
+onBeforeUnmount(() => { observer?.disconnect(); removeAfterEach?.() })
 </script>
 
 <template>
-  <CurvedSection tone="white">
-
-    <section
-      id="hotel-glossary"
-      class="gdx"
-      aria-labelledby="gdx-title"
-    >
-
-      <!-- =====================================
-           SECTION HEADING
-      ====================================== -->
-
-      <header class="gdx__heading">
-
-        <div>
-
-          <h2 id="gdx-title">
-            {{ directory.title }}
-          </h2>
-
-          <p class="lead">
-            {{ directory.description }}
-          </p>
-
-        </div>
-
-        <!-- SEARCH BAR -->
-
-        <div class="gdx__search">
-
-          <label
-            for="gdx-search"
-            class="gdx__sr-only"
-          >
-            Search hotel terms
-          </label>
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-
-            <circle
-              cx="10.5"
-              cy="10.5"
-              r="6.5"
-            />
-
-            <path d="m15.5 15.5 5 5" />
-
-          </svg>
-
-          <input
-            id="gdx-search"
-            ref="searchInput"
-            v-model="search"
-            type="search"
-            :placeholder="directory.placeholder"
-            autocomplete="off"
-          />
-
-          <button
-            v-if="search"
-            type="button"
-            class="gdx__clear"
-            @click="clearSearch"
-          >
-            Clear
-          </button>
-
-        </div>
-
+  <section id="glossary-directory" ref="root" class="section gld-section" aria-labelledby="gld-title">
+    <div class="container gld">
+      <header class="gld__head">
+        <h2 id="gld-title">{{ directoryHeading.title }}</h2>
+        <p class="lead">{{ directoryHeading.description }}</p>
       </header>
 
-      <!-- =====================================
-           MAIN GLOSSARY LAYOUT
-      ====================================== -->
-
-      <div class="gdx__layout">
-
-        <!-- =====================================
-             LEFT SIDE — ALPHABETICAL INDEX
-        ====================================== -->
-
-        <aside class="gdx__sidebar">
-
-          <div class="gdx__index">
-
-            <div class="gdx__index-top">
-
-              <h3>Browse A–Z</h3>
-
-              <span
-                class="gdx__book"
-                aria-hidden="true"
-              >
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-
-                  <path
-                    d="M12 6.5C9.5 4 6.5 4 3 5v14c3.5-1 6.5-1 9 2 2.5-3 5.5-3 9-2V5c-3.5-1-6.5-1-9 1.5Z"
-                  />
-
-                  <path
-                    d="M12 6.5V21M6 9h3M15 9h3M6 13h3M15 13h3"
-                  />
-
-                </svg>
-
-              </span>
-
-            </div>
-
-            <!-- TOTAL TERMS -->
-
-            <div class="gdx__total">
-
-              <strong>
-                {{ terms.length }}
-              </strong>
-
-              <span>hotel terms</span>
-
-            </div>
-
-            <!-- ALPHABET BUTTONS -->
-
-            <nav
-              class="gdx__alphabet"
-              aria-label="Glossary alphabetical navigation"
-            >
-
-              <template
-                v-for="letter in alphabet"
-                :key="letter"
-              >
-
-                <RouterLink
-                  v-if="availableLetters.has(letter)"
-                  :to="letterLink(letter)"
-                  class="gdx__letter"
-                  :class="{
-                    'is-active':
-                      route.hash === '#' + letterId(letter)
-                  }"
-                  :aria-label="'Jump to letter ' + letter"
-                >
-                  {{ letter }}
-                </RouterLink>
-
-                <span
-                  v-else
-                  class="gdx__letter gdx__letter--disabled"
-                  aria-disabled="true"
-                >
-                  {{ letter }}
-                </span>
-
-              </template>
-
-            </nav>
-
-            <!-- RESULT COUNT -->
-
-            <div class="gdx__index-foot">
-
-              <span role="status">
-                {{ filteredTerms.length }} of
-                {{ terms.length }} terms
-              </span>
-
-              <button
-                v-if="search"
-                type="button"
-                @click="clearSearch"
-              >
-                Show all
-              </button>
-
-            </div>
-
-          </div>
-
-        </aside>
-
-        <!-- =====================================
-             RIGHT SIDE — GLOSSARY DEFINITIONS
-        ====================================== -->
-
-        <div
-          v-if="groups.length"
-          class="gdx__results"
-        >
-
-          <section
-            v-for="group in groups"
-            :key="group.letter"
-            :id="letterId(group.letter)"
-            class="gdx__group"
-            :aria-labelledby="
-              letterId(group.letter) + '-heading'
-            "
-          >
-
-            <!-- LETTER -->
-
-            <header class="gdx__group-head">
-
-              <h3
-                :id="letterId(group.letter) + '-heading'"
-              >
-                {{ group.letter }}
-              </h3>
-
-              <span>
-                {{ group.items.length }}
-
-                {{
-                  group.items.length === 1
-                    ? 'term'
-                    : 'terms'
-                }}
-              </span>
-
-            </header>
-
-            <!-- DEFINITIONS -->
-
-            <div class="gdx__definitions">
-
-              <article
-                v-for="item in group.items"
-                :key="item.id"
-                :id="'glossary-term-' + item.id"
-                class="gdx__term"
-              >
-
-                <h4>
-                  {{ item.term }}
-                </h4>
-
-                <p class="gdx__meaning">
-                  {{ item.fullName }}
-                </p>
-
-                <p class="gdx__definition">
-                  {{ item.definition }}
-                </p>
-
-                <!-- RELATED FEATURE -->
-
-                <footer class="gdx__related">
-
-                  <span v-if="!links[item.id].available">
-                    {{ item.feature.name }}
-                  </span>
-
-                  <RouterLink :to="links[item.id].href">
-                    {{ links[item.id].label }}
-                  </RouterLink>
-
-                </footer>
-
-              </article>
-
-            </div>
-
-          </section>
-
-        </div>
-
-        <!-- EMPTY SEARCH RESULTS -->
-
-        <div
-          v-else
-          class="gdx__empty"
-        >
-
-          <h3>No matching terms found</h3>
-
-          <p>
-            Try another word, or browse all hotel terms.
-          </p>
-
-          <button
-            type="button"
-            @click="clearSearch"
-          >
-            Show all terms
-          </button>
-
-        </div>
-
+      <div class="gld__tools">
+        <label class="gld__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5" stroke-linecap="round"/>
+          </svg>
+          <span class="gld__sr">Search hotel terms</span>
+          <input v-model="query" type="search" placeholder="Search ADR, PMS, RevPAR…" @input="onSearch" />
+        </label>
+        <nav class="gld__alphabet" aria-label="Browse glossary by letter">
+          <button type="button" :aria-pressed="!letter && !query.trim()" @click="clearFilters">All</button>
+          <button v-for="key in alphabet" :key="key" type="button" :disabled="!available.has(key)" :aria-pressed="letter === key" @click="jumpLetter(key)">{{ key }}</button>
+        </nav>
       </div>
 
-    </section>
+      <div class="gld__meta">
+        <p class="gld__count" aria-live="polite">{{ results.length }} {{ results.length === 1 ? 'term' : 'terms' }}<span v-if="letter"> · {{ letter }}</span></p>
+        <div class="gld__legend" aria-label="Term categories">
+          <span v-for="category in categories" :key="category.name" :class="'gld-tone--' + category.tone"><i aria-hidden="true"></i>{{ category.name }}</span>
+        </div>
+      </div>
 
-  </CurvedSection>
+      <dl v-if="results.length" class="gld__grid">
+        <div v-for="(item, index) in results" :id="item.id" :key="item.id" class="gld__card" :class="'gld-tone--' + tone(item)" :style="{'--gld-order': index % 3}" data-gld-card>
+          <dt class="gld__term-wrap">
+          <span v-if="isFirst(item, index)" :id="'letter-' + firstLetter(item).toLowerCase()" class="gld__anchor" aria-hidden="true"></span>
+          <div class="gld__card-top">
+            <span class="gld__initial" aria-hidden="true">{{ firstLetter(item) }}</span>
+            <span class="gld__category">{{ item.category }}</span>
+          </div>
+          <span class="gld__term">{{ item.term }}</span>
+          </dt>
+          <dd class="gld__definition">
+            <span class="gld__meaning">{{ item.meaning }}</span>
+            <p>{{ item.definition }}</p>
+            <div class="gld__foot"><RouterLink :to="item.href" :aria-label="'Explore ' + item.feature + ' for ' + item.term">{{ item.feature }}</RouterLink></div>
+          </dd>
+        </div>
+      </dl>
+      <div v-else class="gld__empty">
+        <h3>No matching terms</h3>
+        <p>Try another search or browse all 18 terms.</p>
+        <button type="button" @click="clearFilters">Show all terms</button>
+      </div>
+    </div>
+  </section>
 </template>

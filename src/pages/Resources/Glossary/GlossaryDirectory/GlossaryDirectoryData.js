@@ -1,328 +1,175 @@
-/* =========================================
-   SECTION INTRODUCTION
-========================================= */
-
-export const directory = {
-  title: 'The language of hospitality.',
-
-  description:
-    'Explore essential hotel terms and discover how they relate to your everyday operations.',
-
-  placeholder: 'Search a hotel term...'
-}
-
-/* =========================================
-   RELATED FEATURES
-========================================= */
-
-const feature = (name, slug) => ({
-  name,
-  href: '/features/' + slug
-})
-
-const reports = feature(
-  'Reports & Analytics',
-  'hotel-reports-analytics'
-)
-
-const rates = feature(
-  'Rate Manager',
-  'hotel-rate-manager'
-)
-
-const pms = feature(
-  'Property Management System',
-  'hotel-property-management-system'
-)
-
-const channels = feature(
-  'Channel Manager',
-  'hotel-channel-manager'
-)
-
-const booking = feature(
-  'Booking Engine',
-  'hotel-booking-engine'
-)
-
-const tours = feature(
-  'Tour Operator Panel',
-  'tour-operator-panel'
-)
-
-const audit = feature(
-  'Night Audit',
-  'hotel-night-audit'
-)
-
-/* =========================================
-   GLOSSARY TERMS
-========================================= */
-
 export const terms = [
-
-  // A
-
   {
-    id: 'adr',
-
-    term: 'ADR',
-
-    fullName: 'Average Daily Rate',
-
-    definition:
-      'ADR measures the average room revenue earned per room sold. Divide total room revenue by the number of rooms sold during the period.',
-
-    feature: reports
+    "id": "adr",
+    "term": "ADR",
+    "meaning": "Average daily rate",
+    "category": "Revenue",
+    "definition": "Average daily rate is room revenue divided by the number of rooms sold. It shows the average room revenue earned per sold room.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
-  // B
-
   {
-    id: 'meal-plans',
-
-    term: 'BB / HB / FB',
-
-    fullName: 'Meal plans',
-
-    definition:
-      'BB means bed and breakfast, HB means half board and FB means full board. Half board includes breakfast and another meal, while full board includes breakfast, lunch and dinner.',
-
-    feature: rates
+    "id": "bb-hb-fb",
+    "term": "BB/HB/FB",
+    "meaning": "Meal plans",
+    "category": "Operations",
+    "definition": "BB is bed and breakfast, HB is half board (breakfast and one other meal), and FB is full board (breakfast, lunch and dinner). These abbreviations tell guests which meals are included in their room rate.",
+    "feature": "Booking Engine",
+    "href": "/features/hotel-booking-engine"
   },
-
   {
-    id: 'booking-engine',
-
-    term: 'Booking engine',
-
-    fullName: 'Direct reservations',
-
-    definition:
-      'A booking engine lets guests reserve rooms directly through a hotel website. It displays available rooms, rates and booking options.',
-
-    feature: booking
+    "id": "booking-engine",
+    "term": "Booking engine",
+    "meaning": "Direct reservations",
+    "category": "Distribution",
+    "definition": "A booking engine lets guests check room availability and reserve accommodation online. It enables direct bookings through a hotel’s own website.",
+    "feature": "Booking Engine",
+    "href": "/features/hotel-booking-engine"
   },
-
-  // C
-
   {
-    id: 'channel-manager',
-
-    term: 'Channel manager',
-
-    fullName: 'Online distribution',
-
-    definition:
-      'A channel manager connects a hotel’s room rates and availability with online booking channels. It helps keep inventory and reservations synchronised.',
-
-    feature: channels
+    "id": "channel-manager",
+    "term": "Channel manager",
+    "meaning": "Online distribution",
+    "category": "Distribution",
+    "definition": "A channel manager distributes room rates and availability to online booking channels. It brings reservations from connected channels back into the hotel system.",
+    "feature": "Channel Manager",
+    "href": "/features/hotel-channel-manager"
   },
-
   {
-    id: 'check-in-check-out',
-
-    term: 'Check-in / check-out',
-
-    fullName: 'Guest arrivals and departures',
-
-    definition:
-      'Check-in records a guest’s arrival and assigns their accommodation. Check-out completes the stay, including settling the guest’s bill.',
-
-    feature: pms
+    "id": "check-in-check-out",
+    "term": "Check-in/check-out",
+    "meaning": "Guest arrivals and departures",
+    "category": "Operations",
+    "definition": "Check-in records a guest’s arrival and assigns their stay, while check-out records their departure. These steps help the front desk manage rooms and guest bills.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
-  // D
-
   {
-    id: 'dmc',
-
-    term: 'DMC',
-
-    fullName: 'Destination Management Company',
-
-    definition:
-      'A DMC organises local travel services such as accommodation, transport and activities. Hotels may work with DMCs to arrange stays for groups and travellers.',
-
-    feature: tours
+    "id": "dmc",
+    "term": "DMC",
+    "meaning": "Destination management company",
+    "category": "Distribution",
+    "definition": "A destination management company organises local travel services for visitors and travel partners. It can arrange accommodation, transfers and activities for groups or individual travellers.",
+    "feature": "Tour Operator Panel",
+    "href": "/features/tour-operator-management/"
   },
-
-  // F
-
   {
-    id: 'folio',
-
-    term: 'Folio',
-
-    fullName: 'Guest account',
-
-    definition:
-      'A folio is a record of a guest’s room charges, additional expenses, payments and adjustments. It is used to prepare the final bill at check-out.',
-
-    feature: pms
+    "id": "folio",
+    "term": "Folio",
+    "meaning": "Guest bill",
+    "category": "Operations",
+    "definition": "A folio is a guest’s bill listing room charges and other charges during a stay. It also records payments and the balance due.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
-  // N
-
   {
-    id: 'night-audit',
-
-    term: 'Night audit',
-
-    fullName: 'Daily financial reconciliation',
-
-    definition:
-      'Night audit is the process of checking and reconciling a hotel’s daily transactions. It closes the business day and prepares records for the next one.',
-
-    feature: audit
+    "id": "night-audit",
+    "term": "Night audit",
+    "meaning": "Daily close",
+    "category": "Operations",
+    "definition": "The night audit is the daily review and close of a hotel’s accounts. It checks arrivals, departures and charges before the system moves to the next business date.",
+    "feature": "Night Audit",
+    "href": "/features/hotel-night-audit"
   },
-
   {
-    id: 'no-show',
-
-    term: 'No-show',
-
-    fullName: 'Unfulfilled reservation',
-
-    definition:
-      'A no-show is a guest who makes a reservation but does not arrive or cancel. The property may charge a fee depending on its booking policy.',
-
-    feature: pms
+    "id": "no-show",
+    "term": "No-show",
+    "meaning": "Unarrived reservation",
+    "category": "Operations",
+    "definition": "A no-show is a guest who has booked but does not arrive or cancel the reservation. The hotel reviews the booking and applies its no-show policy.",
+    "feature": "Night Audit",
+    "href": "/features/hotel-night-audit"
   },
-
-  // O
-
   {
-    id: 'occupancy',
-
-    term: 'Occupancy',
-
-    fullName: 'Room occupancy rate',
-
-    definition:
-      'Occupancy measures the percentage of available rooms that are occupied. Divide occupied rooms by available rooms and multiply by 100.',
-
-    feature: reports
+    "id": "occupancy",
+    "term": "Occupancy",
+    "meaning": "Rooms sold as a percentage",
+    "category": "Revenue",
+    "definition": "Occupancy measures the percentage of available rooms that are sold over a period. Divide rooms sold by rooms available and multiply by 100.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
   {
-    id: 'ota',
-
-    term: 'OTA',
-
-    fullName: 'Online Travel Agency',
-
-    definition:
-      'An OTA is an online platform where travellers can search for and book accommodation. Booking.com, Agoda and Expedia are examples.',
-
-    feature: channels
+    "id": "ota",
+    "term": "OTA",
+    "meaning": "Online travel agency",
+    "category": "Distribution",
+    "definition": "An online travel agency is a website or service where travellers can book accommodation. Booking.com, Agoda and Expedia are examples of OTAs.",
+    "feature": "Channel Manager",
+    "href": "/features/hotel-channel-manager"
   },
-
-  // P
-
   {
-    id: 'pms',
-
-    term: 'PMS',
-
-    fullName: 'Property Management System',
-
-    definition:
-      'A PMS is software that helps hotels manage reservations, rooms, guest records and daily operations. It gives property teams a central place to manage their work.',
-
-    feature: pms
+    "id": "pms",
+    "term": "PMS",
+    "meaning": "Property management system",
+    "category": "Operations",
+    "definition": "A property management system manages a hotel’s day-to-day operations. It connects tasks such as reservations, room assignments, check-in, check-out and billing.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
-  // R
-
   {
-    id: 'rack-rate',
-
-    term: 'Rack rate',
-
-    fullName: 'Standard room price',
-
-    definition:
-      'The rack rate is a hotel’s standard, undiscounted room price. It provides a reference before promotions, negotiated rates or other discounts are applied.',
-
-    feature: rates
+    "id": "rack-rate",
+    "term": "Rack rate",
+    "meaning": "Standard room price",
+    "category": "Revenue",
+    "definition": "The rack rate is a hotel’s standard, undiscounted room price. It serves as a reference for offers, packages and negotiated rates.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
   {
-    id: 'rate-parity',
-
-    term: 'Rate parity',
-
-    fullName: 'Consistent channel pricing',
-
-    definition:
-      'Rate parity means offering the same room price across channels for equivalent booking conditions. It helps maintain consistency between direct bookings and third-party platforms.',
-
-    feature: channels
+    "id": "rate-parity",
+    "term": "Rate parity",
+    "meaning": "Consistent channel pricing",
+    "category": "Distribution",
+    "definition": "Rate parity means offering the same price across booking channels for comparable room and booking conditions. Hotels monitor parity when managing their distribution rates.",
+    "feature": "Channel Manager",
+    "href": "/features/hotel-channel-manager"
   },
-
   {
-    id: 'revpar',
-
-    term: 'RevPAR',
-
-    fullName: 'Revenue Per Available Room',
-
-    definition:
-      'RevPAR measures room revenue across all available rooms, including unsold rooms. Divide total room revenue by available rooms to calculate it.',
-
-    feature: reports
+    "id": "revpar",
+    "term": "RevPAR",
+    "meaning": "Revenue per available room",
+    "category": "Revenue",
+    "definition": "RevPAR is room revenue divided by the total number of available rooms. It can also be calculated by multiplying ADR by occupancy expressed as a decimal.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
-  // S
-
   {
-    id: 'split-stay',
-
-    term: 'Split stay',
-
-    fullName: 'Stay across multiple rooms',
-
-    definition:
-      'A split stay divides a guest’s visit between different rooms or booking segments. It allows accommodation to be arranged when the same room is not available for the entire stay.',
-
-    feature: pms
+    "id": "split-stay",
+    "term": "Split stay",
+    "meaning": "Reservation across rooms or stay segments",
+    "category": "Operations",
+    "definition": "A split stay divides a guest’s visit into separate room or reservation segments. This may happen when a guest changes room type during the same visit.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   },
-
-  // T
-
   {
-    id: 'tour-operator',
-
-    term: 'Tour operator',
-
-    fullName: 'Travel package organiser',
-
-    definition:
-      'A tour operator arranges travel packages that can include accommodation, transport and activities. Hotels may work with tour operators to secure individual and group bookings.',
-
-    feature: tours
+    "id": "tour-operator",
+    "term": "Tour operator",
+    "meaning": "Travel packages",
+    "category": "Distribution",
+    "definition": "A tour operator puts travel services such as accommodation and transport together into packages. Hotels can work with tour operators to receive reservations from these packages.",
+    "feature": "Tour Operator Panel",
+    "href": "/features/tour-operator-management/"
   },
-
-  // W
-
   {
-    id: 'walk-in',
-
-    term: 'Walk-in',
-
-    fullName: 'Guest without a reservation',
-
-    definition:
-      'A walk-in guest arrives at a property without an advance booking. The front desk checks room availability and creates a reservation if a room is available.',
-
-    feature: pms
+    "id": "walk-in",
+    "term": "Walk-in",
+    "meaning": "Guest without a reservation",
+    "category": "Operations",
+    "definition": "A walk-in is a guest who arrives at a hotel without an advance booking. The front desk checks availability and creates a reservation if a suitable room is available.",
+    "feature": "Property Management System",
+    "href": "/features/hotel-property-management-system"
   }
 ]
 
-/* =========================================
-   ALPHABET
-========================================= */
+export const directoryHeading = {
+  title: 'Hotel glossary, A–Z',
+  description: 'Find the meaning of everyday hotel terms.'
+}
 
-export const alphabet =
-  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+export const categories = [
+  { name: 'Revenue', tone: 'blue' },
+  { name: 'Distribution', tone: 'lime' },
+  { name: 'Operations', tone: 'pink' }
+]
