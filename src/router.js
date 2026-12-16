@@ -32,6 +32,7 @@ import HotelPMS from "./pages/Solutions/HotelPMS/HotelPMS.vue";
 import FirstHotelPMS from "./pages/Solutions/FirstHotelPMS/FirstHotelPMS.vue";
 import SwitchHotelSoftware from "./pages/Solutions/SwitchHotelSoftware/SwitchHotelSoftware.vue";
 import Onboarding from "./pages/Solutions/Onboarding/Onboarding.vue";
+import VacationRentals from "./pages/Solutions/VacationRentals/VacationRentals.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -201,6 +202,11 @@ export default createRouter({
       path: "/solutions/onboarding/",
       name: "onboarding",
       component: Onboarding,
+    },
+    {
+      path: "/solutions/vacation-rentals/",
+      name: "vacation-rentals",
+      component: VacationRentals,
     },
     {
       path: "/:pathMatch(.*)*",
