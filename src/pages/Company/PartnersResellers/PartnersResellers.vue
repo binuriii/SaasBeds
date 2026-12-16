@@ -9,6 +9,7 @@ import {
   hero,
   partnersFaq
 } from './PartnersResellers.js'
+import PartnerTypes from './PartnerTypes/PartnerTypes.vue'
 </script>
 
 <template>
@@ -16,6 +17,7 @@ import {
   <div class="all-features">
 
     <InnerHero v-bind="hero" />
+    <PartnerTypes/>
 
     <TestimonialsSection />
     <AppShowcase />
