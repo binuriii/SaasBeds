@@ -291,27 +291,40 @@ export default createRouter({
         robots: 'index, follow'
       }
     },
+// =========================================
+// CUSTOMER STORIES
+// =========================================
 
-    // =========================================
-    // CUSTOMER STORIES
-    // =========================================
+{
+  path: '/customers/',
+  alias: '/resources/customers',
+  name: 'customer-stories',
+  component: CustomerStories,
 
-    {
-      path: '/customers/',
-      name: 'customer-stories',
-      component: CustomerStories,
+  meta: {
+    title: 'SaaSBeds Customer Stories | SaaSBeds',
 
-      meta: {
-        title: 'SaaSBeds Customer Stories | SaaSBeds',
+    description:
+      'How hotels, resorts and villas in Sri Lanka run their properties with SaaSBeds.',
 
-        description:
-          'How hotels, resorts and villas in Sri Lanka run their properties with SaaSBeds.',
+    canonical: 'https://saasbeds.com/customers/',
 
-        canonical: 'https://saasbeds.com/customers/',
+    robots: 'index, follow'
+  }
+},
 
-        robots: 'index, follow'
-      }
-    },
+// =========================================
+// INDIVIDUAL CUSTOMER STORIES
+// =========================================
+
+{
+  path: '/customers/:hotel',
+  name: 'customer-story-detail',
+  alias: '/resources/customers/:hotel',
+
+  component: () =>
+    import('./pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue')
+},
 
     // =========================================
     // INTEGRATIONS
