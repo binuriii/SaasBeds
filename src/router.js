@@ -38,6 +38,7 @@ import UrbanRentals from "./pages/Solutions/UrbanRentals/UrbanRentals.vue";
 import OutdoorStays from "./pages/Solutions/OutdoorStays/OutdoorStays.vue";
 import HomeRentals from "./pages/Solutions/HomeRentals/HomeRentals.vue";
 import RentalPropertyManagement from "./pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue";
+import RealEstatePropertyManagement from "./pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -237,6 +238,11 @@ export default createRouter({
       path: "/solutions/rental-property-management/",
       name: "rental-property-management",
       component: RentalPropertyManagement,
+    },
+    {
+      path: "/solutions/real-estate-property-management/",
+      name: "real-estate-property-management",
+      component: RealEstatePropertyManagement,
     },
     {
       path: "/:pathMatch(.*)*",
