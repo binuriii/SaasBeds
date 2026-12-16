@@ -184,7 +184,7 @@ export const solutions = {
           items: [
             page("New to Hotel Software", "/solutions/first-hotel-pms/"),
             page("Switching to SaaSBeds", "/solutions/switch-hotel-software/"),
-            page("Onboarding & Training", "/onboarding/"),
+            page("Onboarding & Training", "/solutions/onboarding/"),
           ],
         },
       ],

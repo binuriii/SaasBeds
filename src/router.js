@@ -31,6 +31,7 @@ import MultiProperty from "./pages/Solutions/MultiProperty/MultiProperty.vue";
 import HotelPMS from "./pages/Solutions/HotelPMS/HotelPMS.vue";
 import FirstHotelPMS from "./pages/Solutions/FirstHotelPMS/FirstHotelPMS.vue";
 import SwitchHotelSoftware from "./pages/Solutions/SwitchHotelSoftware/SwitchHotelSoftware.vue";
+import Onboarding from "./pages/Solutions/Onboarding/Onboarding.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -195,7 +196,11 @@ export default createRouter({
       path: "/solutions/switch-hotel-software/",
       name: "switch-hotel-software",
       component: SwitchHotelSoftware,
-
+    },
+    {
+      path: "/solutions/onboarding/",
+      name: "onboarding",
+      component: Onboarding,
     },
     {
       path: "/:pathMatch(.*)*",
