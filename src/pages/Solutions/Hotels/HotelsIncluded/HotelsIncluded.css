@@ -148,7 +148,6 @@
   border-bottom: 0;
 }
 
-/* Same size as the large figures in the Night Audit cards */
 .hrw-step__num {
   flex-shrink: 0;
   min-width: 2ch;
@@ -158,7 +157,6 @@
   letter-spacing: -0.06em;
 }
 
-/* Same size and line height as the Night Audit card text */
 .hrw-step__text {
   font-size: clamp(12px, 1vw, 15px);
   font-weight: 500;
@@ -189,6 +187,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0.88;
   user-select: none;
 }
 
@@ -198,9 +197,9 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.03),
     transparent 50%,
-    rgba(0, 0, 0, 0.18)
+    rgba(0, 0, 0, 0.06)
   );
 }
 
@@ -229,6 +228,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -469,6 +469,15 @@
   text-transform: uppercase;
 }
 
+/* ---------- Demo note ---------- */
+
+.hrw-demo-note {
+  font-size: 12px;
+  color: var(--hrw-muted);
+  margin-top: 14px;
+  text-align: center;
+}
+
 /* ---------- Animations ---------- */
 
 .hrw-win--float {
@@ -530,7 +539,7 @@
 }
 
 /* ==================================================
-   RESPONSIVE (same breakpoints as Night Audit)
+   RESPONSIVE
 ================================================== */
 
 @media (max-width: 1100px) {
@@ -640,16 +649,4 @@
     transform: none;
     translate: none;
   }
-}
-.hrw-scene__image {
-  opacity: 0.52;
-}
-.hrw-demo-note {
-  font-size: 12px;
-  color: var(--hrw-muted);
-  margin-top: 14px;
-  text-align: center;
-}
-.hrw-win__head {
-  flex-wrap: wrap;
 }

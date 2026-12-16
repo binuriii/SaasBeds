@@ -1,0 +1,522 @@
+.hlinc-section {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.hlinc {
+  --hlinc-blue: var(--color-blue-dark, #153c94);
+  --hlinc-gap: clamp(12px, 1.6vw, 24px);
+  --hlinc-radius: clamp(24px, 3vw, 42px);
+  --hlinc-padding: clamp(20px, 2.5vw, 38px);
+
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-primary);
+}
+
+.hlinc *,
+.hlinc *::before,
+.hlinc *::after {
+  box-sizing: border-box;
+}
+.hlinc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hlinc__heading {
+  margin-bottom: clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+.hlinc__heading > * {
+  margin-inline: auto;
+}
+.hlinc__heading h2 {
+  margin: 0 auto var(--space-2);
+}
+.hlinc__heading .lead {
+  max-width: 52ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hlinc__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    "ratescard ratescard ratescard ratescard ratescard ratescard ratescard engine engine engine engine engine"
+    "payments payments payments payments summary summary summary summary summary summary summary summary"
+    "hk hk hk hk summary summary summary summary summary summary summary summary";
+  gap: var(--hlinc-gap);
+  padding: var(--hlinc-gap);
+  background: #e9edf1;
+  border-radius: calc(var(--hlinc-radius) + 10px);
+}
+
+.hlinc-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--hlinc-padding);
+  background: var(--color-white);
+  color: var(--color-black);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--hlinc-radius);
+}
+
+.hlinc-card__head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hlinc-card__head > div {
+  min-width: 0;
+}
+.hlinc-card h3 {
+  margin: 0;
+  text-align: left;
+}
+.hlinc-card p {
+  max-width: 44ch;
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.hlinc--animated [data-hlinc-reveal] {
+  opacity: 0;
+  transform: translateY(30px) scale(0.985);
+  transition:
+    opacity 800ms var(--ease),
+    transform 900ms var(--ease);
+  transition-delay: 0ms;
+}
+.hlinc--animated [data-hlinc-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: var(--delay, 0ms);
+}
+.hlinc--animated .hlinc-stagger {
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 500ms var(--ease),
+    translate 500ms var(--ease);
+}
+.hlinc--animated .is-visible .hlinc-stagger {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(250ms + var(--index, 0) * 85ms);
+}
+
+.hlinc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 9px 13px;
+  background: #f5f6f8;
+  border: 1px solid #eef0f3;
+  border-radius: var(--radius-pill);
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hlinc-pill--dark {
+  align-self: flex-start;
+  background: #151918;
+  color: var(--color-white);
+  border-color: transparent;
+}
+.hlinc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.hlinc-tone--blue {
+  background: var(--color-blue-light, #d3f4ff);
+}
+.hlinc-tone--pink {
+  background: var(--color-pink, #f7e1f6);
+}
+.hlinc-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--hlinc-blue);
+  border-radius: 50%;
+}
+
+.hlinc-ratescard {
+  grid-area: ratescard;
+  background: #010101;
+  color: var(--color-white);
+}
+.hlinc-ratescard .hlinc-card__head p {
+  color: rgba(255, 255, 255, 0.8);
+}
+.hlinc-ratescard__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-3);
+}
+.hlinc-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+.hlinc-seg__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 6px 14px;
+  color: rgba(255, 255, 255, 0.65);
+  border-radius: 9px;
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 500;
+}
+.hlinc-seg__item.is-active {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.hlinc-rates {
+  margin-top: 18px;
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+.hlinc-rates__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-variant-numeric: tabular-nums;
+}
+.hlinc-rates__row:last-child {
+  border-bottom: 0;
+}
+.hlinc-rates__row strong {
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 500;
+}
+.hlinc-rates__row span {
+  font-size: clamp(13px, 1.2vw, 17px);
+}
+.hlinc-rates__row--head {
+  padding-block: 12px;
+}
+.hlinc-rates__row--head span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.hlinc-engine {
+  grid-area: engine;
+}
+.hlinc-bundle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-3);
+  padding: 14px;
+  background: #f5f6f8;
+  border: 1px solid #eef0f3;
+  border-radius: 14px;
+}
+.hlinc-bundle__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--color-white);
+  color: var(--hlinc-blue);
+  border-radius: 50%;
+}
+.hlinc-bundle__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.hlinc-bundle strong,
+.hlinc-bundle small {
+  display: block;
+}
+.hlinc-bundle strong {
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 500;
+}
+.hlinc-bundle small {
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: clamp(11px, 0.9vw, 13px);
+}
+.hlinc-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.hlinc-price {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+}
+.hlinc-price small {
+  color: #26576a;
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 500;
+}
+.hlinc-price strong {
+  font-size: clamp(18px, 1.9vw, 27px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.hlinc-payments {
+  grid-area: payments;
+  padding: clamp(18px, 2vw, 28px);
+}
+.hlinc-payments__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.hlinc-payments__rows,
+.hlinc-hk__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.hlinc-payments__row,
+.hlinc-hk__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f2f4f7;
+  border-radius: 12px;
+}
+.hlinc-payments__row span,
+.hlinc-hk__item span {
+  color: var(--color-text-muted);
+  font-size: clamp(12px, 1vw, 14px);
+}
+.hlinc-payments__row strong,
+.hlinc-hk__item strong {
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hlinc-payments .hlinc-pill--dark {
+  margin-top: 14px;
+}
+
+.hlinc-hk {
+  grid-area: hk;
+  padding: clamp(18px, 2vw, 28px);
+}
+.hlinc-hk__room {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+.hlinc-hk__list {
+  margin-top: 12px;
+}
+
+.hlinc-summary {
+  grid-area: summary;
+  padding: clamp(20px, 2.3vw, 34px);
+}
+.hlinc-summary__list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: 15px;
+}
+.hlinc-summary__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
+  flex: 1;
+  min-height: 46px;
+  padding: 8px 5px;
+  border-bottom: 1px solid #edf0f3;
+}
+.hlinc-summary__index {
+  flex-shrink: 0;
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  color: #252b32;
+}
+.hlinc-summary__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: transform 350ms var(--ease);
+}
+.hlinc-summary__icon svg {
+  width: 17px;
+  height: 17px;
+}
+.hlinc-summary__icon--0 {
+  background: var(--color-pink);
+  color: #94719d;
+}
+.hlinc-summary__icon--1 {
+  background: var(--color-green-light);
+  color: #558664;
+}
+.hlinc-summary__icon--2 {
+  background: var(--color-blue-light);
+  color: var(--hlinc-blue);
+}
+.hlinc-summary__icon--3 {
+  background: var(--color-lime);
+  color: #796b25;
+}
+.hlinc-summary__icon--4 {
+  background: #e3edff;
+  color: var(--hlinc-blue);
+}
+.hlinc-summary__icon--5 {
+  background: #d1f9d6;
+  color: #1f5c35;
+}
+.hlinc-summary__name {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(13px, 1.1vw, 15.5px);
+  font-weight: 500;
+}
+.hlinc-summary__status {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  background: var(--color-green-light);
+  color: #2f6b3d;
+  border-radius: var(--radius-pill);
+  font-size: clamp(10px, 0.85vw, 12px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hlinc-summary__row:hover {
+  background: #f7f9fc;
+}
+.hlinc-summary__row:hover .hlinc-summary__icon {
+  transform: scale(1.1);
+}
+.hlinc-summary__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f3;
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+@media (max-width: 1100px) {
+  .hlinc__grid {
+    grid-template-areas:
+      "ratescard ratescard ratescard ratescard ratescard ratescard ratescard ratescard ratescard ratescard ratescard ratescard"
+      "engine engine engine engine engine engine payments payments payments payments payments payments"
+      "hk hk hk hk hk hk summary summary summary summary summary summary";
+  }
+  .hlinc-card__head {
+    flex-wrap: wrap;
+  }
+  .hlinc-chips {
+    justify-content: flex-start;
+  }
+  .hlinc-summary__status {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .hlinc {
+    --hlinc-radius: 25px;
+    --hlinc-gap: 12px;
+    --hlinc-padding: 22px;
+  }
+  .hlinc__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "ratescard" "engine" "payments" "hk" "summary";
+    padding: 10px;
+    border-radius: 32px;
+  }
+  .hlinc-summary__status {
+    display: inline-flex;
+  }
+  .hlinc-summary__row {
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hlinc-card {
+    padding: 18px;
+  }
+  .hlinc-pill {
+    font-size: 10px;
+  }
+  .hlinc-summary__status {
+    display: none;
+  }
+  .hlinc-prices {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .hlinc-summary__row:hover .hlinc-summary__icon {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hlinc *,
+  .hlinc *::before,
+  .hlinc *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hlinc--animated [data-hlinc-reveal],
+  .hlinc--animated .hlinc-stagger {
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+}
