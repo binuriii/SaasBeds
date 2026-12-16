@@ -12,6 +12,7 @@ import {
 import PartnerTypes from './PartnerTypes/PartnerTypes.vue'
 import PartnerBenefits from './PartnerBenefits/PartnerBenefits.vue'
 import PartnerSteps from './PartnerSteps/PartnerSteps.vue'
+import PartnerForm from './PartnerForm/PartnerForm.vue'
 </script>
 
 <template>
@@ -22,6 +23,7 @@ import PartnerSteps from './PartnerSteps/PartnerSteps.vue'
     <PartnerTypes/>
     <PartnerBenefits/>
     <PartnerSteps/>
+    <PartnerForm/>
     <TestimonialsSection />
     <AppShowcase />
     <FAQ v-bind="partnersFaq" />
