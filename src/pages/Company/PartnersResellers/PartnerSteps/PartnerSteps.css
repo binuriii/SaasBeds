@@ -1,0 +1,109 @@
+/* Local Partner Steps section only; global typography and container remain untouched. */
+.pms-steps {
+  --color-blue-light: #D3F4FF;
+  --color-lime: #EFFD90;
+  --color-pink: #F7E1F6;
+  --color-black: #000000;
+  --ink:#101211; --muted:#6c716e; --stage:#ffffff;
+  --ease-bento: cubic-bezier(.22,1,.36,1);
+  --radius:clamp(20px,2.4vw,34px); --gap:clamp(16px,1.6vw,24px);
+  color:var(--ink); background:var(--color-white,#fff);
+  font-family:var(--font-primary,inherit);
+}
+.pms-steps *, .pms-steps *::before, .pms-steps *::after {box-sizing:border-box}
+
+.pms-steps__head {text-align:center;max-width:760px;margin:0 auto clamp(24px,3.8vw,44px)}
+.pms-steps__head h2 {margin:0 auto var(--space-2,12px)}
+.pms-steps__head .lead {max-width:53ch;margin:0 auto;color:var(--muted);text-align:center}
+
+/* Stage: soft grey panel, list left, card + text right */
+.pms-steps__stage {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+  gap:clamp(24px,5vw,80px);
+  align-items:start;
+  padding:clamp(24px,4.4vw,64px);
+  border-radius:var(--radius);
+  background:var(--stage);
+}
+
+/* Left: big words; the active word opens its paragraph underneath */
+.pms-steps__list {display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1.5vw,22px)}
+.pms-steps__entry {width:100%}
+.pms-steps__item {
+  appearance:none;border:0;background:none;margin:0;padding:0;cursor:pointer;
+  font:inherit;font-size:clamp(38px,5.4vw,78px);font-weight:400;line-height:1.08;
+  letter-spacing:-.055em;text-align:left;color:var(--muted);
+  transition:color .45s var(--ease-bento),transform .6s var(--ease-bento);
+}
+.pms-steps__entry:hover .pms-steps__item {color:#3a3f3c}
+.pms-steps__entry.is-active .pms-steps__item {color:var(--ink);transform:translateX(clamp(4px,.8vw,12px))}
+.pms-steps__item:focus-visible {outline:2px solid #153c94;outline-offset:6px;border-radius:8px}
+.pms-steps__more {
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows .6s var(--ease-bento),opacity .45s var(--ease-bento);
+}
+.pms-steps__more p {
+  overflow:hidden;min-height:0;margin:0;max-width:40ch;
+  color:var(--muted);font-size:clamp(14px,1.2vw,17px);line-height:1.55;text-align:left;
+  padding-left:clamp(4px,.8vw,12px);
+}
+.pms-steps__entry.is-active .pms-steps__more {grid-template-rows:1fr;opacity:1}
+.pms-steps__entry.is-active .pms-steps__more p {padding-top:clamp(8px,1vw,14px)}
+
+/* Right: flat color card (optionally with a photo) */
+.pms-steps__panel {min-width:0;display:flex;flex-direction:column}
+.pms-steps__card {
+  position:relative;isolation:isolate;overflow:hidden;
+  aspect-ratio:1.66;border-radius:clamp(14px,1.6vw,22px);
+  background:var(--color-blue-light);color:var(--ink);
+  transition:background-color .5s var(--ease-bento),color .5s var(--ease-bento);
+}
+.pms-steps__card--blue  {background:var(--color-blue-light);color:var(--ink)}
+.pms-steps__card--lime  {background:var(--color-lime);color:var(--ink)}
+.pms-steps__card--pink  {background:var(--color-pink);color:var(--ink)}
+.pms-steps__card--black {background:var(--color-black);color:#fff}
+.pms-steps__image {position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;animation:pmsStepImg 1s var(--ease-bento) both}
+.pms-steps__dot {position:absolute;z-index:1;top:clamp(18px,3.4vw,40px);left:clamp(18px,3vw,36px);width:clamp(7px,.75vw,10px);aspect-ratio:1;background:currentColor;border-radius:1px}
+.pms-steps__label {
+  position:absolute;z-index:1;top:clamp(14px,3vw,36px);left:clamp(34px,5vw,62px);
+  font-size:clamp(11px,.9vw,13px);font-weight:500;letter-spacing:.04em;
+}
+.pms-steps__number {
+  position:absolute;z-index:1;left:clamp(18px,3vw,36px);bottom:clamp(14px,2.6vw,32px);
+  font-size:clamp(40px,5.6vw,80px);font-weight:300;line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums;
+}
+
+.pms-steps__text {
+  margin:clamp(28px,4.5vw,64px) 0 0;max-width:52ch;
+  color:var(--muted);font-size:clamp(15px,1.3vw,19px);line-height:1.55;text-align:left;
+}
+
+/* Motion: reveal on entering viewport; step change replays number + text */
+.pms-steps--animated [data-reveal] {opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease-bento),transform .8s var(--ease-bento)}
+.pms-steps--animated [data-reveal].is-visible {opacity:1;transform:translateY(0)}
+.pms-steps--animated .pms-steps__number,
+.pms-steps--animated .pms-steps__text {animation:pmsStepIn .7s var(--ease-bento) both}
+.pms-steps--animated .pms-steps__text {animation-delay:.08s}
+@keyframes pmsStepImg {from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes pmsStepIn {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media(max-width:950px){
+  .pms-steps__stage {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;padding:24px}
+  .pms-steps__item {font-size:clamp(34px,6.4vw,56px)}
+}
+@media(max-width:700px){
+  .pms-steps__stage {grid-template-columns:1fr;gap:24px;padding:22px}
+  .pms-steps__item {font-size:clamp(30px,9vw,44px)}
+  .pms-steps__entry.is-active .pms-steps__item {transform:none}
+  .pms-steps__more p {max-width:none;padding-left:0}
+  .pms-steps__text {display:none} /* paragraph already shows under the word */
+}
+@media(max-width:440px){
+  .pms-steps__card {aspect-ratio:1.35}
+  .pms-steps__number {font-size:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pms-steps *, .pms-steps *::before, .pms-steps *::after {animation:none!important;transition:none!important}
+  .pms-steps--animated [data-reveal] {opacity:1;transform:none}
+}
