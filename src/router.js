@@ -42,7 +42,6 @@ import RealEstatePropertyManagement from "./pages/Solutions/RealEstatePropertyMa
 import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
 import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
 import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
-import BookADemo from './pages/BookADemo/BookADemo.vue'
 import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
 
 
@@ -274,12 +273,6 @@ export default createRouter({
       path: "/solutions/real-estate-property-management/",
       name: "real-estate-property-management",
       component: RealEstatePropertyManagement,
-    },
-    {
-      path: '/demo',
-      alias: '/book-a-demo',
-      name: 'book-a-demo',
-      component: BookADemo
     },
 
 
