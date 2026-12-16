@@ -13,8 +13,8 @@ import {
   moduleCheckboxes,
   demoRightColumnData,
   bookDemoFaq
-} from './BookaDemo.js'
-import './BookaDemo.css'
+} from './BookADemo.js'
+import './BookADemo.css'
 
 const sectionRef = ref(null)
 const visible = ref(false)
