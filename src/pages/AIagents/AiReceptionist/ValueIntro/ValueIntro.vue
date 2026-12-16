@@ -1,11 +1,24 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import {
+  ref,
+  onMounted,
+  onBeforeUnmount
+} from 'vue'
+
 import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
-import { valueIntroData } from './ValueIntro.js'
+
+import {
+  valueIntro,
+  portrait,
+  card
+} from './ValueIntro.js'
+
 import './ValueIntro.css'
 
 const root = ref(null)
 const visible = ref(false)
+const ready = ref(false)
+
 let observer = null
 
 onMounted(() => {
@@ -15,19 +28,22 @@ onMounted(() => {
     '(prefers-reduced-motion: reduce)'
   ).matches
 
-  if (reducedMotion || !('IntersectionObserver' in window)) {
+  if (
+    reducedMotion ||
+    !('IntersectionObserver' in window)
+  ) {
     visible.value = true
     return
   }
 
+  ready.value = true
+
   observer = new IntersectionObserver(
     ([entry]) => {
-      if (entry.isIntersecting) {
-        visible.value = true
-      }
+      visible.value = entry.isIntersecting
     },
     {
-      threshold: 0.1
+      threshold: 0.08
     }
   )
 
@@ -41,173 +57,214 @@ onBeforeUnmount(() => {
 
 <template>
   <CurvedSection tone="white">
+
     <div
       ref="root"
-      class="vi-sec"
-      :class="{ 'vi-sec--visible': visible }"
+      class="vi"
+      :class="{
+        'vi--js': ready,
+        'vi--visible': visible
+      }"
     >
-      <!-- Centered Section Heading -->
-      <div class="vi-sec__header vi-reveal">
-        <span class="vi-sec__eyebrow">{{ valueIntroData.eyebrow }}</span>
-        <h2>{{ valueIntroData.heading }}</h2>
-      </div>
 
-      <!-- 3-Card Bento Grid matching layout reference (no button) -->
-      <div class="vi-sec__bento">
-        <!-- Card 1: No more searching screens -->
-        <article
-          class="vi-card vi-card--blue-tint vi-reveal"
-        >
-          <div class="vi-card__head">
-            <h3>{{ valueIntroData.topCards[0].title }}</h3>
-            <p>{{ valueIntroData.topCards[0].description }}</p>
-          </div>
+      <div class="vi__grid">
 
-          <div class="vi-card__mockup-area">
-            <div class="vi-mock-panel">
-              <div class="vi-mock-panel__top">
-                <span class="vi-mock-panel__title">
-                  {{ valueIntroData.topCards[0].mockup.headerTitle }}
-                </span>
-                <span class="vi-mock-panel__pill">
-                  {{ valueIntroData.topCards[0].mockup.status }}
-                </span>
-              </div>
+        <!-- =====================================
+             LEFT CONTENT
+        ====================================== -->
 
-              <div class="vi-mock-panel__prompt">
-                {{ valueIntroData.topCards[0].mockup.prompt }}
-              </div>
+        <div class="vi__left vi-reveal">
 
-              <div class="vi-mock-panel__list">
-                <div
-                  v-for="item in valueIntroData.topCards[0].mockup.items"
-                  :key="item.label"
-                  class="vi-mock-panel__row"
-                >
-                  <div>
-                    <span class="vi-mock-panel__room">{{ item.label }}</span>
-                    <span class="vi-mock-panel__price">{{ item.price }}</span>
-                  </div>
-                  <span class="vi-mock-panel__tag">{{ item.tag }}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
+          <div class="vi__heading">
 
-        <!-- Card 2: Drafts, not guesses -->
-        <article
-          class="vi-card vi-card--ice-tint vi-reveal"
-        >
-          <div class="vi-card__head">
-            <h3>{{ valueIntroData.topCards[1].title }}</h3>
-            <p>{{ valueIntroData.topCards[1].description }}</p>
-          </div>
+            <h2>
+              {{ valueIntro.title }}
+            </h2>
 
-          <div class="vi-card__mockup-area">
-            <div class="vi-mock-draft">
-              <div class="vi-mock-draft__header">
-                <span class="vi-mock-draft__badge">
-                  {{ valueIntroData.topCards[1].mockup.badge }}
-                </span>
-                <span class="vi-mock-draft__note">
-                  {{ valueIntroData.topCards[1].mockup.note }}
-                </span>
-              </div>
-
-              <div class="vi-mock-draft__query">
-                {{ valueIntroData.topCards[1].mockup.query }}
-              </div>
-
-              <div class="vi-mock-draft__rows">
-                <div class="vi-mock-draft__line">
-                  <span>Subtotal</span>
-                  <span>{{ valueIntroData.topCards[1].mockup.subtotal }}</span>
-                </div>
-                <div class="vi-mock-draft__line">
-                  <span>Taxes & Service</span>
-                  <span>{{ valueIntroData.topCards[1].mockup.taxes }}</span>
-                </div>
-                <div class="vi-mock-draft__total">
-                  <span>Total</span>
-                  <span>{{ valueIntroData.topCards[1].mockup.total }}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3 (Bottom Full-Width): Answers for managers too (No Button) -->
-        <article class="vi-wide vi-reveal">
-          <div class="vi-wide__left">
-            <h3>{{ valueIntroData.bottomCard.title }}</h3>
-            <p class="vi-wide__desc">
-              {{ valueIntroData.bottomCard.description }}
+            <p class="lead">
+              {{ valueIntro.description }}
             </p>
 
-            <ul class="vi-wide__list">
+            <ul class="vi__tags">
+
               <li
-                v-for="bullet in valueIntroData.bottomCard.bullets"
-                :key="bullet"
+                v-for="(tag, index) in valueIntro.tags"
+                :key="tag"
+                class="vi__tag"
+                :style="{ '--index': index }"
               >
-                <span class="vi-wide__check" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </span>
-                <span>{{ bullet }}</span>
+
+                <span
+                  class="vi__tag-dot"
+                  aria-hidden="true"
+                ></span>
+
+                {{ tag }}
+
               </li>
+
             </ul>
+
           </div>
 
-          <!-- Right Console Dashboard Preview -->
-          <div class="vi-wide__console">
-            <div class="vi-wide__console-bar">
-              <span class="vi-wide__mode">
-                <span class="vi-wide__mode-dot" aria-hidden="true"></span>
-                <span>{{ valueIntroData.bottomCard.consolePreview.modeLabel }}</span>
-              </span>
-              <span class="vi-wide__live">
-                {{ valueIntroData.bottomCard.consolePreview.liveTag }}
-              </span>
-            </div>
+        </div>
 
-            <div class="vi-wide__question">
-              "{{ valueIntroData.bottomCard.consolePreview.question }}"
-            </div>
+        <article class="vi__portrait vi-reveal">
 
-            <div class="vi-wide__kpis">
-              <div
-                v-for="kpi in valueIntroData.bottomCard.consolePreview.kpis"
-                :key="kpi.label"
-                class="vi-wide__kpi"
-              >
-                <span class="vi-wide__kpi-label">{{ kpi.label }}</span>
-                <span class="vi-wide__kpi-val">{{ kpi.value }}</span>
-                <span class="vi-wide__kpi-delta">{{ kpi.delta }}</span>
-              </div>
-            </div>
+          <img
+            :src="portrait.image"
+            :alt="portrait.alt"
+            class="vi__portrait-image"
+            loading="lazy"
+            decoding="async"
+          />
 
-            <div class="vi-wide__rows">
-              <div
-                v-for="row in valueIntroData.bottomCard.consolePreview.breakdownRows"
-                :key="row.name"
-                class="vi-wide__row"
-              >
-                <span>{{ row.name }}</span>
-                <span>{{ row.stat }}</span>
-              </div>
-            </div>
+          <div class="vi__portrait-overlay"></div>
+
+          <!-- Icon -->
+
+          <span
+            class="vi__badge"
+            aria-hidden="true"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8 12 3 3 5-6" />
+            </svg>
+
+          </span>
+
+          <!-- Portrait content -->
+
+          <div class="vi__portrait-top">
+
+            <h3>
+              {{ portrait.title }}
+            </h3>
+
+            <p>
+              {{ portrait.description }}
+            </p>
+
           </div>
+
+          <!-- Bottom labels -->
+
+          <ul class="vi__pills vi__pills--glass">
+
+            <li
+              v-for="item in portrait.pills"
+              :key="item"
+            >
+              {{ item }}
+            </li>
+
+          </ul>
+
         </article>
+
+        <article class="vi__card vi-reveal">
+
+          <span
+            class="vi__card-icon"
+            aria-hidden="true"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 21h18M5 21V8l7-5 7 5v13" />
+              <path d="M9 21v-6h6v6" />
+            </svg>
+
+          </span>
+
+          <div class="vi__card-heading">
+
+            <h3>
+              {{ card.title }}
+            </h3>
+
+            <p>
+              {{ card.description }}
+            </p>
+
+          </div>
+
+          <!-- Landscape image -->
+
+          <div class="vi__card-media">
+
+            <img
+              :src="card.image"
+              :alt="card.alt"
+              loading="lazy"
+              decoding="async"
+            />
+
+          </div>
+
+          <!-- Decorative curves -->
+
+          <div
+            class="vi__decoration"
+            aria-hidden="true"
+          >
+
+            <svg
+              viewBox="0 0 320 200"
+              fill="none"
+            >
+
+              <path
+                v-for="n in 12"
+                :key="n"
+                :d="`
+                  M ${160 - n * 12} 210
+                  Q ${160 - n * 18} ${110 - n * 12},
+                    160 ${30 - n * 8}
+                  Q ${160 + n * 18} ${110 - n * 12},
+                    ${160 + n * 12} 210
+                `"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+
+            </svg>
+
+          </div>
+
+          <!-- Bottom labels -->
+
+          <ul class="vi__pills">
+
+            <li
+              v-for="item in card.pills"
+              :key="item"
+            >
+              {{ item }}
+            </li>
+
+          </ul>
+
+        </article>
+
       </div>
+
     </div>
+
   </CurvedSection>
 </template>

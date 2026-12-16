@@ -9,7 +9,6 @@ export const hero = {
   firstLine: 'Ask "Is there a room on the 20th?"',
   secondLine: 'and get the answer from live inventory',
   rotatingLines: [
-    'and get the answer from live inventory',
     'and draft reservations in seconds',
     'with live room types and meal plans',
     'on every page of your console'
