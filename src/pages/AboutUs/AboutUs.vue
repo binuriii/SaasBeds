@@ -9,6 +9,7 @@ import OurStory from './OurStory/OurStory.vue'
 import WhatWeBuild from './WhatWeBuild/WhatWeBuild.vue'
 import AppShowcase from '../../components/AppShowcase/AppShowcase.vue'
 import OurTeam from './OurTeam/OurTeam.vue'
+import OfficeDirectory from './OfficeDirectory/OfficeDirectory.vue'
 
 onMounted(() => {
   document.title = seo.title
@@ -29,6 +30,7 @@ onMounted(() => {
     <OurStory />
     <WhatWeBuild/>
     <OurTeam/>
+    <OfficeDirectory/>
     <TestimonialsSection />
     <AppShowcase />
     <FAQ v-bind="aboutUsFaq" />

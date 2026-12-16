@@ -1,18 +1,13 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import CurvedSection from '../../../components/InnerPages/CurvedSection.vue'
 import { ourTeam, team } from './OurTeam.js'
 import './OurTeam.css'
 
 const root = ref(null)
-const visible = ref(false)
-const ready = ref(false)
 const active = ref(2)
 
-let observer = null
+let observer
 
-const total = team.length
-const pad = (n) => String(n).padStart(2, '0')
 const current = computed(() => team[active.value])
 
 const initials = (name) =>
@@ -28,73 +23,71 @@ const select = (index) => {
 }
 
 onMounted(() => {
-  if (!root.value) return
+  if (
+    !root.value ||
+    !('IntersectionObserver' in window) ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  if (reducedMotion || !('IntersectionObserver' in window)) {
-    visible.value = true
-    return
-  }
-
-  ready.value = true
+  // Content stays visible without JS; the class is only added once we can animate.
+  root.value.classList.add('ot--animated')
 
   observer = new IntersectionObserver(
-    ([entry]) => {
-      visible.value = entry.isIntersecting
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-in-view', entry.isIntersecting)
+        if (entry.isIntersecting) entry.target.classList.add('is-visible')
+      })
     },
-    { threshold: 0.08 }
+    { threshold: 0.12 }
   )
 
-  observer.observe(root.value)
+  root.value
+    .querySelectorAll('[data-reveal]')
+    .forEach((el) => observer.observe(el))
 })
 
-onBeforeUnmount(() => {
-  observer?.disconnect()
-})
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <CurvedSection tone="white">
-    <div
-      ref="root"
-      class="ot"
-      :class="{ 'ot--js': ready, 'ot--visible': visible }"
-      role="region"
-      aria-labelledby="our-team-title"
-    >
-      <!-- Heading -->
-      <header class="ot__heading ot__reveal">
+  <section
+    ref="root"
+    class="ot section"
+    aria-labelledby="our-team-title"
+  >
+    <div class="container">
+      <header class="ot__head" data-reveal>
         <h2 id="our-team-title">{{ ourTeam.title }}</h2>
         <p class="lead">{{ ourTeam.description }}</p>
       </header>
 
-      <div class="ot__layout ot__reveal">
+      <div class="ot__layout">
         <!-- Left: photo + team switcher pill -->
-        <div class="ot-photo">
+        <div class="ot__card ot__photo" data-reveal style="--i: 0">
           <Transition name="ot-fade" mode="out-in">
-            <div :key="current.id" class="ot-photo__frame">
+            <div :key="current.id" class="ot__photo-frame">
               <img
                 v-if="current.image"
                 :src="current.image"
                 :alt="current.alt"
-                class="ot-photo__img"
+                class="ot__photo-img"
                 decoding="async"
                 draggable="false"
               />
-              <span v-else class="ot-photo__fallback" aria-hidden="true">
+              <span v-else class="ot__photo-fallback" aria-hidden="true">
                 {{ initials(current.name) }}
               </span>
             </div>
           </Transition>
 
-          <div class="ot-pill" role="group" aria-label="Choose a team member">
-            <div class="ot-pill__avatars">
+          <div class="ot__pill" role="group" aria-label="Choose a team member">
+            <div class="ot__avatars">
               <button
                 v-for="(member, index) in team"
                 :key="member.id"
                 type="button"
-                class="ot-pill__avatar"
+                class="ot__avatar"
                 :class="{ 'is-active': index === active }"
                 :aria-label="`${member.name}, ${member.role}`"
                 :aria-pressed="index === active"
@@ -110,25 +103,22 @@ onBeforeUnmount(() => {
                 <span v-else>{{ initials(member.name) }}</span>
               </button>
             </div>
-            <span class="ot-pill__text">{{ ourTeam.pill }}</span>
+            <span class="ot__pill-text">{{ ourTeam.pill }}</span>
           </div>
         </div>
 
         <!-- Right: statement, paragraph, name, chips -->
-        <div class="ot-content">
+        <div class="ot__card ot__panel" data-reveal style="--i: 1">
           <Transition name="ot-fade" mode="out-in">
-            <div :key="current.id" class="ot-content__inner">
-              <div class="ot-content__top">
-                
-                <p class="ot-content__quote">{{ current.quote }}</p>
-              </div>
+            <div :key="current.id" class="ot__panel-inner">
+              <p class="ot__quote">{{ current.quote }}</p>
 
-              <div class="ot-content__bottom">
-                <p class="ot-content__text">{{ current.text }}</p>
-                <p class="ot-content__author">— {{ current.name }}, {{ current.role }}</p>
+              <div class="ot__panel-bottom">
+                <p class="ot__text">{{ current.text }}</p>
+                <p class="ot__author">— {{ current.name }}, {{ current.role }}</p>
 
-                <ul class="ot-chips">
-                  <li v-for="tag in current.tags" :key="tag" class="ot-chip">{{ tag }}</li>
+                <ul class="ot__chips">
+                  <li v-for="tag in current.tags" :key="tag" class="ot__chip">{{ tag }}</li>
                 </ul>
               </div>
             </div>
@@ -136,5 +126,5 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
-  </CurvedSection>
+  </section>
 </template>

@@ -16,7 +16,7 @@ const resolveImage = (name) => {
 }
 
 export const ourTeam = {
-  title: 'Our team',
+  title: 'Our Team',
   description: 'The people building SaaSBeds for independent properties.',
   pill: '4 people building SaaSBeds'
 }
@@ -64,3 +64,4 @@ export const team = [
     alt: 'Portrait of the customer success lead'
   }
 ]
+
