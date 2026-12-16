@@ -1,0 +1,218 @@
+/* Website Value Intro — editorial two-card layout.
+   H2, H3, .lead and font family remain inherited from the existing site. */
+.pbx-intro.pbxi-editorial {
+  width: 100%; min-width: 0; color: #101010;
+  font-family: var(--font-primary, inherit);
+  --pbxi-gap: clamp(16px, 2vw, 30px);
+  --pbxi-radius: clamp(24px, 2.3vw, 34px);
+  --pbxi-pad: clamp(20px, 2.2vw, 30px);
+  --pbxi-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.pbxi-editorial *, .pbxi-editorial *::before, .pbxi-editorial *::after { box-sizing: border-box; }
+.pbxi-editorial .pbxi-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch; gap: var(--pbxi-gap);
+  background: #edf2ec; border-radius: calc(var(--pbxi-radius) + 8px);
+  padding: clamp(10px, 1.4vw, 20px);
+}
+.pbxi-editorial .pbxi-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; min-width: 0;
+  min-height: clamp(510px, 46vw, 675px);
+  border-radius: var(--pbxi-radius); padding: var(--pbxi-pad);
+}
+.pbxi-editorial .pbxi-theme { background: #fff; color: #101010; }
+.pbxi-editorial .pbxi-collage {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 28px); align-items: stretch;
+}
+.pbxi-editorial .pbxi-collage-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 24px; min-width: 0; }
+.pbxi-editorial .pbxi-collage-copy .lead { margin: 0; text-align: left; }
+.pbxi-editorial .pbxi-photo { position: relative; margin: 0; overflow: hidden; background: #dce3d6; }
+.pbxi-editorial .pbxi-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--pbxi-ease); }
+.pbxi-editorial .pbxi-photo--small { width: 76%; aspect-ratio: 1.18; border-radius: clamp(14px, 1.7vw, 22px); }
+.pbxi-editorial .pbxi-photo--small img { object-position: center 70%; }
+.pbxi-editorial .pbxi-photo--large { min-height: clamp(235px, 25vw, 360px); border-radius: clamp(18px, 2vw, 27px); }
+.pbxi-editorial .pbxi-photo--large img { position: absolute; inset: 0; object-position: 52% center; }
+.pbxi-editorial .pbxi-card:hover .pbxi-photo img { transform: scale(1.045); }
+.pbxi-editorial .pbxi-copy { margin-top: auto; padding-top: clamp(35px, 6vw, 92px); }
+.pbxi-editorial .pbxi-label {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  border: 1px solid #10101026; border-radius: 999px; padding: 6px 12px;
+  font-size: clamp(11px, .95vw, 14px); font-weight: 500; line-height: 1.3;
+}
+.pbxi-editorial .pbxi-copy h2 { max-width: 17ch; text-align: left; margin: var(--space-2, 16px) 0 0; }
+.pbxi-editorial .pbxi-theme-note, .pbxi-editorial .pbxi-book-content > p {
+  margin: 0; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.55; color: inherit; text-align: left;
+}
+.pbxi-editorial .pbxi-theme-note { margin-top: 10px; opacity: .85; }
+
+/* Right card: editorial circular slideshow and independent resort cutout. */
+.pbxi-editorial .pbxi-book {
+  background:
+    radial-gradient(ellipse at 85% 30%, #E4D5BF 0%, transparent 55%),
+    linear-gradient(120deg, #695344 0%, #A28A70 57%, #D6C4AA 100%);
+  color: #fff;
+}
+
+.pbxi-editorial .pbxi-book > .pbxi-return-photo {
+  border-color: #C5B298;
+}
+
+.pbxi-editorial .pbxi-book .pbxi-pause {
+  background: #69534480;
+  border-color: #E4D5BF;
+  color: #fff;
+}
+.pbxi-editorial .pbxi-resort-scene {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 0;
+  width: 72%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+}
+.pbxi-editorial .pbxi-resort-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(0 14px 24px rgba(33,25,16,.15));
+  transform-origin: right bottom;
+  transition: transform 900ms var(--pbxi-ease);
+}
+.pbxi-editorial .pbxi-book:hover .pbxi-resort-image {
+  transform: scale(1.035);
+}
+.pbxi-editorial .pbxi-book-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 26px; position: relative; z-index: 1; }
+.pbxi-editorial .pbxi-book-top { width: 54%; }
+.pbxi-editorial .pbxi-book .pbxi-label { border-color: #ffffff9c; color: #fff; }
+.pbxi-editorial .pbxi-book h3 { margin: var(--space-2,16px) 0 0; color: inherit; text-align: left; max-width: 17ch; }
+.pbxi-editorial .pbxi-book-content > p { max-width: 34ch; width: 58%; }
+.pbxi-editorial .pbxi-book-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 100%; }
+.pbxi-editorial .pbxi-icon { display: grid; place-items: center; width: clamp(48px,5vw,70px); aspect-ratio: 1; border-radius: 50%; background: #101010; color: #fff; }
+.pbxi-editorial .pbxi-icon svg { width: 46%; height: 46%; }
+.pbxi-editorial .pbxi-pills { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 6px; }
+.pbxi-editorial .pbxi-pills li { border-radius: 999px; background: #ffffff21; border: 1px solid #ffffff55; padding: 7px 10px; font-size: clamp(11px,.95vw,14px); font-weight: 500; color: #fff; }
+
+/* Motion: replay each time the cards enter the viewport; no additional libraries. */
+.pbxi-editorial.pbx--animated .pbxi-card:not(.is-visible) .pbxi-photo img { transform: scale(1.12); }
+.pbxi-editorial.pbx--animated .pbxi-card.is-visible .pbxi-photo img { animation: pbxi-image-reveal 1.25s var(--pbxi-ease) both; }
+.pbxi-editorial.pbx--animated .pbxi-card.is-visible .pbxi-photo--small img { animation-delay: .16s; }
+.pbxi-editorial.pbx--animated .pbxi-card.is-visible .pbxi-copy, .pbxi-editorial.pbx--animated .pbxi-card.is-visible .pbxi-book-content { animation: pbxi-copy-in .85s var(--pbxi-ease) .15s both; }
+@keyframes pbxi-image-reveal { from { transform: scale(1.12); opacity: .65; } to { transform: scale(1); opacity: 1; } }
+/* Animate the artwork wrapper so hover zoom remains independent. */
+.pbxi-editorial.pbx--animated .pbxi-book:not(.is-visible) .pbxi-resort-scene {
+  opacity: 0;
+  transform: translate(38px, 22px);
+}
+.pbxi-editorial.pbx--animated .pbxi-book.is-visible .pbxi-resort-scene {
+  animation: pbxi-resort-reveal 1.6s var(--pbxi-ease) .12s both;
+}
+@keyframes pbxi-resort-reveal {
+  from { opacity: 0; transform: translate(38px, 22px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes pbxi-copy-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1050px) {
+  .pbxi-editorial .pbxi-card { min-height: 510px; }
+  .pbxi-editorial .pbxi-collage { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .pbxi-editorial .pbxi-photo--large { min-height: 225px; }
+}
+@media (max-width: 760px) {
+  .pbxi-editorial .pbxi-grid { grid-template-columns: 1fr; }
+  .pbxi-editorial .pbxi-card { min-height: 480px; }
+  .pbxi-editorial .pbxi-photo--large { min-height: clamp(200px, 48vw, 340px); }
+  .pbxi-editorial .pbxi-copy { padding-top: 35px; }
+  .pbxi-editorial .pbxi-resort-scene { width: 72%; height: auto; right: 0; }
+}
+@media (max-width: 400px) {
+  .pbxi-editorial .pbxi-grid { padding: 7px; }
+  .pbxi-editorial .pbxi-card { padding: 18px; min-height: 445px; }
+  .pbxi-editorial .pbxi-collage { grid-template-columns: 1fr; gap: 16px; }
+  .pbxi-editorial .pbxi-collage-copy { display: grid; grid-template-columns: minmax(0,1fr) 72px; align-items: center; gap: 10px; }
+  .pbxi-editorial .pbxi-photo--small { width: 100%; }
+  .pbxi-editorial .pbxi-photo--large { min-height: 190px; }
+  .pbxi-editorial .pbxi-book-top { width: 60%; }
+  .pbxi-editorial .pbxi-book-content > p { width: 65%; }
+  .pbxi-editorial .pbxi-resort-scene { width: 76%; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pbxi-editorial *, .pbxi-editorial *::before, .pbxi-editorial *::after { animation: none !important; transition: none !important; }
+  .pbxi-editorial.pbx--animated .pbxi-card:not(.is-visible) .pbxi-photo img { transform: none; }
+  .pbxi-editorial.pbx--animated .pbxi-book:not(.is-visible) .pbxi-resort-scene { opacity: 1; transform: none; }
+}
+
+
+/* Decorative arc, like the Free Hotel Website reference. */
+.pbxi-editorial .pbxi-book::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  width: 145%; height: 72%;
+  top: -16%; left: -27%;
+  background: #ffffff0c;
+  border: 1px solid #ffffff12;
+  border-radius: 48%;
+  transform: rotate(27deg);
+  pointer-events: none;
+}
+/* Explicitly reset all four insets. The old inset:0 caused the left alignment. */
+.pbxi-editorial .pbxi-book > .pbxi-return-photo {
+  position: absolute;
+  inset: auto;
+  left: auto;
+  bottom: auto;
+  top: 0;
+  right: -11%;
+  width: 60%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transform: translateY(-44%);
+  z-index: -1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 8px solid #c0ad92;;
+  background: #7895a3;
+  box-shadow: 0 15px 45px #20344718;
+  pointer-events: none;
+}
+.pbxi-editorial .pbxi-return-photo::after { content: none; }
+.pbxi-editorial .pbxi-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity .95s var(--pbxi-ease);
+}
+.pbxi-editorial .pbxi-slide.is-active { opacity: 1; }
+.pbxi-editorial .pbxi-return-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  object-position: center; filter: none;
+}
+.pbxi-editorial.pbx--animated .pbxi-book.is-visible .pbxi-slide.is-active img {
+  animation: pbxi-slide-pan 4.8s ease-out both;
+}
+@keyframes pbxi-slide-pan { from {transform:scale(1.015)} to {transform:scale(1.09) translate(-.6%,.5%)} }
+.pbxi-editorial .pbxi-pills li { padding:0; overflow:hidden; background:#30495e80; transition:background .4s,color .4s,border-color .4s; }
+.pbxi-editorial .pbxi-pills button { display:block; border:0; background:none; color:inherit; font:inherit; padding:7px 10px; cursor:pointer; }
+.pbxi-editorial .pbxi-pills li.is-active { background:#fff; color:#30495e; border-color:#fff; }
+.pbxi-editorial .pbxi-pills button:focus-visible { outline:2px solid #153c94; outline-offset:-3px; border-radius:99px; }
+.pbxi-editorial .pbxi-pause { position:absolute; top:var(--pbxi-pad); right:var(--pbxi-pad); z-index:3; display:grid; place-items:center; width:34px; height:34px; border:1px solid #ffffff70; border-radius:50%; background:#30495eaa; color:#fff; cursor:pointer; }
+.pbxi-editorial .pbxi-pause svg { width:17px; height:17px; }
+.pbxi-editorial .pbxi-pause:focus-visible { outline:2px solid white; outline-offset:3px; }
+.pbxi-editorial .pbxi-book-top, .pbxi-editorial .pbxi-book-content > p { text-shadow: 0 1px 8px #142c4140; }
+.pbxi-editorial.pbx--paused .pbxi-slide, .pbxi-editorial.pbx--paused .pbxi-pills li { transition:none; }
+.pbxi-editorial.pbx--paused .pbxi-resort-scene { opacity:1; transform:none; }
+@media(max-width:760px) {
+  .pbxi-editorial .pbxi-book > .pbxi-return-photo {width:57%;right:-12%;transform:translateY(-43%);}
+}
+@media(max-width:400px) {
+  .pbxi-editorial .pbxi-book > .pbxi-return-photo {width:53%;right:-15%;transform:translateY(-42%);}
+  .pbxi-editorial .pbxi-book-content > p {width:72%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .pbxi-editorial .pbxi-slide {transition:none !important;}
+}

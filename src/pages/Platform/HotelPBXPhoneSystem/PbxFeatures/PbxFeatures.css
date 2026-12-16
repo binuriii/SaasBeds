@@ -1,0 +1,118 @@
+.pbxf-section{background:#fff;color:#000}.pbxf{--pbxf-blue:#153c94;--pbxf-gap:clamp(14px,1.65vw,26px);--pbxf-radius:clamp(24px,3vw,44px);--pbxf-pad:clamp(20px,2.5vw,38px);font-family:var(--font-primary,inherit);min-width:0}.pbxf *{box-sizing:border-box}.pbxf-heading{text-align:center;margin:0 auto clamp(26px,4vw,56px)}.pbxf-heading h2{margin:0 auto var(--space-2,16px);max-width:25ch;text-align:center}.pbxf-heading .lead{margin:0 auto;max-width:58ch;text-align:center}.pbxf-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--pbxf-gap);padding:var(--pbxf-gap);background:#e9eeeb;border-radius:calc(var(--pbxf-radius) + 12px)}.pbxf-card{grid-column:span 2;min-width:0;min-height:clamp(420px,36vw,540px);display:flex;flex-direction:column;gap:14px;padding:var(--pbxf-pad);border-radius:var(--pbxf-radius);isolation:isolate;overflow:hidden;border:1px solid #ffffff80;color:#101010}.pbxf-profiles,.pbxf-repeat{grid-column:span 3;min-height:clamp(440px,38vw,580px)}.pbxf-profiles{background:#173c32;color:#fff}.pbxf-repeat{background:#dcecf8}.pbxf-history{background:#f4dfe7}.pbxf-email{background:#f4edb9}.pbxf-offers{background:#dcefdc}.pbxf-head h3{margin:0;text-align:left;color:inherit}.pbxf-head p{margin:9px 0 0;font-size:clamp(13px,1vw,15px);line-height:1.55;color:#333;text-align:left}.pbxf-profiles .pbxf-head p{color:#ffffffb8}.pbxf button{font-family:inherit;cursor:pointer}.pbxf button:focus-visible{outline:2px solid #153c94;outline-offset:3px}.pbxf-profiles button:focus-visible{outline-color:#fff}
+.pbxf-toolbar{display:flex;justify-content:flex-end;margin:-12px 0 12px}.pbxf-pause{background:#eef3ef;border:0;border-radius:99px;padding:8px 14px;color:#31463b;font-size:12px}
+.pbxf-body{display:flex;flex-direction:column;justify-content:center;flex:1;gap:13px;min-width:0;margin-top:10px}.pbxf-panel{background:#ffffffdf;color:#101010;border-radius:16px;padding:clamp(13px,1.5vw,20px);min-width:0}.pbxf-note{display:block;font-size:11px;color:#44525c;margin-top:auto}.pbxf-profiles .pbxf-note{color:#ffffffb8}.pbxf-tabs{display:flex;flex-wrap:wrap;gap:6px}.pbxf-tabs button{display:flex;align-items:center;gap:6px;background:#ffffff14;border:1px solid #ffffff30;color:#fff;border-radius:99px;padding:7px 11px;font-size:12px}.pbxf-tabs button.is-active{background:#fff;color:#173c32}.pbxf-avatar{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;color:#173c32;font-size:11px;flex:none}.pbxf-avatar--large{width:52px;height:52px;font-size:19px}.pbxf-profile-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.pbxf-profile-top>div{min-width:0;flex:1}.pbxf-profile-top strong,.pbxf-profile-top small,.pbxf-summary strong,.pbxf-summary small,.pbxf-offer-copy small,.pbxf-offer-copy strong,.pbxf-mail-panel strong,.pbxf-mail-panel small{display:block}.pbxf-profile-top strong{font-size:15px}.pbxf-profile-top small{font-size:11px;overflow-wrap:anywhere;color:#58615c;margin-top:4px}.pbxf-tag{font-size:10px;background:#e8f4e9;border-radius:99px;padding:6px 9px}.pbxf-profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.pbxf-profile-stats>div{background:#eff5f0;border-radius:12px;padding:12px}.pbxf-profile-stats small,.pbxf-profile-stats strong{display:block}.pbxf-profile-stats small{font-size:11px;color:#52645a}.pbxf-profile-stats strong{font-size:clamp(16px,1.7vw,26px);font-weight:400;letter-spacing:-.04em;margin-top:7px}.pbxf-meter{display:flex;gap:5px}.pbxf-meter i{height:7px;border-radius:99px;flex:1;background:#e4e9e5;transition:background .5s}.pbxf-meter i.is-filled{background:#3b826b}.pbxf-panel-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#52636c;margin-bottom:9px}.pbxf-ranking button,.pbxf-timeline button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;border-radius:11px;background:transparent;color:#101010;padding:10px 8px;transition:background .45s,border-color .45s,transform .45s}.pbxf-ranking button.is-selected{background:#e5effb;border-color:#a7bfdf}.pbxf-rank{font-size:11px;color:#153c94}.pbxf-rank-body{flex:1;min-width:0}.pbxf-rank-body strong,.pbxf-ranking b{font-size:12px;font-weight:500}.pbxf-ranking b{white-space:nowrap}.pbxf-track{display:block;background:#dce6ef;border-radius:99px;height:6px;margin-top:8px;overflow:hidden}.pbxf-track i{display:block;width:var(--width);height:100%;border-radius:99px;background:#153c94;transform-origin:left}.pbxf-summary{display:flex;align-items:center;gap:10px;background:#ffffffbd;border-radius:13px;padding:12px}.pbxf-round{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;background:#dcecf8;color:#153c94;font-size:22px}.pbxf-summary strong{font-size:14px;font-weight:500}.pbxf-summary small{font-size:11px;color:#56636b;margin-top:4px}.pbxf-panel-label{display:block;font-size:12px;font-weight:600;color:#153c94;margin-bottom:9px}.pbxf-timeline button{position:relative;gap:8px}.pbxf-timeline button.is-selected{background:#f8eaf1;border-color:#d2abc0}.pbxf-timeline button>span:nth-child(2){flex:1;min-width:0}.pbxf-timeline button small,.pbxf-timeline button strong{display:block;font-size:12px}.pbxf-timeline button small{font-size:10px;color:#67616a;margin-bottom:4px}.pbxf-timeline b{font-size:10px;font-weight:500;white-space:nowrap}.pbxf-timeline-dot{width:11px;height:11px;border-radius:50%;background:#e0c6d5;flex:none;transition:background .4s,box-shadow .4s}.is-selected .pbxf-timeline-dot{background:#153c94;box-shadow:0 0 0 4px #153c9420}.pbxf-mail-motion{position:relative;display:grid;place-items:center;width:110px;height:110px;margin:0 auto}.pbxf-mail-orbit{position:absolute;inset:4px;border:1px dashed #807a42;border-radius:50%}.pbxf-mail-orbit::after{content:'';position:absolute;top:-3px;left:50%;width:7px;height:7px;border-radius:50%;background:#153c94}.pbxf-mail-icon{display:grid;place-items:center;width:69px;height:69px;background:#fff;border-radius:23px;box-shadow:0 10px 25px #7d71331a;color:#153c94}.pbxf-mail-icon svg{width:32px;height:32px}.pbxf-mail-dot{position:absolute;right:0;bottom:8px;width:27px;height:27px;background:#153c94;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:14px}.pbxf-mail-panel strong{font-size:14px;font-weight:500}.pbxf-mail-panel small{font-size:10px;color:#636354;overflow-wrap:anywhere;margin-top:5px}.pbxf-mail-panel p{font-size:12px;margin:10px 0 0;color:#45483a}.pbxf-mini-flow{display:flex;gap:5px;flex-wrap:wrap}.pbxf-mini-flow span{background:#ffffff95;border-radius:8px;padding:6px 8px;font-size:10px}.pbxf-offer-image{position:relative;overflow:hidden;border-radius:15px;aspect-ratio:1.55;background:#c7dcca}.pbxf-offer-image img{width:100%;height:100%;display:block;object-fit:cover}.pbxf-offer-badge{position:absolute;top:10px;left:10px;padding:6px 10px;border-radius:99px;background:#173c32;color:#fff;font-size:11px}.pbxf-offer-copy{display:flex;gap:8px;align-items:center;justify-content:space-between}.pbxf-offer-copy small{font-size:10px;color:#526357}.pbxf-offer-copy strong{font-size:14px;font-weight:500;margin-top:4px}.pbxf-dots{display:flex;gap:5px;flex-shrink:0}.pbxf-dots button{border:0;background:#a5c5ad;border-radius:99px;width:12px;height:12px;padding:0;transition:width .3s,background .3s}.pbxf-dots button.is-active{width:22px;background:#153c94}.pbxf-demo{font-size:11px;text-align:center;color:#62666e;margin:14px auto 0}
+.pbxf-swap-enter-active,.pbxf-swap-leave-active{transition:opacity .3s var(--pbx-ease),transform .3s var(--pbx-ease)}.pbxf-swap-enter-from{opacity:0;transform:translateY(6px)}.pbxf-swap-leave-to{opacity:0;transform:translateY(-6px)}
+.pbx--animated .pbxf-card.is-visible .pbxf-track i{animation:pbxf-grow .9s var(--pbx-ease) both;animation-delay:calc(var(--i,0)*.13s)}.pbx--animated .pbxf-card.is-visible .pbxf-mail-orbit{animation:pbxf-spin 8s linear infinite}.pbx--animated .pbxf-card.is-visible .pbxf-mail-icon,.pbx--animated .pbxf-card.is-visible .pbxf-summary{animation:pbxf-float 5s ease-in-out infinite}.pbx--animated .pbxf-card.is-visible .pbxf-mail-dot{animation:pbxf-pulse 3s ease-in-out infinite}.pbx--animated .pbxf-card.is-visible .pbxf-offer-image img{animation:pbxf-pan 12s ease-in-out infinite alternate}.pbx--animated .pbxf-card.is-visible .pbxf-panel{animation:pbxf-rise .7s var(--pbx-ease) both}.pbxf.pbx--paused .pbxf-swap-enter-active,.pbxf.pbx--paused .pbxf-swap-leave-active{transition:none}
+@keyframes pbxf-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes pbxf-spin{to{transform:rotate(360deg)}}@keyframes pbxf-float{50%{transform:translateY(-5px)}}@keyframes pbxf-pulse{50%{box-shadow:0 0 0 8px #153c9400}0%,100%{box-shadow:0 0 0 0 #153c9430}}@keyframes pbxf-pan{to{transform:scale(1.12)}}@keyframes pbxf-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:1050px){.pbxf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pbxf-card,.pbxf-profiles,.pbxf-repeat{grid-column:auto;min-height:420px}.pbxf-offers{grid-column:1/-1;min-height:340px}.pbxf-offers .pbxf-body{width:min(100%,500px);align-self:center}}
+@media(max-width:660px){.pbxf-grid{grid-template-columns:1fr;padding:10px;gap:12px;border-radius:32px}.pbxf-card,.pbxf-offers{grid-column:auto;min-height:390px;padding:20px}.pbxf-offers .pbxf-body{width:100%}.pbxf-note{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.pbxf *,.pbxf *::before,.pbxf *::after{animation:none!important;transition:none!important}}
+
+/* Different, readable motion for each demo, preserving existing card styles. */
+.pbxf-tabs button { transition:background .35s,color .35s,transform .35s; }
+.pbxf-tabs button.is-active { transform:translateY(-2px); }
+.pbx--animated .pbxf-profiles.is-visible .pbxf-profile-inner .pbxf-avatar--large { animation:pbxf-avatar-pop .65s var(--pbx-ease) both; }
+.pbx--animated .pbxf-profiles.is-visible .pbxf-stay-count { animation:pbxf-count-rise .7s var(--pbx-ease) both; }
+.pbx--animated .pbxf-profiles.is-visible .pbxf-profile-stats>div:nth-child(2) { animation:pbxf-rise .7s var(--pbx-ease) .1s both; }
+.pbxf-meter i { transition:background .4s,transform .4s; }
+.pbxf-meter i.is-filled { transform:scaleY(1.2); }
+@keyframes pbxf-avatar-pop { from{transform:scale(.7);opacity:.5} 65%{transform:scale(1.08)} to{transform:scale(1);opacity:1} }
+@keyframes pbxf-count-rise { from{transform:translateY(9px);opacity:.35} to{transform:none;opacity:1} }
+.pbx--animated .pbxf-repeat.is-visible .pbxf-track i.is-current { animation:pbxf-grow 1.05s var(--pbx-ease) both; }
+.pbxf-repeat .pbxf-ranking button.is-selected { transform:translateX(3px); }
+.pbxf-repeat .pbxf-track i.is-current { background:linear-gradient(90deg,#153c94,#5b9bd7); }
+.pbxf-timeline { position:relative; }
+.pbxf-timeline button.is-selected { transform:translateX(3px); }
+.pbxf-timeline-dot { position:relative; }
+.pbxf-timeline-dot i { position:absolute; inset:-4px; border:1px solid #153c94; border-radius:50%; opacity:0; }
+.pbx--animated .pbxf-history.is-visible .is-selected .pbxf-timeline-dot i { animation:pbxf-history-pulse 1.6s ease-out 2; }
+@keyframes pbxf-history-pulse { from{transform:scale(.65);opacity:.75} to{transform:scale(1.9);opacity:0} }
+.pbxf-mail-dot { opacity:.25; transform:scale(.8); transition:opacity .4s,transform .45s; }
+.pbxf-mail-dot.is-sent { opacity:1;transform:scale(1); }
+.pbx--animated .pbxf-email.is-visible .pbxf-mail-dot { animation:none; }
+.pbx--animated .pbxf-email.is-visible .pbxf-mail-dot.is-sent { animation:pbxf-pulse 1.3s ease-out 1; }
+.pbxf-mini-flow span { display:flex; align-items:center; gap:5px; transition:background .45s,color .45s; }
+.pbxf-mini-flow span i { display:block; width:6px;height:6px;border-radius:50%;background:#a9a783; }
+.pbxf-mini-flow span.is-active { background:#153c94;color:#fff; }
+.pbxf-mini-flow span.is-active i { background:#fff; }
+.pbxf-mini-flow span.is-done { background:#e3efdc;color:#245539; }
+.pbxf-mini-flow span.is-done i { background:#34815a; }
+.pbx--animated .pbxf-email.is-visible .pbxf-mail-phase-1 .pbxf-mail-icon { animation:pbxf-mail-send 1.2s var(--pbx-ease) both; }
+@keyframes pbxf-mail-send { 0%,100%{transform:none} 50%{transform:translate(10px,-9px) rotate(-9deg)} }
+.pbxf-offer-slide { position:absolute;inset:0;opacity:0;transition:opacity .85s var(--pbx-ease); }
+.pbxf-offer-slide.is-active { opacity:1; }
+.pbxf-offer-badge { z-index:2; }
+.pbx--animated .pbxf-offers.is-visible .pbxf-offer-slide img { animation:none; }
+.pbx--animated .pbxf-offers.is-visible .pbxf-offer-slide.is-active img { animation:pbxf-pan 5.2s ease-out both; }
+.pbxf-offer-progress { height:3px; border-radius:99px; background:#b9d6be; overflow:hidden; margin-top:-7px; }
+.pbxf-offer-progress i { display:block; height:100%; background:#173c32; border-radius:99px; width:35%; }
+.pbx--animated .pbxf-offers.is-visible .pbxf-offer-progress i { animation:pbxf-offer-progress 2.1s ease-in-out infinite alternate; transform-origin:left; }
+@keyframes pbxf-offer-progress { from{transform:scaleX(.35)} to{transform:scaleX(2.85)} }
+.pbxf.pbx--paused .pbxf-offer-slide,.pbxf.pbx--paused .pbxf-mini-flow span,.pbxf.pbx--paused .pbxf-mail-dot { transition:none; }
+@media(prefers-reduced-motion:reduce){.pbxf .pbxf-offer-slide,.pbxf .pbxf-mini-flow span,.pbxf .pbxf-mail-dot { transition:none !important; }}
+
+/* PBX labels are longer than guest names. Preserve existing type sizes and allow wrapping. */
+.pbxf-timeline b { white-space: normal; text-align:right; max-width:35%; }
+.pbxf-ranking b { white-space:normal; text-align:right; }
+.pbxf-profile-stats>div {min-width:0;overflow-wrap:anywhere;}
+.pbxf-profile-top strong {overflow-wrap:anywhere;}
+
+/* ==========================================
+   FREE HOTEL WEBSITE — MATCHING CARD COLOURS
+========================================== */
+
+/* Outer section background */
+
+.pbxf-section {
+  background: #ffffff;
+}
+
+/* Outer rounded frame */
+
+.pbxf-grid {
+  background: #e9edf1;
+}
+
+/* CARD 01 — Black */
+
+.pbxf-profiles {
+  background: #000000;
+  color: #ffffff;
+}
+
+.pbxf-profiles .pbxf-head p {
+  color: #ffffffb8;
+}
+
+.pbxf-profiles .pbxf-note {
+  color: #ffffffb8;
+}
+
+.pbxf-tabs button.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* CARD 02 — Light blue */
+
+.pbxf-repeat {
+  background: #d3f4ff;
+}
+
+/* CARD 03 — Light pink */
+
+.pbxf-history {
+  background: #f7e1f6;
+}
+
+/* CARD 04 — Lime yellow */
+
+.pbxf-email {
+  background: #effd90;
+}
+
+/* CARD 05 — Light green */
+
+.pbxf-offers {
+  background: #d1f9d6;
+}
