@@ -45,6 +45,7 @@ import AiFrontDeskManager from "./pages/AIagents/AiFrontDeskManager/AiFrontDeskM
 import AboutUs from "./pages/Company/AboutUs/AboutUs.vue";
 import BookaDemo from "./pages/BookaDemo/BookaDemo.vue";
 import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsiteDesign.vue";
+import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -279,6 +280,11 @@ export default createRouter({
       path: "/services/hotel-website-design/",
       name: "hotel-website-design",
       component: HotelWebsiteDesign,
+    },
+    {
+      path: "/services/hotel-digital-marketing/",
+      name: "hotel-digital-marketing",
+      component: HotelDigitalMarketing,
     },
     {
       path: "/demo",
