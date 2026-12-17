@@ -4,7 +4,7 @@ import { partnerStepsIntro, partnerSteps as steps } from './PartnerSteps.js'
 import './PartnerSteps.css'
 
 const root = ref(null)
-const active = ref(0)
+const active = ref(3)
 
 // Auto-advance only while visible; pause on hover/focus; respect reduced motion.
 let observer, timer
