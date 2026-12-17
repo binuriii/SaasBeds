@@ -6,6 +6,7 @@ import FAQ from '../../../components/FAQ/FAQ.vue'
 
 import { seo, hero, demoFaq } from './BookDemo.js'
 import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
+import DemoForm from './DemoForm/DemoForm.vue'
 
 onMounted(() => {
   document.title = seo.title
@@ -23,6 +24,7 @@ onMounted(() => {
 <template>
   <div class="about-us-page">
     <InnerHero v-bind="hero" />
+    <DemoForm/>
 
     <TestimonialsSection />
     <AppShowcase />
