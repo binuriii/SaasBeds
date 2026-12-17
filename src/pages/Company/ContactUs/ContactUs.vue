@@ -6,6 +6,7 @@ import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 
 import { hero, contactFaq } from './ContactUs.js'
 import ContactOfficeDirectory from './ContactOfficeDirectory/ContactOfficeDirectory.vue'
+import ContactInquiry from './ContactInquiry/ContactInquiry.vue'
 </script>
 
 <template>
@@ -14,6 +15,8 @@ import ContactOfficeDirectory from './ContactOfficeDirectory/ContactOfficeDirect
     <InnerHero v-bind="hero" />
 
     <ContactOfficeDirectory/>
+
+    <ContactInquiry/>
 
     <TestimonialsSection />
 
