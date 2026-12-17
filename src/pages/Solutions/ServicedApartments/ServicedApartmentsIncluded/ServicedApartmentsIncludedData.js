@@ -75,7 +75,7 @@ export const panels = [
     id: "housekeeping-guests",
     label: "02 · Cleaning & residents",
     title: "Housekeeping & guest profiles",
-    image: resolveImage("ServicedAptIncluded2"),
+    image: resolveImage("ServicedAptIncluded3"),
     steps: [
       {
         number: "01",
@@ -126,7 +126,7 @@ export const panels = [
     id: "reports-mobile",
     label: "03 · Insights & mobile",
     title: "Reports & mobile app",
-    image: resolveImage("ServicedAptIncluded3"),
+    image: resolveImage("ServicedAptIncluded2"),
     steps: [
       {
         number: "01",
