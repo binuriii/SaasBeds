@@ -26,6 +26,38 @@ import Blog from './pages/Resources/Blog/Blog.vue'
 import BlogArticle from './pages/Resources/Blog/BlogArticle/BlogArticle.vue'
 import Guides from './pages/Resources/Guides/Guides.vue'
 import GuideDetails from './pages/Resources/Guides/GuideDetails/GuideDetails.vue'
+import RateManager from './pages/Platform/RateManager/RateManager.vue'
+import Payments from './pages/Platform/Payments/Payments.vue'
+import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
+import HotelPBX from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
+import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
+import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
+import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
+import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
+
+import Hotels from './pages/Solutions/Hotels/Hotels.vue'
+import Resorts from './pages/Solutions/Resorts/Resorts.vue'
+import Villas from './pages/Solutions/Villas/Villas.vue'
+import BoutiqueHotels from './pages/Solutions/BoutiqueHotels/BoutiqueHotels.vue'
+import GuestHouses from './pages/Solutions/GuestHouses/GuestHouses.vue'
+import Aparthotels from './pages/Solutions/Aparthotels/Aparthotels.vue'
+import ServicedApartments from './pages/Solutions/ServicedApartments/ServicedApartments.vue'
+import MultiProperty from './pages/Solutions/MultiProperty/MultiProperty.vue'
+import HotelPMS from './pages/Solutions/HotelPMS/HotelPMS.vue'
+import FirstHotelPMS from './pages/Solutions/FirstHotelPMS/FirstHotelPMS.vue'
+import SwitchHotelSoftware from './pages/Solutions/SwitchHotelSoftware/SwitchHotelSoftware.vue'
+import Onboarding from './pages/Solutions/Onboarding/Onboarding.vue'
+import VacationRentals from './pages/Solutions/VacationRentals/VacationRentals.vue'
+import HolidayLets from './pages/Solutions/HolidayLets/HolidayLets.vue'
+import UrbanRentals from './pages/Solutions/UrbanRentals/UrbanRentals.vue'
+import OutdoorStays from './pages/Solutions/OutdoorStays/OutdoorStays.vue'
+import HomeRentals from './pages/Solutions/HomeRentals/HomeRentals.vue' 
+import RentalPropertyManagement from './pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue'
+import RealEstatePropertyManagement from './pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue'
+
+
+
+
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -97,6 +129,26 @@ export default createRouter({
       component: TourOperatorPanel
     },
     {
+      path: '/features/hotel-rate-management',
+      name: 'hotel-rate-management',
+      component: RateManager
+    },
+    {
+      path: '/features/hotel-payment-gateway',
+      name: 'hotel-payment-gateway',
+      component: Payments
+    },
+    {
+      path: '/features/hotel-reports-analytics',
+      name: 'hotel-reports-analytics',
+      component: ReportsAnalytics
+    },
+    {
+      path: '/features/hotel-pbx-phone-system',
+      name: 'hotel-pbx',
+      component: HotelPBX
+    },
+    {
       path: '/features/hotel-website-builder',
       name: 'free-hotel-website',
       component: FreeHotelWebsite
@@ -115,180 +167,193 @@ export default createRouter({
       path: '/resources',
       name: 'resources-overview',
       component: ResourcesOverview,
-      meta: {
-        title: 'Hotel Management Resources | SaaSBeds',
-        description:
-          'Guides, articles, customer stories, integrations and help for hotels, resorts and villas using SaaSBeds.',
-        canonical: 'https://saasbeds.com/resources/'
-      }
     },
     {
       path: '/blog',
       name: 'Blog',
-      alias: '/resources/blog',
       component: Blog,
-      meta: {
-        title: 'Hotel Management Blog | SaaSBeds',
-        description:
-          'Articles on direct bookings, AI receptionists, restaurant POS, hotel HR and running a profitable property in Sri Lanka.',
-        canonical: 'https://saasbeds.com/blog/',
-        robots: 'index, follow'
-      }
     },
     {
       path: '/blog/:slug',
       name: 'BlogArticle',
-      alias: '/resources/blog/:slug',
       component: BlogArticle
     },
     {
       path: '/guides',
       name: 'guides',
-      alias: '/resources/guides',
       component: Guides,
-      meta: {
-        title: 'Free Hotel Guides & Ebooks | SaaSBeds',
-        description:
-          "Free downloads for hoteliers, including a channel manager buyer's guide and a hotel KPI handbook.",
-        canonical: 'https://saasbeds.com/guides/',
-        robots: 'index, follow'
-      }
     },
     {
       path: '/guides/channel-manager-buyers-guide',
       name: 'channel-manager-buyers-guide',
       component: GuideDetails,
-      alias: '/resources/guides/channel-manager-buyers-guide',
-      props: {
-        slug: 'channel-manager-buyers-guide'
-      },
-      meta: {
-        title: "Free Channel Manager Buyer's Guide | SaaSBeds",
-        description:
-          'Compare channel managers with a practical checklist covering OTA connections, ease of use, pricing and support.',
-        canonical:
-          'https://saasbeds.com/guides/channel-manager-buyers-guide/',
-        robots: 'index, follow'
-      }
     },
     {
       path: '/guides/hotel-kpi-handbook',
       name: 'hotel-kpi-handbook',
       component: GuideDetails,
-      alias: '/resources/guides/hotel-kpi-handbook',
-      props: {
-        slug: 'hotel-kpi-handbook'
-      },
-      meta: {
-        title: 'Free Hotel KPI Handbook | SaaSBeds',
-        description:
-          'Learn how to measure occupancy, ADR, RevPAR, revenue by source and cancellation rates with the free hotel KPI handbook.',
-        canonical:
-          'https://saasbeds.com/guides/hotel-kpi-handbook/',
-        robots: 'index, follow'
-      }
     },
     {
       path: '/customers/',
-      alias: '/resources/customers',
       name: 'customer-stories',
       component: CustomerStories,
-      meta: {
-        title: 'SaaSBeds Customer Stories | SaaSBeds',
-        description:
-          'How hotels, resorts and villas in Sri Lanka run their properties with SaaSBeds.',
-        canonical: 'https://saasbeds.com/customers/',
-        robots: 'index, follow'
-      }
     },
     {
       path: '/customers/:hotel',
       name: 'customer-story-detail',
-      alias: '/resources/customers/:hotel',
-      component: () =>
-        import('./pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue')
+      component: CustomerStoryDetails
     },
     {
       path: '/integrations',
       name: 'integrations',
       component: Integrations,
-      meta: {
-        title: 'Channel Manager Integrations & OTA List | SaaSBeds',
-        description:
-          'The OTAs and tools SaaSBeds connects to, including Booking.com, Agoda, Expedia, Airbnb, 3CX and SappyEats.'
-      }
+
     },
     {
       path: '/integrations/booking-com',
       name: 'integration-booking-com',
       component: IntegrationDetails,
-      props: {
-        channel: 'booking-com'
-      },
-      meta: {
-        title: 'Booking.com Channel Manager Integration | SaaSBeds',
-        description:
-          'Explore Booking.com connectivity with SaaSBeds, rates and availability, booking sync, setup requirements and channel tips.'
-      }
     },
     {
       path: '/integrations/agoda',
       name: 'integration-agoda',
       component: IntegrationDetails,
-      props: {
-        channel: 'agoda'
-      },
-      meta: {
-        title: 'Agoda Channel Manager Integration | SaaSBeds',
-        description:
-          'Explore Agoda connectivity with SaaSBeds, rates and availability, booking sync, setup requirements and channel tips.'
-      }
     },
     {
       path: '/integrations/expedia',
       name: 'integration-expedia',
       component: IntegrationDetails,
-      props: {
-        channel: 'expedia'
-      },
-      meta: {
-        title: 'Expedia Channel Manager Integration | SaaSBeds',
-        description:
-          'Explore Expedia connectivity with SaaSBeds, rates and availability, booking sync, setup requirements and channel tips.'
-      }
     },
     {
       path: '/integrations/airbnb',
       name: 'integration-airbnb',
       component: IntegrationDetails,
-      props: {
-        channel: 'airbnb'
-      },
-      meta: {
-        title: 'Airbnb Channel Manager Integration | SaaSBeds',
-        description:
-          'Explore Airbnb connectivity with SaaSBeds, listing availability, booking sync, setup requirements and channel tips.'
-      }
     },
     {
       path: '/glossary',
       name: 'glossary',
       component: Glossary,
-      meta: {
-        title: 'Hotel Terms Glossary: ADR, RevPAR, OTA, PMS | SaaSBeds',
-        description:
-          'Plain-language definitions of hotel industry terms, from ADR and RevPAR to channel manager, night audit and rate parity.'
-      }
     },
     {
       path: '/product-updates',
       name: 'product-updates',
       component: ProductUpdates,
-      meta: {
-        title: 'SaaSBeds Product Updates & Release Notes',
-        description:
-          'The latest SaaSBeds features and improvements, released month by month.'
-      }
+     
+    },
+     {
+      path: '/ai',
+      name: 'ai-agents-overview',
+      component: AIagentsOverview
+    },
+
+
+    {
+      path: '/features/ai-receptionist',
+      name: 'ai-receptionist',
+      component: AiReceptionist
+    },
+
+
+    {
+      path: '/features/ai-front-desk-manager',
+      name: 'ai-front-desk-manager',
+      component: AiFrontDeskManager
+    },
+
+    {
+      path: '/solutions/hotels',
+      name: 'hotels',
+      component: Hotels
+    },
+    {
+      path: '/solutions/resorts',
+      name: 'resorts',
+      component: Resorts
+    },
+    {
+      path: '/solutions/villas',
+      name: 'villas',
+      component: Villas
+    },
+    {
+      path: '/solutions/boutique-hotels',
+      name: 'boutique-hotels',
+      component: BoutiqueHotels
+    },
+    {
+      path: '/solutions/guest-houses',
+      name: 'guest-houses',
+      component: GuestHouses
+    },
+    {
+      path: '/solutions/aparthotels',
+      name: 'aparthotels',
+      component: Aparthotels
+    },
+    {
+      path: '/solutions/serviced-apartments',
+      name: 'serviced-apartments',
+      component: ServicedApartments
+    },
+    {
+      path: '/solutions/multi-property',
+      name: 'multi-property',
+      component: MultiProperty
+    },
+    {
+      path: '/solutions/hotel-pms',
+      name: 'hotel-pms',
+      component: HotelPMS
+    },
+    {
+      path: '/solutions/first-hotel-pms',
+      name: 'first-hotel-pms',
+      component: FirstHotelPMS
+    },
+    {
+      path: '/solutions/switch-hotel-software',
+      name: 'switch-hotel-software',
+      component: SwitchHotelSoftware
+    },
+    {
+      path: '/solutions/onboarding',
+      name: 'onboarding',
+      component: Onboarding
+    },
+    {
+      path: '/solutions/vacation-rentals',
+      name: 'vacation-rentals',
+      component: VacationRentals
+    },
+    {
+      path: '/solutions/holiday-lets',
+      name: 'holiday-lets',
+      component: HolidayLets
+    },
+    {
+      path: '/solutions/urban-rentals',
+      name: 'urban-rentals',
+      component: UrbanRentals
+    },
+    {
+      path: '/solutions/outdoor-stays',
+      name: 'outdoor-stays',
+      component: OutdoorStays
+    },
+    {
+      path: '/solutions/home-rentals',
+      name: 'home-rentals',
+      component: HomeRentals
+    },
+    {
+      path: '/solutions/rental-property-management',
+      name: 'rental-property-management',
+      component: RentalPropertyManagement
+    },
+    {
+      path: '/solutions/real-estate-property-management',
+      name: 'real-estate-property-management',
+      component: RealEstatePropertyManagement
     },
     {
       path: '/:pathMatch(.*)*',
