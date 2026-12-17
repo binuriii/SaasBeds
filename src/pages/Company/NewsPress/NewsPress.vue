@@ -6,6 +6,7 @@ import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 import { hero, pressFaq } from './NewsPress.js'
 import PressReleases from './PressReleases/PressReleases.vue'
 import MediaCoverage from './MediaCoverage/MediaCoverage.vue'
+import MediaKit from './MediaKit/MediaKit.vue'
 </script>
 
 <template>
@@ -13,6 +14,7 @@ import MediaCoverage from './MediaCoverage/MediaCoverage.vue'
     <InnerHero v-bind="hero" />
     <PressReleases/>
     <MediaCoverage/>
+    <MediaKit/>
     <TestimonialsSection />
     <AppShowcase />
     <FAQ v-bind="pressFaq" />
