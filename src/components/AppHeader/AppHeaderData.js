@@ -255,7 +255,7 @@ export const company = {
       label: 'Company',
       items: [
         page('About Us', '/about-us/'),
-        page('News & Press', '/news/')
+        page('News & Press', '/press/')
       ]
     },
     {

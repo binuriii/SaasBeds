@@ -27,6 +27,7 @@ import BookaDemo from './pages/BookaDemo/BookaDemo.vue'
 import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
 import PartnersResellers from './pages/Company/PartnersResellers/PartnersResellers.vue'
 import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
+import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -180,6 +181,12 @@ export default createRouter({
       path: '/contact',
       name: 'contact',
       component: ContactUs
+    },
+
+    {
+      path: '/press',
+      name: 'press',
+      component: NewsPress
     },
 
 
