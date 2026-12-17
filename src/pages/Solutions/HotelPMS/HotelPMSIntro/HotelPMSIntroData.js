@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  '../../../../assets/HotelPMS/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Solutions/HotelPMS/*.{png,jpg,jpeg,webp,avif,svg}',
   {
     eager: true,
     query: '?url',
