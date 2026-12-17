@@ -16,7 +16,6 @@ import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPa
 import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
 import HRM from './pages/Platform/HRM/HRM.vue'
 import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue'
-
 import RateManager from './pages/Platform/RateManager/RateManager.vue'
 import Payments from './pages/Platform/Payments/Payments.vue'
 import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
@@ -46,8 +45,13 @@ import HomeRentals from './pages/Solutions/HomeRentals/HomeRentals.vue'
 import RentalPropertyManagement from './pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue'
 import RealEstatePropertyManagement from './pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue'
 
-
-
+import Blog from './pages/Resources/Blog/Blog.vue'
+import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
+import Glossary from './pages/Resources/Glossary/Glossary.vue'
+import Guides from './pages/Resources/Guides/Guides.vue'
+import Integrations from './pages/Resources/Integrations/Integrations.vue'
+import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
+import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
 
 
 export default createRouter({
@@ -270,6 +274,44 @@ export default createRouter({
       name: 'real-estate-property-management',
       component: RealEstatePropertyManagement
     },
+
+       {
+      path: '/blog',
+      name: 'Blog',
+      component: Blog,
+    },
+    {
+      path: '/customers',
+      name: 'Customer Stories',
+      component: CustomerStories
+    },
+    {
+      path: '/glossary',
+      name: 'glossary',
+      component: Glossary
+    },
+    {
+      path: '/guides',
+      name: 'guides',
+      component: Guides,
+    },
+    {
+      path: '/integrations',
+      name: 'integrations',
+      component: Integrations,
+    },
+      {
+      path: '/product-updates',
+      name: 'product-updates',
+      component: ProductUpdates,
+     
+    },
+    {
+      path: '/resources',
+      name: 'resources-overview',
+      component: ResourcesOverview,
+    },
+
     {
       path: '/:pathMatch(.*)*',
       redirect: '/'
