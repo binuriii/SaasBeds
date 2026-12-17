@@ -26,11 +26,13 @@ import Blog from './pages/Resources/Blog/Blog.vue'
 import BlogArticle from './pages/Resources/Blog/BlogArticle/BlogArticle.vue'
 import Guides from './pages/Resources/Guides/Guides.vue'
 import GuideDetails from './pages/Resources/Guides/GuideDetails/GuideDetails.vue'
+
 import RateManager from './pages/Platform/RateManager/RateManager.vue'
 import Payments from './pages/Platform/Payments/Payments.vue'
 import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
 import HotelPBX from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
 import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
+
 import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
 import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
 import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
