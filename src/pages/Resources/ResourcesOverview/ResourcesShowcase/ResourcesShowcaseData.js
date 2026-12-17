@@ -1,4 +1,4 @@
-import resourceImage from '../../../../assets/Resources/Overview/Resources1.JPG'
+import resourceImage from '../../../../assets/Resources/Overview/Resources1.jpg'
 import resourceImage2 from '../../../../assets/Resources/Overview/Resources2.jpg'
 
 const local = import.meta.glob(
