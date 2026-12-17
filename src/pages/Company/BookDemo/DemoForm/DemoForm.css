@@ -1,0 +1,68 @@
+.df {
+  --ink:#161918; --muted:#596461; --field:#f2f4f3; --blue:#153c94;
+  --radius:clamp(24px,3vw,38px); --gap:clamp(16px,1.6vw,24px); --pad:clamp(22px,2.3vw,34px);
+  color:var(--ink); font-family:var(--font-primary,inherit);
+}
+.df *, .df *::before, .df *::after {box-sizing:border-box}
+.df__head {max-width:760px;margin:0 0 clamp(24px,3.8vw,44px);padding-top:5vh;text-align:left}
+.df__head h2 {margin:0 0 var(--space-2,12px)}
+.df__head .lead {max-width:53ch;margin:0;color:var(--muted);text-align:left}
+.df__grid {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--gap)}
+.df__card,.df__side {min-width:0;padding:var(--pad);border-radius:var(--radius)}
+.df__card {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start;background:#fff;
+  box-shadow:0 8px 30px rgba(23,44,61,.075),0 1px 6px rgba(23,44,61,.04);
+}
+.df__full {grid-column:1 / -1}
+.df__field {display:flex;flex-direction:column;gap:8px;min-width:0}
+.df__field label,.df__checks legend {font-size:14px;font-weight:500}
+.df__field input,.df__field select {
+  width:100%;height:50px;padding:0 16px;border:2px solid transparent;border-radius:14px;
+  background:var(--field);color:var(--ink);font:inherit;font-size:clamp(14px,1.15vw,16px);
+}
+.df__field input:focus-visible,.df__field select:focus-visible {outline:none;background:#fff;border-color:var(--blue)}
+.df__checks {display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
+.df__checks legend {margin-bottom:10px;padding:0}
+.df__checks label {display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--field);font-size:14px;cursor:pointer}
+.df__checks label:has(:checked) {background:var(--color-blue-light,#D3F4FF)}
+.df input[type=checkbox] {width:18px;height:18px;margin:0;accent-color:#000}
+.df__agree {display:flex;align-items:center;gap:10px;color:var(--muted);font-size:clamp(14px,1.15vw,16px)}
+.df__agree a {color:var(--ink)}
+.df__submit {
+  display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:5px 5px 5px 18px;border:0;border-radius:999px;
+  background:#0a0a0a;color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background .25s;
+}
+.df__submit span {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink)}
+.df__submit:hover {background:var(--blue);color:#fff}
+.df__submit:disabled {opacity:.6;cursor:wait}
+.df__error {margin:12px 0 0;color:#b3261e;font-saize:14px}
+
+.df__side {display:flex;flex-direction:column;gap:clamp(22px,2.4vw,32px);background:var(--color-blue-light,#D3F4FF)}
+/* photo fills the whole card; the dark layer keeps the text readable */
+.df__side--photo {position:relative;isolation:isolate;overflow:hidden;color:#fff}
+.df__side--photo::after {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.45))}
+.df__image {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.df__side--photo h3,.df__side--photo .df__steps strong {color:#fff}
+.df__side--photo .df__steps p {color:rgba(255,255,255,.85)}
+.df__side--photo .df__num {background:#fff;color:var(--ink)}
+.df__side--photo .df__quote {color:var(--ink)}
+.df__side h3 {margin:0;font-size:clamp(19px,1.85vw,26px);font-weight:500;letter-spacing:-.045em;text-align:left}
+.df__steps {display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.df__steps li {display:flex;gap:14px}
+.df__num {display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#0a0a0a;color:#fff;font-size:14px}
+.df__steps p {margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.5;text-align:left}
+.df__quote {margin:auto 0 0;padding:22px;border-radius:20px;background:#fff;box-shadow:0 8px 30px rgba(23,44,61,.075)}
+.df__quote figcaption {display:flex;align-items:center;gap:14px}
+.df__avatar {display:grid;place-items:center;flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#f2f4f3;font-size:20px}
+.df__quote figcaption div {display:flex;flex-direction:column;gap:2px;min-width:0}
+.df__quote strong {font-size:16px;font-weight:600}
+.df__quote small {font-size:13px;color:var(--muted)}
+.df__stars {color:#f5c531;font-size:16px;letter-spacing:4px}
+.df__quote blockquote {margin:18px 0 0;color:var(--muted);font-size:clamp(14px,1.15vw,16px);line-height:1.6}
+.df__date {margin:22px 0 0;font-size:14px;font-weight:500;text-align:left}
+
+.df__thanks {padding:5vh 0;text-align:center}
+.df__thanks .lead {margin:12px auto 24px;text-align:center}
+
+@media(max-width:900px){ .df__head {padding-top:0} .df__grid {grid-template-columns:minmax(0,1fr)} }
+@media(max-width:440px){ .df__card {grid-template-columns:minmax(0,1fr)} }
