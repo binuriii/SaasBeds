@@ -159,25 +159,21 @@ export default createRouter({
       component: GuestEngagement
     },
 
-     {
-      path: '/ai',
-      name: 'ai-agents-overview',
-      component: AIagentsOverview
-    },
-
-
     {
-      path: '/features/ai-receptionist',
-      name: 'ai-receptionist',
-      component: AiReceptionist
-    },
-
-
-    {
-      path: '/features/ai-front-desk-manager',
-      name: 'ai-front-desk-manager',
-      component: AiFrontDeskManager
-    },
+  path: '/ai/',
+  name: 'ai-agents-overview',
+  component: AIagentsOverview,
+},
+{
+  path: '/ai/ai-receptionist/',
+  name: 'ai-receptionist',
+  component: AiReceptionist,
+},
+{
+  path: '/ai/ai-front-desk-manager/',
+  name: 'ai-front-desk-manager',
+  component: AiFrontDeskManager,
+},
 
     {
       path: '/solutions/hotels',
@@ -275,42 +271,41 @@ export default createRouter({
       component: RealEstatePropertyManagement
     },
 
-       {
-      path: '/blog',
-      name: 'Blog',
-      component: Blog,
-    },
-    {
-      path: '/customers',
-      name: 'Customer Stories',
-      component: CustomerStories
-    },
-    {
-      path: '/glossary',
-      name: 'glossary',
-      component: Glossary
-    },
-    {
-      path: '/guides',
-      name: 'guides',
-      component: Guides,
-    },
-    {
-      path: '/integrations',
-      name: 'integrations',
-      component: Integrations,
-    },
-      {
-      path: '/product-updates',
-      name: 'product-updates',
-      component: ProductUpdates,
-     
-    },
-    {
-      path: '/resources',
-      name: 'resources-overview',
-      component: ResourcesOverview,
-    },
+ {
+  path: '/blog/',
+  name: 'blog',
+  component: Blog,
+},
+{
+  path: '/customers/',
+  name: 'customer-stories',
+  component: CustomerStories,
+},
+{
+  path: '/glossary/',
+  name: 'glossary',
+  component: Glossary,
+},
+{
+  path: '/guides/',
+  name: 'guides',
+  component: Guides,
+},
+{
+  path: '/integrations/',
+  name: 'integrations',
+  component: Integrations,
+},
+{
+  path: '/product-updates/',
+  name: 'product-updates',
+  component: ProductUpdates,
+},
+{
+  path: '/resources/',
+  name: 'resources-overview',
+  component: ResourcesOverview,
+},
 
     {
       path: '/:pathMatch(.*)*',
