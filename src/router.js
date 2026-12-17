@@ -16,22 +16,11 @@ import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPa
 import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
 import HRM from './pages/Platform/HRM/HRM.vue'
 import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue'
-import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
-import Integrations from './pages/Resources/Integrations/Integrations.vue'
-import IntegrationDetails from './pages/Resources/Integrations/IntegrationDetails/IntegrationDetails.vue'
-import Glossary from './pages/Resources/Glossary/Glossary.vue'
-import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
-import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
-import Blog from './pages/Resources/Blog/Blog.vue'
-import BlogArticle from './pages/Resources/Blog/BlogArticle/BlogArticle.vue'
-import Guides from './pages/Resources/Guides/Guides.vue'
-import GuideDetails from './pages/Resources/Guides/GuideDetails/GuideDetails.vue'
 
 import RateManager from './pages/Platform/RateManager/RateManager.vue'
 import Payments from './pages/Platform/Payments/Payments.vue'
 import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
 import HotelPBX from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
-import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
 
 import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
 import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
@@ -165,83 +154,7 @@ export default createRouter({
       name: 'guest-engagement',
       component: GuestEngagement
     },
-    {
-      path: '/resources',
-      name: 'resources-overview',
-      component: ResourcesOverview,
-    },
-    {
-      path: '/blog',
-      name: 'Blog',
-      component: Blog,
-    },
-    {
-      path: '/blog/:slug',
-      name: 'BlogArticle',
-      component: BlogArticle
-    },
-    {
-      path: '/guides',
-      name: 'guides',
-      component: Guides,
-    },
-    {
-      path: '/guides/channel-manager-buyers-guide',
-      name: 'channel-manager-buyers-guide',
-      component: GuideDetails,
-    },
-    {
-      path: '/guides/hotel-kpi-handbook',
-      name: 'hotel-kpi-handbook',
-      component: GuideDetails,
-    },
-    {
-      path: '/customers/',
-      name: 'customer-stories',
-      component: CustomerStories,
-    },
-    {
-      path: '/customers/:hotel',
-      name: 'customer-story-detail',
-      component: CustomerStoryDetails
-    },
-    {
-      path: '/integrations',
-      name: 'integrations',
-      component: Integrations,
 
-    },
-    {
-      path: '/integrations/booking-com',
-      name: 'integration-booking-com',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/integrations/agoda',
-      name: 'integration-agoda',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/integrations/expedia',
-      name: 'integration-expedia',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/integrations/airbnb',
-      name: 'integration-airbnb',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/glossary',
-      name: 'glossary',
-      component: Glossary,
-    },
-    {
-      path: '/product-updates',
-      name: 'product-updates',
-      component: ProductUpdates,
-     
-    },
      {
       path: '/ai',
       name: 'ai-agents-overview',
