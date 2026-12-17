@@ -1,0 +1,281 @@
+@import '../../../Platform/PropertyManagementSystem/PmsFeatureRows/PmsFeatureRows.css';
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.integration-directory .pms-bento__head {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+.integration-directory .pms-bento__head .lead {
+  margin-left: 0;
+  text-align: left;
+}
+
+/* =========================================
+   CARD 01 — OTA PHOTO CARD
+========================================= */
+
+.integration-directory .igd-ota {
+  gap: 20px;
+}
+
+.integration-directory
+.igd-ota .pms-bento__hero-copy {
+  max-width: 75%;
+}
+
+.integration-directory
+.igd-ota .pms-bento__hero-foot {
+  margin-top: 0;
+}
+
+.integration-directory
+.igd-ota .pms-bento__cta {
+  padding: 13px 20px;
+  min-height: 46px;
+  color: white;
+  text-decoration: none;
+}
+
+.integration-directory .igd-no-image {
+  background: #173e72;
+}
+
+/* =========================================
+   ACTIVE LOGO — NO UNDERLINE
+========================================= */
+
+.integration-directory .igd-logo.is-active {
+  background: rgba(21, 60, 148, .1);
+}
+
+.integration-directory .igd-logo:focus-visible {
+  outline: 2px solid #153c94;
+
+  outline-offset: -2px;
+}
+
+/* =========================================
+   LOGO IMAGES
+========================================= */
+
+.integration-directory .igd-logo img {
+  display: block;
+
+  width: 100%;
+  max-width: 135px;
+  height: 35px;
+
+  object-fit: contain;
+
+  background: transparent;
+
+  transition:
+    transform .3s var(--ease-bento);
+}
+
+.integration-directory .igd-logo span {
+  font-size: clamp(10px, 1.2vw, 15px);
+
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+/* Remove OTA logo strip from the image card */
+.integration-directory .igd-logos {
+  display: none !important;
+}
+
+@media (hover: hover) {
+
+  .integration-directory .igd-logo:hover img {
+    transform: translateY(-2px);
+  }
+
+}
+
+/* =========================================
+   CARD 02 — CONNECTIVITY
+========================================= */
+
+.integration-directory .igd-sync-items {
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  max-width: 100%;
+}
+
+.integration-directory .igd-sync {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 4px;
+}
+
+.integration-directory .igd-sync span svg {
+  width: 54%;
+  height: 54%;
+}
+
+.integration-directory .igd-sync small {
+  font-size: 10px;
+
+  line-height: 1.2;
+
+  color: #214d60;
+
+  text-align: center;
+}
+
+.integration-directory .pms-bento__status-foot {
+  padding-top: 12px;
+
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   CARD 03 — PAYMENTS
+========================================= */
+
+.integration-directory .igd-payment-icons {
+  gap: 5px;
+}
+
+.integration-directory
+.igd-payment-icons .pms-bento__icon {
+  border-radius: 50%;
+}
+
+/* =========================================
+   CARD 04 — HOTEL PHONE SYSTEM
+========================================= */
+
+.integration-directory .igd-brand-stat {
+  align-items: flex-start;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.integration-directory .igd-brand-stat img {
+  display: block;
+
+  width: min(100%, 120px);
+
+  height: 48px;
+
+  object-fit: contain;
+
+  object-position: left center;
+}
+
+/* =========================================
+   CARD 05 — FOOD MARKETPLACE
+========================================= */
+
+.integration-directory .igd-food-brand {
+  min-width: 0;
+
+  flex: 0 1 45%;
+}
+
+.integration-directory .igd-food-brand img {
+  display: block;
+
+  width: 100%;
+
+  height: 44px;
+
+  object-fit: contain;
+
+  object-position: left center;
+}
+
+.integration-directory .igd-food-brand strong {
+  font-size: clamp(16px, 1.8vw, 25px);
+
+  overflow-wrap: anywhere;
+}
+
+.integration-directory .pms-bento__macro > div,
+.integration-directory .pms-bento__history {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CHANNEL CHANGE ANIMATION
+========================================= */
+
+.igd-change-enter-active,
+.igd-change-leave-active {
+  transition:
+    opacity .2s ease,
+    transform .2s ease;
+}
+
+.igd-change-enter-from {
+  opacity: 0;
+
+  transform: translateY(5px);
+}
+
+.igd-change-leave-to {
+  opacity: 0;
+
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .integration-directory
+  .igd-ota .pms-bento__hero-copy {
+    max-width: 85%;
+  }
+
+  .integration-directory .igd-logo img {
+    height: 30px;
+  }
+
+}
+
+@media (max-width: 440px) {
+
+  .integration-directory .igd-logos {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .integration-directory
+  .igd-ota .pms-bento__hero-copy {
+    max-width: 100%;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .integration-directory .igd-change-enter-active,
+  .integration-directory .igd-change-leave-active {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,22 @@
+/* Photographic property grid — no embedded text or logos. */
+.cst-logos{width:100%;padding:clamp(16px,2vw,32px) 0}
+.cst-logos .cst-heading{max-width:1000px;margin-bottom:clamp(28px,3vw,46px)}
+.cst-logos__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.cst-logos__item{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:clamp(155px,13vw,210px);display:grid;place-items:center;padding:20px 14px;background:#365460;border-radius:clamp(16px,1.6vw,24px);text-align:center;color:white!important;text-decoration:none!important;transition:box-shadow .35s var(--cst-ease)}
+.cst-logos__bg,.cst-logos__shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cst-logos__bg{z-index:-2;object-fit:cover;transition:transform .9s var(--cst-ease)}
+.cst-logos__shade{z-index:-1;background:linear-gradient(165deg,#071f2b42,#071e2b80 45%,#061c28d1)}
+.cst-logos__item:hover .cst-logos__bg{transform:scale(1.075)}
+.cst-logos__item:hover{box-shadow:0 12px 26px #142f3b22}
+.cst-logos__content{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+.cst-logos__content strong{font-size:clamp(16px,1.5vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:white;overflow-wrap:anywhere;text-shadow:0 2px 12px #0007}
+.cst-logos__content small{font-size:clamp(10px,.75vw,12px);color:#f0f4f6;line-height:1.3}
+.cst-logos__logo{width:70%;max-width:125px;height:48px;object-fit:contain;background:#ffffffed;padding:6px;border-radius:8px}
+.cst-logos__symbol{width:clamp(30px,3vw,44px);height:clamp(30px,3vw,44px);color:#fff;filter:drop-shadow(0 2px 4px #0006)}
+.cst--motion .cst-logos__item.is-visible{animation:cst-property-in .7s var(--cst-ease) both;animation-delay:calc(var(--step,0)*110ms)}
+.cst--motion .cst-logos__item.is-visible .cst-logos__bg{animation:cst-property-photo 1.1s var(--cst-ease) both;animation-delay:calc(var(--step,0)*110ms)}
+@keyframes cst-property-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes cst-property-photo{from{scale:1.12}to{scale:1}}
+@media(max-width:900px){.cst-logos__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cst-logos__item{min-height:165px}}
+@media(max-width:420px){.cst-logos__grid{gap:10px}.cst-logos__item{padding:12px 8px;min-height:140px}.cst-logos__content strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.cst-logos__item,.cst-logos__bg{animation:none!important;transition:none!important}}
