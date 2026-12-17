@@ -108,3 +108,20 @@
   .pms-steps *, .pms-steps *::before, .pms-steps *::after {animation:none!important;transition:none!important}
   .pms-steps--animated [data-reveal] {opacity:1;transform:none}
 }
+
+/* White text inside the card only */
+.pms-steps__card .pms-steps__dot,
+.pms-steps__card .pms-steps__label,
+.pms-steps__card .pms-steps__number {
+  color: #fff;
+}
+
+/* Soft dark layer so white text stays readable on bright photos */
+.pms-steps__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.4), transparent 40%, transparent 55%, rgba(0,0,0,.5));
+}
