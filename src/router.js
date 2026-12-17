@@ -53,6 +53,12 @@ import Integrations from './pages/Resources/Integrations/Integrations.vue'
 import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
 import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
 
+import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
+import PartnersResellers from './pages/Company/PartnersResellers/PartnersResellers.vue'
+import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
+import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
+import Careers from './pages/Company/Careers/Careers.vue'
+import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -160,20 +166,22 @@ export default createRouter({
     },
 
     {
-  path: '/ai/',
-  name: 'ai-agents-overview',
-  component: AIagentsOverview,
-},
-{
-  path: '/ai/ai-receptionist/',
-  name: 'ai-receptionist',
-  component: AiReceptionist,
-},
-{
-  path: '/ai/ai-front-desk-manager/',
-  name: 'ai-front-desk-manager',
-  component: AiFrontDeskManager,
-},
+      path: '/ai',
+      name: 'ai-agents-overview',
+      component: AIagentsOverview
+    },
+
+    {
+      path: '/features/ai-receptionist',
+      name: 'ai-receptionist',
+      component: AiReceptionist
+    },
+
+    {
+      path: '/features/ai-front-desk-manager',
+      name: 'ai-front-desk-manager',
+      component: AiFrontDeskManager
+    },
 
     {
       path: '/solutions/hotels',
@@ -271,47 +279,86 @@ export default createRouter({
       component: RealEstatePropertyManagement
     },
 
- {
-  path: '/blog/',
-  name: 'blog',
-  component: Blog,
-},
-{
-  path: '/customers/',
-  name: 'customer-stories',
-  component: CustomerStories,
-},
-{
-  path: '/glossary/',
-  name: 'glossary',
-  component: Glossary,
-},
-{
-  path: '/guides/',
-  name: 'guides',
-  component: Guides,
-},
-{
-  path: '/integrations/',
-  name: 'integrations',
-  component: Integrations,
-},
-{
-  path: '/product-updates/',
-  name: 'product-updates',
-  component: ProductUpdates,
-},
-{
-  path: '/resources/',
-  name: 'resources-overview',
-  component: ResourcesOverview,
-},
+    {
+      path: '/blog/',
+      name: 'blog',
+      component: Blog,
+    },
+    {
+      path: '/customers/',
+      name: 'customer-stories',
+      component: CustomerStories,
+    },
+    {
+      path: '/glossary/',
+      name: 'glossary',
+      component: Glossary,
+    },
+    {
+      path: '/guides/',
+      name: 'guides',
+      component: Guides,
+    },
+    {
+      path: '/integrations/',
+      name: 'integrations',
+      component: Integrations,
+    },
+    {
+      path: '/product-updates/',
+      name: 'product-updates',
+      component: ProductUpdates,
+    },
+    {
+      path: '/resources/',
+      name: 'resources-overview',
+      component: ResourcesOverview,
+    },
+
+    {
+      path: '/about',
+      alias: '/about-us',
+      name: 'about',
+      component: AboutUs
+    },
+
+     {
+      path: '/partners',
+      alias: '/partners',
+      name: 'partners',
+      component: PartnersResellers
+    },
+
+    {
+      path: '/contact',
+      name: 'contact',
+      component: ContactUs
+    },
+
+    {
+      path: '/press',
+      name: 'press',
+      component: NewsPress
+    },
+
+
+    {
+      path: '/careers',
+      name: 'careers',
+      component: Careers
+    },
+
+    {
+      path: '/demo',
+      name: 'demo',
+      component: BookDemo
+    },
 
     {
       path: '/:pathMatch(.*)*',
       redirect: '/'
     }
-  ],
+      ],
 
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
