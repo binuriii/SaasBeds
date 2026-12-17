@@ -64,34 +64,7 @@ onBeforeUnmount(() => {
     <AppShowcase />
     <FAQ v-bind="onboardingFaq" />
 
-    <section class="hrf section">
-      <div class="container">
-        <aside
-          class="hrf-related"
-          aria-label="Book a demo and explore onboarding resources"
-        >
-          <div>
-            <h3>{{ closingCta.title }}</h3>
-            <p class="lead" style="margin: 0 0 14px">
-              {{ closingCta.description }}
-            </p>
-            <div class="hrf-related-links">
-              <RouterLink to="/solutions/first-hotel-pms"
-                >New to Hotel Software</RouterLink
-              >
-              <RouterLink to="/solutions/switch-hotel-software"
-                >Switching to SaaSBeds</RouterLink
-              >
-              <RouterLink to="/help">Help Centre</RouterLink>
-              <a href="tel:+94112000562">Call 0112 000 562</a>
-            </div>
-          </div>
-          <a class="hrf-related-cta" :href="closingCta.ctaHref">
-            {{ closingCta.ctaText }}<span aria-hidden="true">↗</span>
-          </a>
-        </aside>
-      </div>
-    </section>
+    
   </div>
 </template>
 
