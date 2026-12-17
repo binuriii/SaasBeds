@@ -6,6 +6,7 @@ import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 
 import { hero, careersFaq } from './Careers.js'
 import WhyWorkHere from './WhyWorkHere/WhyWorkHere.vue'
+import CurrentOpenings from './CurrentOpenings/CurrentOpenings.vue'
 </script>
 
 <template>
@@ -13,6 +14,7 @@ import WhyWorkHere from './WhyWorkHere/WhyWorkHere.vue'
 
     <InnerHero v-bind="hero" />
     <WhyWorkHere/>
+    <CurrentOpenings/>
 
     <TestimonialsSection />
 
