@@ -33,7 +33,7 @@ export const logo = {
 // Header CTA.
 export const ctas = {
   primary: 'Book a Demo',
-  primaryHref: '/book-a-demo/'
+  primaryHref: '/demo/'
 }
 
 // Main navigation.
@@ -269,7 +269,7 @@ export const company = {
       label: 'Get in Touch',
       items: [
         page('Contact Us', '/contact/'),
-        page('Book a Demo', '/book-a-demo/')
+        page('Book a Demo', '/demo/')
       ]
     }
   ],

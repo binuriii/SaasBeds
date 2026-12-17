@@ -23,12 +23,12 @@ import HotelPBXPhoneSystem from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPh
 import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
 import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
 import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
-import BookaDemo from './pages/BookaDemo/BookaDemo.vue'
 import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
 import PartnersResellers from './pages/Company/PartnersResellers/PartnersResellers.vue'
 import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
 import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 import Careers from './pages/Company/Careers/Careers.vue'
+import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -164,13 +164,6 @@ export default createRouter({
       component: AboutUs
     },
 
-    {
-      path: '/demo',
-      alias: '/book-a-demo',
-      name: 'book-a-demo',
-      component: BookaDemo
-    },
-
      {
       path: '/partners',
       alias: '/partners',
@@ -195,6 +188,12 @@ export default createRouter({
       path: '/careers',
       name: 'careers',
       component: Careers
+    },
+
+    {
+      path: '/demo',
+      name: 'demo',
+      component: BookDemo
     },
 
 
