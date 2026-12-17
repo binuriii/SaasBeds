@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  "../../../../assets/HolidayLets/*.{png,jpg,jpeg,webp,avif,svg}",
+  "../../../../assets/Solutions/HolidayLets/*.{png,jpg,jpeg,webp,avif,svg}",
   {
     eager: true,
     query: "?url",
