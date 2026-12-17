@@ -1,9 +1,3 @@
-// Local assets: change these paths to your own images, then uncomment.
-// import step1 from '../../../../assets/Partners/Step1.webp'
-// import step2 from '../../../../assets/Partners/Step2.webp'
-// import step3 from '../../../../assets/Partners/Step3.webp'
-// import step4 from '../../../../assets/Partners/Step4.webp'
-
 export const partnerStepsIntro = {
   title: 'Your Partnership Starts Here',
   description: 'Four simple steps take you from application to earning. Join the SaaSBeds partner program and grow with us.'

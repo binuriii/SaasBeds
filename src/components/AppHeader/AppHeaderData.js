@@ -268,7 +268,7 @@ export const company = {
     {
       label: 'Get in Touch',
       items: [
-        page('Contact Us', '/contact-us/'),
+        page('Contact Us', '/contact/'),
         page('Book a Demo', '/book-a-demo/')
       ]
     }
