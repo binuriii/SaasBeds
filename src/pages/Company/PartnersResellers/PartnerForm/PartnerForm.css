@@ -1,0 +1,115 @@
+/* Local Partner Form section only; global typography and container remain untouched.
+   Spacing, radius, shadows and font sizes mirror the .pms-bento section. */
+.pms-form {
+  --color-blue-light: #D3F4FF;
+  --color-lime: #EFFD90;
+  --color-pink: #F7E1F6;
+  --color-black: #000000;
+  --ink:#161918; --muted:#596461; --field:#f2f4f3;
+  --ease-bento: cubic-bezier(.22,1,.36,1);
+  --radius:clamp(24px,3vw,38px); --gap:clamp(16px,1.6vw,24px);
+  --card-pad:clamp(22px,2.3vw,34px);
+  color:var(--ink); background:var(--color-white,#fff);
+  font-family:var(--font-primary,inherit);
+}
+.pms-form *, .pms-form *::before, .pms-form *::after {box-sizing:border-box}
+
+/* Head: left aligned, title with the paragraph below (global h2 / .lead sizes) */
+.pms-form__head {text-align:left;max-width:760px;margin:0 0 clamp(24px,3.8vw,44px)}
+.pms-form__head h2 {margin:0 0 var(--space-2,12px)}
+.pms-form__head .lead {max-width:53ch;margin:0;color:var(--muted);text-align:left}
+
+.pms-form__grid {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+
+/* Form card (same surface as the bento cards) */
+.pms-form__card {
+  position:relative;min-width:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.5vw,20px) clamp(12px,1.4vw,18px);
+  align-content:start;
+  padding:var(--card-pad);border-radius:var(--radius);background:#fff;
+  box-shadow:0 8px 30px rgba(23,44,61,.075),0 1px 6px rgba(23,44,61,.04);
+}
+.pms-form__field {display:flex;flex-direction:column;gap:8px;min-width:0}
+.pms-form__field--full {grid-column:1 / -1}
+.pms-form__field label {font-size:14px;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+.pms-form__field label span {color:var(--muted)}
+
+.pms-form__field input,
+.pms-form__field select,
+.pms-form__field textarea {
+  width:100%;margin:0;border:2px solid transparent;border-radius:14px;background:var(--field);color:var(--ink);
+  font:inherit;font-size:clamp(14px,1.15vw,16px);line-height:1.3;padding:14px 16px;
+  transition:background-color .25s,border-color .25s;
+}
+.pms-form__field textarea {min-height:clamp(110px,10vw,140px);resize:vertical}
+.pms-form__field ::placeholder {color:#8a928f;opacity:1}
+.pms-form__field input:hover,.pms-form__field select:hover,.pms-form__field textarea:hover {background:#ebeeed}
+.pms-form__field input:focus-visible,.pms-form__field select:focus-visible,.pms-form__field textarea:focus-visible {
+  outline:none;background:#fff;border-color:#153c94;
+}
+.pms-form__select {position:relative}
+.pms-form__select select {appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.pms-form__select select:invalid {color:#8a928f}
+.pms-form__select option {color:var(--ink)}
+.pms-form__select svg {position:absolute;top:50%;right:16px;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+
+/* Checkbox */
+.pms-form__agree {display:flex;align-items:center;gap:10px;font-size:clamp(14px,1.15vw,16px);line-height:1.48;color:var(--muted);cursor:pointer}
+.pms-form__agree input {width:18px;height:18px;margin:0;flex-shrink:0;accent-color:var(--color-black);cursor:pointer}
+.pms-form__agree a {color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pms-form__agree input:focus-visible {outline:2px solid #153c94;outline-offset:3px}
+
+/* Submit: same black pill + white round arrow as .pms-bento__cta */
+.pms-form__actions {margin-top:4px}
+.pms-form__submit {
+  appearance:none;border:0;margin:0;cursor:pointer;font:inherit;
+  display:inline-flex;align-items:center;gap:12px;width:fit-content;max-width:100%;
+  padding:5px 5px 5px 17px;min-height:42px;border-radius:999px;
+  background:#0a0a0a;color:#fff;font-size:clamp(14px,1.15vw,17px);font-weight:500;line-height:1.2;text-align:left;
+  transition:background .25s,transform .25s;
+}
+.pms-form__submit-arrow {
+  display:grid;place-items:center;flex-shrink:0;width:35px;height:35px;border-radius:50%;
+  background:#fff;color:#161918;font-size:19px;
+}
+.pms-form__submit:hover {background:#153c94;color:#fff;transform:translateY(-2px)}
+.pms-form__submit:focus-visible {outline:2px solid #153c94;outline-offset:3px}
+.pms-form__thanks {margin:0;padding:14px 16px;border-radius:14px;background:var(--color-lime);color:var(--ink);font-size:clamp(14px,1.15vw,16px);line-height:1.48}
+
+/* Image card */
+.pms-form__media {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;margin:0;min-height:clamp(330px,30vw,410px);
+  border-radius:var(--radius);background:var(--color-blue-light);
+  box-shadow:0 8px 30px rgba(23,44,61,.075),0 1px 6px rgba(23,44,61,.04);
+}
+.pms-form__media img {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-bento)}
+.pms-form__media:hover img {transform:scale(1.04)}
+.pms-form__badge {
+  position:absolute;top:var(--card-pad);right:var(--card-pad);
+  padding:8px 15px;border:1.5px solid rgba(255,255,255,.9);border-radius:999px;color:#fff;
+  font-size:14px;font-weight:500;line-height:1.2;background:rgba(0,0,0,.12);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.pms-form__media:not(:has(img)) .pms-form__badge {border-color:var(--ink);color:var(--ink);background:transparent}
+
+/* Motion: reveal on entering the viewport; content stays visible without JS */
+.pms-form--animated [data-reveal] {opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease-bento),transform .8s var(--ease-bento);transition-delay:calc(var(--i,0) * 75ms)}
+.pms-form--animated [data-reveal].is-visible {opacity:1;transform:translateY(0)}
+
+@media(max-width:950px){
+  .pms-form {--card-pad:20px}
+  .pms-form__grid {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .pms-form__media {min-height:340px}
+}
+@media(max-width:700px){
+  .pms-form__grid {grid-template-columns:1fr;gap:14px}
+  .pms-form__media {min-height:clamp(250px,52vw,340px);order:-1}
+}
+@media(max-width:440px){
+  .pms-form__card {grid-template-columns:1fr}
+  .pms-form__media {min-height:250px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pms-form *, .pms-form *::before, .pms-form *::after {animation:none!important;transition:none!important}
+  .pms-form--animated [data-reveal] {opacity:1;transform:none}
+}

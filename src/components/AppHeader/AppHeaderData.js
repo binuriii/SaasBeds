@@ -35,9 +35,9 @@ export const logo = {
 
 // Header CTA.
 export const ctas = {
-  primary: "Book a Demo",
-  primaryHref: "/book-a-demo/",
-};
+  primary: 'Book a Demo',
+  primaryHref: '/demo/'
+}
 
 // Main navigation.
 export const navItems = [
@@ -285,8 +285,11 @@ export const resources = {
 export const company = {
   cols: [
     {
-      label: "Company",
-      items: [page("About Us", "/about-us/"), page("News & Press", "/news/")],
+      label: 'Company',
+      items: [
+        page('About Us', '/about-us/'),
+        page('News & Press', '/press/')
+      ]
     },
     {
       label: "Work With Us",
@@ -298,10 +301,10 @@ export const company = {
     {
       label: "Get in Touch",
       items: [
-        page("Contact Us", "/contact-us/"),
-        page("Book a Demo", "/book-a-demo/"),
-      ],
-    },
+        page('Contact Us', '/contact/'),
+        page('Book a Demo', '/demo/')
+      ]
+    }
   ],
   feature: {
     tag: "SAASBEDS",

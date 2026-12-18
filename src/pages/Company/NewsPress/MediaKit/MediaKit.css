@@ -1,0 +1,84 @@
+/* Local Media Kit section only; global typography and container remain untouched.
+   Spacing, radius, shadows and font sizes mirror the .pms-bento section. */
+.mk {
+  --ink:#161918; --muted:#596461; --blue:#153c94;
+  --ease-bento: cubic-bezier(.22,1,.36,1);
+  --radius:clamp(24px,3vw,38px); --gap:clamp(16px,1.6vw,24px);
+  --card-pad:clamp(22px,2.3vw,34px);
+  --tone-blue:var(--color-blue-light,#D3F4FF);
+  --tone-lime:var(--color-lime,#EFFD90);
+  --tone-pink:var(--color-pink,#F7E1F6);
+  --tone-black:var(--color-black,#000);
+  color:var(--ink); background:var(--color-white,#fff);
+  font-family:var(--font-primary,inherit);
+}
+.mk *, .mk *::before, .mk *::after {box-sizing:border-box}
+
+/* Heading: left aligned, paragraph below (global h2 / .lead sizes) */
+.mk__head {text-align:left;max-width:760px;margin:0 0 clamp(24px,3.8vw,44px)}
+.mk__head h2 {margin:0 0 var(--space-2,12px)}
+.mk__head .lead {max-width:53ch;margin:0;color:var(--muted);text-align:left}
+
+/* Bento grid: wide + narrow, narrow + wide */
+.mk__grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.mk__card {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,4vw,56px);
+  grid-column:span 6;min-height:clamp(280px,26vw,340px);
+  padding:var(--card-pad);border-radius:var(--radius);
+  box-shadow:0 8px 30px rgba(23,44,61,.075),0 1px 6px rgba(23,44,61,.04);
+  transition:transform .6s var(--ease-bento);
+}
+.mk__card:nth-child(4n+1), .mk__card:nth-child(4n+4) {grid-column:span 7}
+.mk__card:nth-child(4n+2), .mk__card:nth-child(4n+3) {grid-column:span 5}
+.mk__card:hover {transform:translateY(-4px)}
+
+.mk__tone--blue {background:var(--tone-blue);color:var(--ink)}
+.mk__tone--lime {background:var(--tone-lime);color:var(--ink)}
+.mk__tone--pink {background:var(--tone-pink);color:var(--ink)}
+.mk__tone--black {background:var(--tone-black);color:#fff}
+
+.mk__icon {
+  display:grid;place-items:center;flex-shrink:0;width:clamp(46px,3.6vw,54px);height:clamp(46px,3.6vw,54px);
+  border-radius:50%;background:#fff;color:var(--ink);
+}
+.mk__icon svg {display:block;width:24px;height:24px}
+.mk__tone--black .mk__icon {background:rgba(255,255,255,.14);color:#fff}
+
+.mk__body {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.mk__card h3 {margin:0;font-size:clamp(19px,1.85vw,26px);font-weight:500;line-height:1.17;letter-spacing:-.045em;color:inherit;text-align:left}
+.mk__card p {margin:8px 0 0;max-width:36ch;color:color-mix(in srgb,currentColor 72%,transparent);font-size:clamp(14px,1.15vw,16px);line-height:1.48;text-align:left}
+.mk__card .mk__detail {margin-top:4px}
+
+/* Download button: black pill + white round icon (inverted on the black card) */
+.mk__cta {
+  display:inline-flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin-top:clamp(18px,2vw,26px);
+  padding:5px 5px 5px 17px;min-height:42px;border-radius:999px;background:#0a0a0a;color:#fff;
+  font-size:clamp(14px,1.15vw,17px);font-weight:500;line-height:1.2;text-decoration:none;
+  transition:background .25s,color .25s,transform .25s;
+}
+.mk__cta span {display:grid;place-items:center;flex-shrink:0;width:35px;height:35px;border-radius:50%;background:#fff;color:#161918}
+.mk__cta svg {display:block;width:18px;height:18px}
+.mk__cta:hover {background:var(--blue);color:#fff;transform:translateY(-2px)}
+.mk__cta:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+.mk__tone--black .mk__cta {background:#fff;color:var(--ink)}
+.mk__tone--black .mk__cta span {background:#0a0a0a;color:#fff}
+.mk__tone--black .mk__cta:hover {background:var(--tone-lime);color:var(--ink)}
+
+/* Motion: reveal on entering the viewport; content stays visible without JS */
+.mk--animated [data-reveal] {opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease-bento),transform .8s var(--ease-bento);transition-delay:calc(var(--i,0) * 75ms)}
+.mk--animated [data-reveal].is-visible {opacity:1;transform:translateY(0)}
+.mk--animated .mk__card[data-reveal].is-visible:hover {transform:translateY(-4px)}
+
+@media(max-width:950px){
+  .mk {--card-pad:20px}
+  .mk__card, .mk__card:nth-child(n) {grid-column:span 6;min-height:300px}
+}
+@media(max-width:700px){
+  .mk__grid {gap:14px}
+  .mk__card, .mk__card:nth-child(n) {grid-column:span 12;min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mk *, .mk *::before, .mk *::after {animation:none!important;transition:none!important}
+  .mk--animated [data-reveal] {opacity:1;transform:none}
+}

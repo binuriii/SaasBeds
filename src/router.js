@@ -16,21 +16,11 @@ import TourOperatorPanel from './pages/Platform/TourOperatorPanel/TourOperatorPa
 import FreeHotelWebsite from './pages/Platform/FreeHotelWebsite/FreeHotelWebsite.vue'
 import HRM from './pages/Platform/HRM/HRM.vue'
 import GuestEngagement from './pages/Platform/GuestEngagement/GuestEngagement.vue'
-import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
-import Integrations from './pages/Resources/Integrations/Integrations.vue'
-import IntegrationDetails from './pages/Resources/Integrations/IntegrationDetails/IntegrationDetails.vue'
-import Glossary from './pages/Resources/Glossary/Glossary.vue'
-import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
-import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
-import Blog from './pages/Resources/Blog/Blog.vue'
-import BlogArticle from './pages/Resources/Blog/BlogArticle/BlogArticle.vue'
-import Guides from './pages/Resources/Guides/Guides.vue'
-import GuideDetails from './pages/Resources/Guides/GuideDetails/GuideDetails.vue'
 import RateManager from './pages/Platform/RateManager/RateManager.vue'
 import Payments from './pages/Platform/Payments/Payments.vue'
 import ReportsAnalytics from './pages/Platform/ReportsAnalytics/ReportsAnalytics.vue'
 import HotelPBX from './pages/Platform/HotelPBXPhoneSystem/HotelPBXPhoneSystem.vue'
-import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
+
 import AIagentsOverview from './pages/AIagents/AIagentsOverview/overview.vue'
 import AiReceptionist from './pages/AIagents/AiReceptionist/AiReceptionist.vue'
 import AiFrontDeskManager from './pages/AIagents/AiFrontDeskManager/AiFrontDeskManager.vue'
@@ -55,9 +45,21 @@ import HomeRentals from './pages/Solutions/HomeRentals/HomeRentals.vue'
 import RentalPropertyManagement from './pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue'
 import RealEstatePropertyManagement from './pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue'
 
+import Blog from './pages/Resources/Blog/Blog.vue'
+import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
+import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
+import Glossary from './pages/Resources/Glossary/Glossary.vue'
+import Guides from './pages/Resources/Guides/Guides.vue'
+import Integrations from './pages/Resources/Integrations/Integrations.vue'
+import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
+import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
 
-
-
+import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
+import PartnersResellers from './pages/Company/PartnersResellers/PartnersResellers.vue'
+import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
+import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
+import Careers from './pages/Company/Careers/Careers.vue'
+import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -163,96 +165,18 @@ export default createRouter({
       name: 'guest-engagement',
       component: GuestEngagement
     },
-    {
-      path: '/resources',
-      name: 'resources-overview',
-      component: ResourcesOverview,
-    },
-    {
-      path: '/blog',
-      name: 'Blog',
-      component: Blog,
-    },
-    {
-      path: '/blog/:slug',
-      name: 'BlogArticle',
-      component: BlogArticle
-    },
-    {
-      path: '/guides',
-      name: 'guides',
-      component: Guides,
-    },
-    {
-      path: '/guides/channel-manager-buyers-guide',
-      name: 'channel-manager-buyers-guide',
-      component: GuideDetails,
-    },
-    {
-      path: '/guides/hotel-kpi-handbook',
-      name: 'hotel-kpi-handbook',
-      component: GuideDetails,
-    },
-    {
-      path: '/customers/',
-      name: 'customer-stories',
-      component: CustomerStories,
-    },
-    {
-      path: '/customers/:hotel',
-      name: 'customer-story-detail',
-      component: CustomerStoryDetails
-    },
-    {
-      path: '/integrations',
-      name: 'integrations',
-      component: Integrations,
 
-    },
     {
-      path: '/integrations/booking-com',
-      name: 'integration-booking-com',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/integrations/agoda',
-      name: 'integration-agoda',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/integrations/expedia',
-      name: 'integration-expedia',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/integrations/airbnb',
-      name: 'integration-airbnb',
-      component: IntegrationDetails,
-    },
-    {
-      path: '/glossary',
-      name: 'glossary',
-      component: Glossary,
-    },
-    {
-      path: '/product-updates',
-      name: 'product-updates',
-      component: ProductUpdates,
-     
-    },
-     {
       path: '/ai',
       name: 'ai-agents-overview',
       component: AIagentsOverview
     },
-
 
     {
       path: '/features/ai-receptionist',
       name: 'ai-receptionist',
       component: AiReceptionist
     },
-
 
     {
       path: '/features/ai-front-desk-manager',
@@ -355,11 +279,92 @@ export default createRouter({
       name: 'real-estate-property-management',
       component: RealEstatePropertyManagement
     },
+
+    {
+      path: '/blog/',
+      name: 'blog',
+      component: Blog,
+    },
+        {
+      path: '/customers/',
+      name: 'customer-stories',
+      component: CustomerStories,
+    },
+    {
+      path: '/customers/:hotel',
+      name: 'customer-story-detail',
+      component: CustomerStoryDetails
+    },
+    {
+      path: '/glossary/',
+      name: 'glossary',
+      component: Glossary,
+    },
+    {
+      path: '/guides/',
+      name: 'guides',
+      component: Guides,
+    },
+    {
+      path: '/integrations/',
+      name: 'integrations',
+      component: Integrations,
+    },
+    {
+      path: '/product-updates/',
+      name: 'product-updates',
+      component: ProductUpdates,
+    },
+    {
+      path: '/resources/',
+      name: 'resources-overview',
+      component: ResourcesOverview,
+    },
+
+    {
+      path: '/about',
+      alias: '/about-us',
+      name: 'about',
+      component: AboutUs
+    },
+
+     {
+      path: '/partners',
+      alias: '/partners',
+      name: 'partners',
+      component: PartnersResellers
+    },
+
+    {
+      path: '/contact',
+      name: 'contact',
+      component: ContactUs
+    },
+
+    {
+      path: '/press',
+      name: 'press',
+      component: NewsPress
+    },
+
+
+    {
+      path: '/careers',
+      name: 'careers',
+      component: Careers
+    },
+
+    {
+      path: '/demo',
+      name: 'demo',
+      component: BookDemo
+    },
+
     {
       path: '/:pathMatch(.*)*',
       redirect: '/'
     }
-  ],
+      ],
 
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {

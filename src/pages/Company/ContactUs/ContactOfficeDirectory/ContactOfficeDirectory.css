@@ -1,0 +1,303 @@
+.co-section {
+  --co-gap: clamp(16px, 2vw, 32px);
+  --co-radius: clamp(18px, 1.7vw, 29px);
+  --co-black: var(--color-black, #101010);
+  --co-white: var(--color-white, #ffffff);
+  --co-blue: var(--color-blue-dark, #153c94);
+  --co-muted: var(--color-text-muted, #666b75);
+  --co-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --co-soft: color-mix(in srgb, var(--co-black) 4%, var(--co-white));
+  --co-border: color-mix(in srgb, var(--co-black) 10%, var(--co-white));
+  width: 100%;
+  color: var(--co-black);
+  font-family: var(--font-primary, inherit);
+}
+.co-section *,
+.co-section *::before,
+.co-section *::after {
+  box-sizing: border-box;
+}
+
+/* Heading: left aligned, no custom font sizes (global h2 / .lead) */
+.co-heading {
+  padding-top: 5vh; /* same top offset as .pms-value-intro__heading */
+  text-align: left;
+  margin-bottom: clamp(28px, 3vw, 48px);
+}
+.co-title {
+  margin: 0;
+  max-width: 18ch;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--co-black);
+}
+.co-description {
+  max-width: 52ch;
+  margin: var(--space-2, 16px) 0 0;
+  text-align: left;
+  color: var(--co-muted);
+}
+
+/* Office cards (curved) */
+.co-offices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--co-gap);
+}
+.co-office {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 2.6vw, 40px) clamp(18px, 2vw, 28px);
+  border: 1px solid var(--co-border);
+  border-radius: var(--co-radius);
+  background: var(--co-white);
+  text-align: center;
+  transition: border-color 300ms ease, transform 450ms var(--co-ease);
+}
+.co-office:hover {
+  border-color: color-mix(in srgb, var(--co-blue) 35%, var(--co-white));
+}
+.co-office-flag {
+  display: block;
+  width: 78px;
+  height: auto;
+  border-radius: 6px;
+}
+.co-office-name {
+  margin: 22px 0 0;
+  color: var(--co-black);
+  font-size: clamp(18px, 1.8vw, 29px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.co-office-address {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 0 0;
+  color: var(--co-muted);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+.co-office-line,
+.co-office-email {
+  margin: 14px 0 0;
+  color: var(--co-muted);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 400;
+  line-height: 1.65;
+}
+.co-office-line a {
+  color: inherit;
+  text-decoration: none;
+}
+.co-office-line a.is-strong {
+  font-weight: 600;
+}
+.co-office-email,
+.co-office-email a {
+  color: var(--co-black);
+}
+.co-office-email a {
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.co-office-line a,
+.co-office-email a,
+.co-country-phone {
+  transition: color 300ms ease;
+}
+.co-office-line a:hover,
+.co-office-email a:hover,
+.co-country-phone:hover {
+  color: var(--co-blue);
+}
+
+/* Country cards (curved) */
+.co-countries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--co-gap);
+  margin: var(--co-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.co-country {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 16px);
+  padding: clamp(14px, 1.3vw, 18px);
+  border: 1px solid var(--co-border);
+  border-radius: var(--co-radius);
+  background: var(--co-white);
+  transition: border-color 300ms ease;
+}
+.co-country:hover {
+  border-color: color-mix(in srgb, var(--co-blue) 35%, var(--co-white));
+}
+.co-country-flag {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--co-radius) * 0.55);
+  background: var(--co-soft);
+}
+.co-country-flag img {
+  display: block;
+  width: 28px;
+  max-height: 28px;
+  height: auto;
+  border-radius: 3px;
+}
+.co-country-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.co-country-name {
+  color: var(--co-black);
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.co-country-phone {
+  color: var(--co-muted);
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.co-section a:focus-visible,
+.co-countries-toggle:focus-visible {
+  outline: 2px solid var(--co-blue);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* "Show all" toggle: mobile only */
+.co-countries-toggle {
+  display: none;
+}
+
+/* Reveal motion (same approach as the PMS section) */
+.co-reveal {
+  opacity: 1;
+  transform: none;
+}
+.co-section--js .co-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 850ms var(--co-ease),
+    transform 950ms var(--co-ease);
+  transition-delay: calc(var(--co-index, 0) * 120ms);
+}
+.co-section--js.co-section--visible .co-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1100px) {
+  .co-countries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .co-heading {
+    padding-top: 0;
+    margin-bottom: 28px;
+  }
+  .co-title {
+    max-width: 24ch;
+  }
+  .co-offices {
+    grid-template-columns: 1fr;
+  }
+  .co-countries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .co-section {
+    --co-radius: 16px;
+  }
+  .co-title {
+    max-width: 100%;
+    text-wrap: initial;
+  }
+  .co-office {
+    padding: 22px 18px;
+  }
+
+  /* compact 2-column list + "show all" */
+  .co-countries {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .co-country {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+  .co-country-flag {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+  .co-country-name {
+    font-size: 14px;
+  }
+  .co-country-phone {
+    font-size: 13px;
+  }
+  .co-countries:not(.is-expanded) .co-country.is-extra {
+    display: none;
+  }
+  .co-countries-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+    padding: 0 20px;
+    border: 1px solid var(--co-border);
+    border-radius: 999px;
+    background: var(--co-white);
+    color: var(--co-black);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 300ms ease, border-color 300ms ease;
+  }
+  .co-countries-toggle:hover {
+    color: var(--co-blue);
+    border-color: var(--co-blue);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .co-section *,
+  .co-section *::before,
+  .co-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .co-reveal,
+  .co-section--js .co-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
