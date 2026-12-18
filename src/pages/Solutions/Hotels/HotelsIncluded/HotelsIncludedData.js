@@ -3,11 +3,9 @@ import distributionImage from "../../../../assets/Solutions/Hotels/distribution.
 import revenueImage from "../../../../assets/Solutions/Hotels/revenue.webp";
 import operationsImage from "../../../../assets/Solutions/Hotels/operations.webp";
 
-// Illustrative preview and fictional example data, not live hotel records.
 export const includedHeading = {
   title: "What's included",
-  description:
-    "Front desk, distribution, revenue and daily operations in one console, with every figure in LKR and USD.",
+  description: "Everything your hotel needs in one platform.",
 };
 
 export const panels = [
@@ -17,18 +15,9 @@ export const panels = [
     title: "Front desk",
     image: frontDeskImage,
     steps: [
-      {
-        number: "01",
-        text: "Tape chart calendar — room-by-room week, month and date-range views.",
-      },
-      {
-        number: "02",
-        text: "Bookings by source — track front desk, website, OTA and tour operator reservations.",
-      },
-      {
-        number: "03",
-        text: "Guest profiles — keep contact details and full stay history in one place.",
-      },
+      { number: "01", text: "Manage room bookings with a live calendar." },
+      { number: "02", text: "Track reservations from every channel." },
+      { number: "03", text: "Manage guest profiles and stay history." },
     ],
     windows: [
       {
@@ -40,7 +29,7 @@ export const panels = [
         ],
         lines: [
           { label: "Guest profile", value: "Repeat guest", tone: "green" },
-          { label: "Balance (LKR / USD)", value: "Tracked live", tone: "lime" },
+          { label: "Balance", value: "Tracked live", tone: "lime" },
         ],
       },
     ],
@@ -51,22 +40,13 @@ export const panels = [
     title: "Distribution",
     image: distributionImage,
     steps: [
-      {
-        number: "01",
-        text: "Channel manager with daily CM Rate — adjust OTA prices day by day without disturbing direct rates.",
-      },
-      {
-        number: "02",
-        text: "Booking engine — take commission-free direct bookings straight onto your front desk calendar.",
-      },
-      {
-        number: "03",
-        text: "Free website — manage themes, FAQs, reviews and live availability from the same console.",
-      },
+      { number: "01", text: "Sync OTA rates and availability." },
+      { number: "02", text: "Accept commission-free direct bookings." },
+      { number: "03", text: "Manage your hotel website in one place." },
     ],
     windows: [
       {
-        title: "Channel manager · CM Rate",
+        title: "Channel manager",
         tag: "Example",
         fields: [
           { label: "OTA rates", value: "Daily CM Rate" },
@@ -81,7 +61,7 @@ export const panels = [
         tag: "Example",
         lines: [
           { label: "Direct bookings", value: "0% commission", tone: "green" },
-          { label: "Free hotel website", value: "Included", tone: "lime" },
+          { label: "Hotel website", value: "Included", tone: "lime" },
         ],
       },
     ],
@@ -92,18 +72,9 @@ export const panels = [
     title: "Revenue",
     image: revenueImage,
     steps: [
-      {
-        number: "01",
-        text: "Seasonal Rate Manager — set single, double and triple rates by meal plan in LKR and USD.",
-      },
-      {
-        number: "02",
-        text: "Tour operator panel — track agent profiles, agreed discounts, bookings and outstanding balances.",
-      },
-      {
-        number: "03",
-        text: "Packages and offers — sell bundled stays with separate local and foreign pricing.",
-      },
+      { number: "01", text: "Set seasonal rates in LKR and USD." },
+      { number: "02", text: "Manage tour operators and agent bookings." },
+      { number: "03", text: "Create packages and special offers." },
     ],
     windows: [
       {
@@ -114,12 +85,8 @@ export const panels = [
           { label: "Tour operators", value: "Panel active" },
         ],
         lines: [
-          { label: "Seasonal rate table", value: "Published", tone: "green" },
-          {
-            label: "Packages & offers",
-            value: "Local & foreign",
-            tone: "lime",
-          },
+          { label: "Seasonal rates", value: "Published", tone: "green" },
+          { label: "Packages", value: "Local & foreign", tone: "lime" },
         ],
         stages: ["Season", "Meal plan", "Published"],
         active: 2,
@@ -132,18 +99,9 @@ export const panels = [
     title: "Operations",
     image: operationsImage,
     steps: [
-      {
-        number: "01",
-        text: "Housekeeping board — live Clean, Dirty and In Progress statuses shared with reception.",
-      },
-      {
-        number: "02",
-        text: "Guided night audit — close check-outs, check-ins, outlet bills and rate checks step by step.",
-      },
-      {
-        number: "03",
-        text: "Restaurant POS — send orders to the kitchen and post in-house dining bills straight to the guest folio.",
-      },
+      { number: "01", text: "Track live housekeeping statuses." },
+      { number: "02", text: "Simplify daily night audits." },
+      { number: "03", text: "Manage restaurant orders and guest bills." },
     ],
     windows: [
       {
@@ -160,12 +118,8 @@ export const panels = [
         title: "Night audit & POS",
         tag: "Example",
         lines: [
-          { label: "Restaurant POS bill", value: "Posted to folio" },
-          {
-            label: "Guided night audit",
-            value: "Ready to close",
-            tone: "green",
-          },
+          { label: "Restaurant POS", value: "Posted to folio" },
+          { label: "Night audit", value: "Ready to close", tone: "green" },
         ],
       },
     ],

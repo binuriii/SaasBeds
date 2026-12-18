@@ -65,8 +65,9 @@ onBeforeUnmount(() => {
     <HotelsIntro />
     <HotelsIncluded />
     <HotelsAlsoIncluded />
-    <HotelsPricingTeaser />
     <HotelsSupport />
+    <HotelsPricingTeaser />
+    
 
     <!-- TODO: Confirm whether TestimonialsSection stays or switches to single client quote: "[Hotel client quote.]" — [Name, hotel] -->
     <TestimonialsSection />

@@ -1,16 +1,12 @@
 .hpt-section {
   background: var(--color-white, #fff);
-  color: var(--color-black, #000);
 }
 
 .hpt {
   --hpt-blue: var(--color-blue-dark, #153c94);
   --hpt-mint: #d1f9d6;
-  --hpt-sky: #d3f4ff;
-  --hpt-muted: var(--color-text-muted, #6a6f78);
   --hpt-radius: clamp(26px, 3vw, 40px);
   --hpt-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-
   width: 100%;
   min-width: 0;
   font-family: var(--font-primary, inherit);
@@ -22,38 +18,17 @@
   box-sizing: border-box;
 }
 
-/* ---------- Outer dark banner ---------- */
+/* ---------- Black banner ---------- */
 
 .hpt__banner {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: clamp(24px, 3.5vw, 52px);
   padding: clamp(26px, 3.5vw, 52px);
-  background: #0c1220;
+  background: #000;
   border-radius: var(--hpt-radius);
   color: #fff;
-}
-
-.hpt__glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(
-      circle at 85% 15%,
-      rgba(22, 60, 148, 0.55),
-      transparent 52%
-    ),
-    radial-gradient(
-      circle at 12% 90%,
-      rgba(209, 249, 214, 0.12),
-      transparent 45%
-    );
-  pointer-events: none;
 }
 
 /* ---------- Left copy ---------- */
@@ -76,7 +51,6 @@
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-pill, 999px);
-  color: #fff;
   font-size: 12px;
   font-weight: 500;
 }
@@ -138,44 +112,30 @@
   height: 13px;
 }
 
-/* ---------- Right floating white card ---------- */
+/* ---------- Right card (white) ---------- */
 
 .hpt__card {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
   padding: clamp(22px, 2.5vw, 34px);
   background: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: calc(var(--hpt-radius) * 0.72);
   color: #000;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
-.hpt__card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
 .hpt__card-badge {
   display: inline-flex;
   align-items: center;
+  margin-bottom: 16px;
   padding: 6px 13px;
   background: #edf3fc;
   color: var(--hpt-blue);
   border-radius: var(--radius-pill, 999px);
   font-size: 12px;
   font-weight: 600;
-}
-
-.hpt__card-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #acfbb1, #eff171);
 }
 
 .hpt__card h3 {
@@ -187,35 +147,15 @@
 
 .hpt__card p {
   margin: 10px 0 0;
-  color: var(--hpt-muted);
+  color: var(--color-text-muted, #6a6f78);
   font-size: clamp(13px, 0.98vw, 15px);
   line-height: 1.55;
   text-align: left;
 }
 
-.hpt__tiers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.hpt__tiers span {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 12px;
-  background: #f5f7fa;
-  border: 1px solid #e7edf4;
-  border-radius: 9px;
-  color: #202630;
-  font-size: 12px;
-  font-weight: 500;
-}
-
 .hpt__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 10px;
   margin-top: 26px;
 }
@@ -224,17 +164,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   min-height: 46px;
   padding: 0 22px;
   border-radius: var(--radius-pill, 999px);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition:
-    transform 240ms var(--hpt-ease),
-    background 240ms ease,
-    border-color 240ms ease;
+  transition: transform 240ms var(--hpt-ease), background 240ms ease, border-color 240ms ease;
 }
 
 .hpt__btn--primary {
@@ -252,11 +188,9 @@
   .hpt__btn:hover {
     transform: translateY(-2px);
   }
-
   .hpt__btn--primary:hover {
     background: #102f78;
   }
-
   .hpt__btn--ghost:hover {
     background: #edf3fc;
     border-color: #c5d6f0;
@@ -268,14 +202,18 @@
   outline-offset: 3px;
 }
 
-/* ---------- Scroll Reveal ---------- */
+/* Keep the banner solid black even if a global style adds a colour or gradient */
+.hpt .hpt__banner {
+  background-color: #000;
+  background-image: none;
+}
+
+/* ---------- Scroll reveal ---------- */
 
 .hpt--animated [data-hpt-reveal] {
   opacity: 0;
   transform: translateY(24px) scale(0.985);
-  transition:
-    opacity 750ms var(--hpt-ease),
-    transform 850ms var(--hpt-ease);
+  transition: opacity 750ms var(--hpt-ease), transform 850ms var(--hpt-ease);
 }
 
 .hpt--animated [data-hpt-reveal].is-visible {
@@ -286,9 +224,7 @@
 .hpt--animated .hpt__check {
   opacity: 0;
   transform: translateY(10px);
-  transition:
-    opacity 500ms var(--hpt-ease),
-    transform 500ms var(--hpt-ease);
+  transition: opacity 500ms var(--hpt-ease), transform 500ms var(--hpt-ease);
 }
 
 .hpt--animated .is-visible .hpt__check {
@@ -304,7 +240,6 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
-
   .hpt__copy h2 {
     max-width: 22ch;
   }
@@ -314,16 +249,13 @@
   .hpt {
     --hpt-radius: 24px;
   }
-
   .hpt__banner {
     padding: 22px;
   }
-
   .hpt__actions {
     flex-direction: column;
-    align-items: stretch;
+    align-self: stretch;
   }
-
   .hpt__btn {
     width: 100%;
   }
@@ -336,7 +268,6 @@
     animation: none !important;
     transition: none !important;
   }
-
   .hpt--animated [data-hpt-reveal],
   .hpt--animated .hpt__check {
     opacity: 1;
