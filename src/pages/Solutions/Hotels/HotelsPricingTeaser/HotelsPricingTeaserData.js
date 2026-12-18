@@ -1,6 +1,6 @@
 export const pricingTeaser = {
   eyebrow: 'Transparent pricing',
-  title: 'Priced by package and number of rooms, monthly or annually.',
+  title: 'Priced by package and rooms, monthly or annually.',
   description: 'Every figure in LKR and USD, with free training materials and local Colombo support.',
   highlights: [
     'Front desk, rates and tour operators',

@@ -65,7 +65,7 @@
 
 .hpt__copy h2 {
   margin: 0;
-  max-width: 18ch;
+  max-width: none;
   color: #fff;
   text-align: left;
   text-wrap: balance;
@@ -239,9 +239,6 @@
   .hpt__banner {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-  .hpt__copy h2 {
-    max-width: 22ch;
   }
 }
 
