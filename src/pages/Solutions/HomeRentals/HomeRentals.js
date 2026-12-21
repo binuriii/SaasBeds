@@ -9,7 +9,8 @@ export const hero = {
   secondLine: "for private homes and bungalows",
   rotatingLines: [
     "for private homes and bungalows",
-    "with one calendar, OTA sync & direct bookings",
+    "with one calendar",
+    'OTA sync & direct bookings',
     "managed anywhere from your phone",
   ],
   description:
