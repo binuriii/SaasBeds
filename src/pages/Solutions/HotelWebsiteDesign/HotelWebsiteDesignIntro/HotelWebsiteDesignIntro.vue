@@ -1,40 +1,40 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
-import { hwdIntro, hwdFeatures } from './HotelWebsiteDesignIntroData.js'
-import './HotelWebsiteDesignIntro.css'
+import { ref, onMounted, onBeforeUnmount } from "vue";
+import CurvedSection from "../../../../components/InnerPages/CurvedSection.vue";
+import { hwdIntro, hwdFeatures } from "./HotelWebsiteDesignIntroData.js";
+import "./HotelWebsiteDesignIntro.css";
 
-const root = ref(null)
-const visible = ref(false)
-const ready = ref(false)
-const activeIndex = ref(0)
+const root = ref(null);
+const visible = ref(false);
+const ready = ref(false);
+const activeIndex = ref(1);
 
-let observer
+let observer;
 
 const toggleFeature = (index) => {
-  activeIndex.value = activeIndex.value === index ? -1 : index
-}
+  activeIndex.value = activeIndex.value === index ? -1 : index;
+};
 
 onMounted(() => {
-  if (!root.value) return
+  if (!root.value) return;
   if (
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    !('IntersectionObserver' in window)
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
   ) {
-    visible.value = true
-    return
+    visible.value = true;
+    return;
   }
-  ready.value = true
+  ready.value = true;
   observer = new IntersectionObserver(
     ([entry]) => {
-      visible.value = entry.isIntersecting
+      visible.value = entry.isIntersecting;
     },
-    { threshold: 0.08 }
-  )
-  observer.observe(root.value)
-})
+    { threshold: 0.08 },
+  );
+  observer.observe(root.value);
+});
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <template>
@@ -44,7 +44,7 @@ onBeforeUnmount(() => observer?.disconnect())
       class="hwdi"
       :class="{
         'hwdi--js': ready,
-        'hwdi--visible': visible
+        'hwdi--visible': visible,
       }"
     >
       <div class="hwdi__grid">
@@ -124,6 +124,10 @@ onBeforeUnmount(() => observer?.disconnect())
               </div>
             </article>
           </div>
+
+          <p v-if="hwdIntro.description" class="hwdi__note">
+            {{ hwdIntro.description }}
+          </p>
         </div>
       </div>
     </div>

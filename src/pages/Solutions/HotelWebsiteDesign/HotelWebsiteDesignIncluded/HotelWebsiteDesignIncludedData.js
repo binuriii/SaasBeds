@@ -1,13 +1,13 @@
 export const heading = {
-  title: "What's included in our website design service",
+  title: "What's included",
   description:
-    "Custom UI/UX design, mobile-first build, direct booking engine integration, technical SEO and Colombo launch support.",
+    "Custom design, mobile build, booking integration, SEO and launch support.",
 };
 
 export const bespokeDesignBlock = {
-  title: "Bespoke UI/UX & room showcase pages",
+  title: "Custom Design & Room Pages",
   description:
-    "Custom pages tailored around your property’s story—rooms and suites, dining, wellness, local guides, gallery and direct offers.",
+    "Showcase rooms, dining, wellness, experiences and special offers.",
   currencies: ["USD", "LKR"],
   modes: ["Custom UI/UX", "Mobile-first", "Brand storytelling"],
   plans: [
@@ -17,28 +17,28 @@ export const bespokeDesignBlock = {
   ],
   rows: [
     {
-      label: "Rooms & Suites Showcase",
+      label: "Rooms & Suites",
       values: ["Custom grid", "Live rooms", "0% fee"],
     },
     {
-      label: "Offers & Experience Packages",
+      label: "Offers & Packages",
       values: ["Dedicated", "Live rates", "0% fee"],
     },
     {
-      label: "Dining, Spa & Location Pages",
+      label: "Dining, Spa & Location",
       values: ["Bespoke", "Connected", "0% fee"],
     },
   ],
 };
 
 export const bookingIntegrationBlock = {
-  title: "Direct booking engine & AI chat integration",
+  title: "Booking Engine & AI Chat",
   description:
-    "Seamless date-picker and room checkout powered by SaaSBeds, plus optional 24/7 AI Front Desk Manager assistant.",
+    "Connect live room rates, online checkout and optional 24/7 AI guest support.",
   bundle: {
-    name: "Full SaaSBeds Website Stack",
+    name: "SaaSBeds Website Stack",
     includes:
-      "Live Room & Rate sync · LKR & USD checkout · Optional AI Front Desk Manager",
+      "Live room & rate sync · LKR & USD checkout · Optional AI chat",
   },
   prices: [
     { label: "Direct commission", value: "0% OTA fee", tone: "blue" },
@@ -48,56 +48,56 @@ export const bookingIntegrationBlock = {
 };
 
 export const seoSpeedBlock = {
-  title: "Technical SEO & fast page speed",
+  title: "SEO & Fast Loading",
   description:
-    "Clean semantic markup, schema data, optimised WebP imagery and fast mobile loading so guests find you directly on search.",
+    "Use structured SEO, optimised images and fast mobile pages to improve search visibility.",
   rows: [
-    { label: "On-page & schema SEO", value: "Structured for Google" },
-    { label: "Mobile Core Web Vitals", value: "Fast image delivery" },
+    { label: "SEO & schema", value: "Google-ready structure" },
+    { label: "Mobile performance", value: "Optimised images" },
   ],
   note: "Search-ready from day one",
 };
 
 export const launchSupportBlock = {
-  title: "Content guidance & Colombo launch support",
+  title: "Launch & Colombo Support",
   description:
-    "Copy structure, photo curation, domain setup, SSL security and ongoing support from our Colombo team.",
+    "Get content guidance, domain setup, SSL and local support.",
   tag: "Built in Colombo",
   items: [
-    { name: "Domain, SSL & hosting setup", status: "Handled for you" },
-    { name: "Colombo support line", status: "0112 000 562" },
+    { name: "Domain, SSL & hosting", status: "Handled for you" },
+    { name: "Colombo support", status: "0112 000 562" },
   ],
 };
 
 export const summaryBlock = {
-  title: "Everything included in custom hotel website design",
-  description: "End-to-end design, SaaSBeds integration and launch support.",
+  title: "Your Hotel Website Package",
+  description: "Custom design, booking integration and launch support.",
   badge: "Custom Web Design",
   rows: [
     {
-      name: "Bespoke brand design · Custom layouts tailored to your property identity",
+      name: "Custom brand design · Property-focused layouts",
       status: "Included",
     },
     {
-      name: "Mobile-first responsive build · Fast booking flow on phones, tablets & desktop",
+      name: "Responsive website · Mobile, tablet and desktop",
       status: "Included",
     },
     {
-      name: "SaaSBeds booking engine · Live rooms, LKR/USD rates & packages at 0% commission",
+      name: "Booking engine · Live rooms, rates and packages",
       status: "Included",
     },
     {
-      name: "Technical SEO & schema · Structured titles, meta descriptions & fast media",
+      name: "Technical SEO · Structured content and optimised media",
       status: "Included",
     },
     {
-      name: "AI Front Desk Manager ready · 24/7 guest chat linked to live PMS inventory",
+      name: "AI Front Desk · Optional 24/7 guest chat",
       status: "Included",
     },
     {
-      name: "Launch & Colombo support · Domain, SSL, training & local team on 0112 000 562",
+      name: "Launch support · Domain, SSL and training",
       status: "Included",
     },
   ],
-  footer: "Designed and engineered by SaaSBeds in Sri Lanka",
+  footer: "Designed and built by SaaSBeds in Sri Lanka",
 };

@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  "../../../../assets/HotelWebsiteDesign/*.{png,jpg,jpeg,webp,avif,svg}",
+  "../../../../assets/Solutions/HotelWebsiteDesign/*.{png,jpg,jpeg,webp,avif,svg}",
   {
     eager: true,
     query: "?url",
@@ -19,8 +19,10 @@ const resolveImage = (name) => {
 };
 
 export const hwdIntro = {
-  title:
-    "A bespoke hotel website designed around your brand and direct bookings",
+  title: "A branded hotel website built for direct bookings.",
+  // Paragraph shown at the bottom right. Set to "" to hide it.
+  description:
+    "A website that reflects your brand, attracts guests, drives direct bookings, and helps reduce OTA commissions while giving you full control over your online presence and guest experience.",
   image: resolveImage("HWDIntroMain"),
   alt: "Custom luxury hotel website design integrated with SaaSBeds booking engine",
   primaryText: "Book a demo",
