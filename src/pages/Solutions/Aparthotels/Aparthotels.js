@@ -6,14 +6,14 @@ export const seo = {
 
 export const hero = {
   firstLine: "Aparthotel software",
-  secondLine: "for apartment stays with hotel service",
+  secondLine: "for modern apartment stays",
   rotatingLines: [
-    "for apartment stays with hotel service",
-    "with seasonal direct & daily OTA rates",
-    "built with hotel housekeeping & night audit",
+    "for modern apartment stays",
+    "with direct & OTA bookings",
+    "with smarter daily operations",
   ],
   description:
-    "Set up apartment units in the Room Manager, sell them direct and on OTAs, and run housekeeping and night audit like a hotel.",
+    "Manage apartment bookings, rates and housekeeping in one platform.",
   primaryText: "Book a demo",
   primaryHref: "https://saasbeds.com/book-a-demo/",
   secondaryText: "See pricing",
