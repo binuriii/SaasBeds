@@ -65,10 +65,9 @@ onBeforeUnmount(() => {
     <ResortsIntro />
     <ResortsIncluded />
     <ResortsAlsoIncluded />
-    <ResortsPricingTeaser />
     <ResortsSupport />
+    <ResortsPricingTeaser />
 
-    <!-- TODO: Confirm whether TestimonialsSection stays or switches to single client quote: "[Resort client quote.]" -->
     <TestimonialsSection />
 
     <AppShowcase />
