@@ -14,7 +14,7 @@ const resolveImage = (name) => {
 }
 
 export const multiPropertyIntro = {
-  title: 'Run every hotel day to day and oversee the whole group in LKR and USD',
+  title: 'Manage every property and oversee your entire hotel group',
   image: resolveImage('MultiPropertyIntroMain'),
   alt: 'Multi-property hotel group management dashboard on SaaSBeds',
   primaryText: 'Book a demo',
@@ -24,26 +24,26 @@ export const multiPropertyIntro = {
 export const multiPropertyFeatures = [
   {
     id: '01',
-    title: 'Header property switcher & Super Admin level',
+    title: 'Property Switcher & Super Admin',
     description:
-      'Move between properties in your group without logging out using the header switcher, while a Super Admin view sits above them for group-wide oversight.',
+      'Switch between properties easily and oversee your entire group from one dashboard.',
     image: resolveImage('MultiPropertyIntro1'),
-    alt: 'SaaSBeds header property switcher and Super Admin access'
+    alt: 'SaaSBeds property switcher and Super Admin dashboard'
   },
   {
     id: '02',
-    title: 'Per-property front desk, rates & group reporting',
+    title: 'Property Operations & Group Reports',
     description:
-      'Each hotel runs its own front desk calendar, direct rates and daily OTA pricing while group performance is tracked in LKR and USD.',
+      'Manage each hotel’s daily operations, rates and bookings while tracking group performance in LKR and USD.',
     image: resolveImage('MultiPropertyIntro2'),
-    alt: 'Per-property front desk calendar and group reporting in LKR and USD'
+    alt: 'Hotel operations and group reporting in LKR and USD'
   },
   {
     id: '03',
-    title: 'Procurement with approvals & HRM across departments',
+    title: 'Central Procurement & HRM',
     description:
-      'Standardise request-to-approval purchasing in one ledger and manage staff rosters, attendance, leave and payroll across departments.',
+      'Manage purchasing, approvals, staff, attendance and payroll across your properties.',
     image: resolveImage('MultiPropertyIntro3'),
-    alt: 'Centralized procurement approvals and hotel HRM across departments'
+    alt: 'Centralized procurement and hotel HRM management'
   }
 ]
