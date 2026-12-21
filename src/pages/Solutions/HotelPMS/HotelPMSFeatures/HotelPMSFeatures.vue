@@ -135,10 +135,6 @@ onBeforeUnmount(() => observer?.disconnect())
             </div>
           </article>
         </div>
-
-        <p class="pmsrw-demo-note">
-          Illustrative preview · Example hotel PMS data only
-        </p>
       </div>
     </div>
   </section>

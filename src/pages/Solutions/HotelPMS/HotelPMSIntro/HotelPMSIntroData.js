@@ -10,11 +10,7 @@ const local = import.meta.glob(
 const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v)
 
 const stem = (path) =>
-  path
-    .split('/')
-    .pop()
-    .replace(/\.[^.]+$/, '')
-    .toLowerCase()
+  path.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase()
 
 const resolveImage = (value) => {
   if (!value) return ''
@@ -27,14 +23,14 @@ const resolveImage = (value) => {
 }
 
 export const showcase = {
-  title: 'Your front desk, without the paperwork',
+  title: 'Your front desk, made simple',
   description:
-    'Every arrival, departure, room status and guest balance in one cloud console—sharing live data with your channel manager, POS, housekeeping and night audit.',
+    'Manage arrivals, departures, rooms and guest balances in one connected system.',
   tags: [
-    'Front desk tape chart',
-    'Bookings by source',
+    'Front desk calendar',
+    'Booking sources',
     'Multi-room bookings',
-    'Fast search',
+    'Quick search',
     'Guest profiles',
     'Room Manager'
   ]
@@ -42,38 +38,38 @@ export const showcase = {
 
 export const teamImage = {
   src: resolveImage('HotelPMSIntro1.webp'),
-  alt: 'Hotel front desk receptionist using SaaSBeds cloud PMS',
+  alt: 'Hotel receptionist using SaaSBeds PMS',
   label: 'Built for front desk speed',
-  caption: 'Hold rooms, check guests in and track LKR & USD balances live.'
+  caption: 'Manage room holds, check-ins and guest balances live.'
 }
 
 export const pmsImage = {
   src: resolveImage('HotelPMSIntro2.webp'),
-  alt: 'Hotel lobby and front desk managed with SaaSBeds PMS'
+  alt: 'Hotel front desk managed with SaaSBeds PMS'
 }
 
 export const features = {
-  title: 'Your front desk, without the paperwork',
+  title: 'Simplify daily hotel operations',
   items: [
     {
-      title: 'One live picture',
+      title: 'Live Overview',
       description:
-        "The property dashboard shows today's arrivals and departures, pending reviews and payments needing attention."
+        "Track today's arrivals, departures, payments and pending tasks."
     },
     {
-      title: 'Fewer mistakes',
+      title: 'Fewer Errors',
       description:
-        'Every booking from the front desk, website, OTAs and tour operators lands on the same calendar.'
+        'Manage website, OTA, tour operator and direct bookings in one calendar.'
     },
     {
-      title: 'Numbers you trust',
+      title: 'Clear Reports',
       description:
-        'Revenue, occupancy, ADR and RevPAR from today to five years, in both currencies.'
+        'Track revenue, occupancy, ADR and RevPAR in LKR and USD.'
     }
   ]
 }
 
-/* Sample values filling the mock PMS dashboard card */
+/* Sample values for the PMS dashboard */
 export const dashboard = {
   metrics: [
     { label: 'Arrivals', value: '16', unit: 'today' },
@@ -81,7 +77,7 @@ export const dashboard = {
     { label: 'In-house', value: '38', unit: 'rooms' }
   ],
   occupancy: {
-    label: 'Occupancy today · LKR & USD',
+    label: 'Today’s Occupancy · LKR & USD',
     value: '85%',
     bars: 14,
     activeBars: 12
@@ -89,12 +85,12 @@ export const dashboard = {
   alerts: [
     {
       title: 'Booking #SB-4092 · Direct Website',
-      detail: 'Deluxe 204 · balance tracked in LKR & USD',
+      detail: 'Deluxe 204 · LKR & USD balance',
       time: 'Just now'
     },
     {
-      title: 'Tour Operator · 4-room group check-in',
-      detail: 'Assigned on front desk tape chart',
+      title: 'Tour Operator · 4-room check-in',
+      detail: 'Assigned on the front desk calendar',
       time: '4 min ago'
     }
   ]

@@ -336,7 +336,7 @@
   transform-origin: bottom center;
 }
 .mapms__bars span.is-active {
-  background: linear-gradient(180deg, #acfbb1, #eff171);
+  background: linear-gradient(180deg, #88d2fb, #c4ffe2);
 }
 .mapms--visible .mapms__bars span {
   animation: mapms-bar-enter 700ms var(--ease) both;
@@ -396,7 +396,7 @@
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #acfbb1, #eff171);
+  background: linear-gradient(135deg, #88d2fb, #c4ffe2);
   color: var(--color-black);
   border-radius: 50%;
 }
