@@ -1,0 +1,73 @@
+/* Current openings. Tokens, spacing, radius and font sizes mirror the .mc (media coverage) section;
+   section padding and width come from the global .section and .container. */
+.co {
+  --ink:#161918; --muted:#596461; --blue:#153c94;
+  --ease-bento:cubic-bezier(.22,1,.36,1);
+  --radius:clamp(24px,3vw,38px); --gap:clamp(16px,1.6vw,24px);
+  --line:#e3e6e5;
+  color:var(--ink); background:var(--color-white,#fff);
+  font-family:var(--font-primary,inherit);
+}
+.co *, .co *::before, .co *::after {box-sizing:border-box}
+
+.co__head {display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--gap);margin-bottom:clamp(24px,3.8vw,44px)}
+.co__head h2 {margin:0 0 var(--space-2,12px);text-align:left}
+.co__head .lead {max-width:53ch;margin:0;color:var(--muted);text-align:left}
+.co__actions {display:flex;flex-wrap:wrap;gap:12px}
+.co__btn {
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);
+  font:inherit;font-size:clamp(14px,1.15vw,16px);font-weight:500;text-decoration:none;cursor:pointer;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.co__btn--dark {background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+.co__btn:hover {background:var(--blue);border-color:var(--blue);color:#fff}
+
+.co__filters {display:grid;grid-template-columns:minmax(0,1.3fr) 1fr minmax(0,1fr) minmax(0,1fr);gap:var(--gap);margin-bottom:clamp(28px,3.8vw,44px)}
+.co__filters select:first-of-type {grid-column:3}
+.co__field {
+  width:100%;min-width:0;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:14px;
+  background-color:#fff;color:var(--ink);font:inherit;font-size:clamp(14px,1.15vw,16px);
+}
+
+.co__group {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.9fr);gap:var(--gap);margin-top:clamp(32px,4vw,52px)}
+.co__group:first-child {margin-top:0}
+.co__department {margin:0;font-size:clamp(19px,1.85vw,26px);font-weight:500;line-height:1.17;letter-spacing:-.045em;text-align:left}
+.co__grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:0;padding:0;list-style:none}
+.co__card {
+  position:relative;display:flex;flex-direction:column;padding:clamp(20px,2vw,28px);
+  border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+  transition:border-color .3s,box-shadow .3s,transform .3s var(--ease-bento);
+}
+.co__card:hover {border-color:var(--blue);box-shadow:0 8px 30px rgba(23,44,61,.1);transform:translateY(-4px)}
+.co__title {
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;
+  font-size:clamp(19px,1.85vw,26px);font-weight:500;line-height:1.17;letter-spacing:-.045em;
+}
+.co__title a {color:inherit;text-decoration:none}
+.co__title a::after {content:'';position:absolute;inset:0;border-radius:var(--radius)}
+.co__title a:focus-visible::after,.co__btn:focus-visible,.co__field:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+.co__new {padding:5px 10px;border-radius:999px;background:var(--color-lime,#EFFD90);font-size:13px;line-height:1;letter-spacing:0}
+.co__text {margin:10px 0 0;color:var(--muted);font-size:clamp(14px,1.15vw,16px);line-height:1.6;text-align:left}
+.co__meta {display:flex;flex-wrap:wrap;gap:8px 18px;margin:auto 0 0;padding:clamp(18px,2vw,26px) 0 0;list-style:none}
+.co__meta li {display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.3}
+.co__meta svg {flex:0 0 18px;width:18px;height:18px}
+
+.co__empty {text-align:center;color:var(--muted)}
+.co__sr {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.co--animated [data-reveal] {opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease-bento),transform .8s var(--ease-bento)}
+.co--animated [data-reveal].is-visible {opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .co__group {grid-template-columns:minmax(0,1fr)}
+  .co__filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .co__filters input {grid-column:1/-1}
+  .co__filters select:first-of-type {grid-column:auto}
+}
+@media(max-width:700px){
+  .co__grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .co *, .co *::before, .co *::after {transition:none!important}
+}
