@@ -1,20 +1,12 @@
 const local = import.meta.glob(
   "../../../../assets/Solutions/SwitchHotelSoftware/*.{png,jpg,jpeg,webp,avif,svg}",
-  {
-    eager: true,
-    query: "?url",
-    import: "default",
-  },
+  { eager: true, query: "?url", import: "default" },
 );
 
 const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v);
 
 const stem = (path) =>
-  path
-    .split("/")
-    .pop()
-    .replace(/\.[^.]+$/, "")
-    .toLowerCase();
+  path.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase();
 
 const resolveImage = (value) => {
   if (!value) return "";
@@ -27,9 +19,9 @@ const resolveImage = (value) => {
 };
 
 export const showcase = {
-  title: "Run both systems side by side until your team is ready to go live",
+  title: "Switch to SaaSBeds with confidence",
   description:
-    "Keep existing OTA listings active, import future bookings and guest records, set up tour operator contracts and train staff with our Colombo team on hand.",
+    "Keep OTA listings active, import bookings and guest records, and train staff with guided support.",
   tags: [
     "Setup review",
     "Rooms & rates",
@@ -44,36 +36,36 @@ export const teamImage = {
   src: resolveImage("SwitchIntro1.webp"),
   alt: "SaaSBeds Colombo onboarding specialist training hotel staff",
   label: "Guided migration from Colombo",
-  caption: "Zero lost bookings · side-by-side transition until go-live.",
+  caption: "Protect bookings with a smooth transition.",
 };
 
 export const switchImage = {
   src: resolveImage("SwitchIntro2.webp"),
-  alt: "Hotel front desk smoothly switching to SaaSBeds PMS",
+  alt: "Hotel front desk switching to SaaSBeds PMS",
 };
 
 export const features = {
-  title: "Why switching to SaaSBeds is stress-free",
+  title: "Why switch to SaaSBeds?",
   items: [
     {
-      title: "Zero lost bookings & existing OTA listings kept",
+      title: "Protect bookings & OTA listings",
       description:
-        "Future reservations and guest records come across before go-live while your Booking.com, Agoda and Expedia listings stay intact.",
+        "Import future reservations and guest records while keeping Booking.com, Agoda and Expedia listings active.",
     },
     {
-      title: "Side-by-side transition until go-live",
+      title: "Transition at your own pace",
       description:
-        "Run your old system alongside SaaSBeds while rooms, rates and tour operator discounts are verified.",
+        "Run both systems while rooms, rates and tour operator discounts are checked.",
     },
     {
-      title: "On-site or online training & local support",
+      title: "Training & local support",
       description:
-        "Our team in Colombo trains every department and stays on hand on 0112 000 562 after launch.",
+        "Get department training and ongoing support from our Colombo team on 0112 000 562.",
     },
   ],
 };
 
-/* Sample values filling the mock migration progress card */
+// Sample values for the mock migration progress card.
 export const dashboard = {
   metrics: [
     { label: "Migration", value: "05", unit: "steps" },
@@ -81,20 +73,20 @@ export const dashboard = {
     { label: "Downtime", value: "00", unit: "hours" },
   ],
   occupancy: {
-    label: "Go-live readiness · Side-by-side check",
+    label: "Go-live readiness",
     value: "Ready",
     bars: 14,
     activeBars: 14,
   },
   alerts: [
     {
-      title: "Future bookings & guest records imported",
-      detail: "All upcoming stays verified on front desk calendar",
+      title: "Bookings & guest records imported",
+      detail: "Upcoming stays verified on the calendar",
       time: "Step 3",
     },
     {
-      title: "OTA channels & tour operators connected",
-      detail: "Staff training completed · ready for go-live",
+      title: "Channels & tour operators connected",
+      detail: "Staff trained and ready for launch",
       time: "Step 5",
     },
   ],

@@ -14,7 +14,7 @@ const resolveImage = (name) => {
 }
 
 export const firstPmsIntro = {
-  title: 'What hotel software actually does, explained in plain language',
+  title: 'A branded hotel website built for direct bookings',
   image: resolveImage('FirstPMSIntroMain'),
   alt: 'Hotel owner moving from notebooks and spreadsheets to SaaSBeds',
   primaryText: 'Book a demo',

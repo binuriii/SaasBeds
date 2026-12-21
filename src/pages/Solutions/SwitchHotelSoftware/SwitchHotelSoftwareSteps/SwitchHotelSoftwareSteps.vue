@@ -135,10 +135,6 @@ onBeforeUnmount(() => observer?.disconnect());
             </div>
           </article>
         </div>
-
-        <p class="swrw-demo-note">
-          Illustrative preview · Example migration checklist only
-        </p>
       </div>
     </div>
   </section>
