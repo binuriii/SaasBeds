@@ -9,8 +9,7 @@ export const hero = {
   secondLine: 'and we stay',
   rotatingLines: [
     'and we stay',
-    'with setup, data import and staff training',
-    'with local support in Colombo on 0112 000 562'
+    'with local support in Colombo'
   ],
   description:
     'From the first call to go-live and beyond, the SaaSBeds team configures your property, trains your staff and stays on hand.',

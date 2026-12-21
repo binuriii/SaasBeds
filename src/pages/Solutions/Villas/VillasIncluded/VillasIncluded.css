@@ -188,7 +188,7 @@
   height: 100%;
   object-fit: cover;
   user-select: none;
-  opacity: 0.88;
+  opacity: 1;
 }
 
 .vrw-scene__shade {

@@ -8,7 +8,8 @@ export const hero = {
   firstLine: 'Vacation rental software',
   secondLine: 'for villas, bungalows and holiday homes',
   rotatingLines: [
-    'for villas, bungalows and holiday homes',
+    'for villas',
+    'bungalows and holiday homes',
     'with OTA sync and direct bookings',
     'managed from your phone'
   ],
