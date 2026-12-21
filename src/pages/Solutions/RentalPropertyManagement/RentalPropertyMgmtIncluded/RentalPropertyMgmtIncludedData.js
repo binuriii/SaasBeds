@@ -1,94 +1,93 @@
 export const heading = {
   title: "What's included",
   description:
-    "Property switcher, Super Admin view, channel manager, booking engine, housekeeping and reports across your rental portfolio.",
-};
+    'Manage your portfolio with property switching, OTA sync, bookings, housekeeping and reports.',
+}
 
 export const portfolioBlock = {
-  title: "Property switcher & Super Admin view",
+  title: 'Property Switcher & Super Admin',
   description:
-    "Manage many owners’ properties from one login, switch between listings in the header and oversee the whole portfolio.",
-  currencies: ["LKR", "USD"],
-  modes: ["Property switcher", "Super Admin view", "Per-property reports"],
+    'Switch between owner properties and oversee your entire portfolio.',
+  currencies: ['LKR', 'USD'],
+  modes: ['Property switcher', 'Super Admin view', 'Property reports'],
   plans: [
-    { short: "UNITS", label: "Units" },
-    { short: "OCC", label: "Occupancy" },
-    { short: "CURR", label: "Currencies" },
+    { short: 'UNITS', label: 'Units' },
+    { short: 'OCC', label: 'Occupancy' },
+    { short: 'CURR', label: 'Currencies' },
   ],
   rows: [
-    { label: "Colombo Coastal Villas", values: ["12", "86%", "LKR & USD"] },
-    { label: "Ella Hilltop Cabins", values: ["08", "89%", "LKR & USD"] },
-    { label: "Galle Fort Heritage Homes", values: ["10", "84%", "LKR & USD"] },
+    { label: 'Colombo Coastal Villas', values: ['12', '86%', 'LKR & USD'] },
+    { label: 'Ella Hilltop Cabins', values: ['08', '89%', 'LKR & USD'] },
+    { label: 'Galle Fort Heritage Homes', values: ['10', '84%', 'LKR & USD'] },
   ],
-};
+}
 
 export const distributionBlock = {
-  title: "Channel manager & booking engine",
+  title: 'Channel Manager & Booking Engine',
   description:
-    "List all portfolio properties on OTAs through the channel manager and take direct bookings via the booking engine.",
+    'Sync OTA listings and accept direct bookings across your portfolio.',
   bundle: {
-    name: "Portfolio Distribution & Direct Bookings",
-    includes:
-      "Multi-property OTA sync · Direct website booking engine · 0% direct fee",
+    name: 'Portfolio Distribution & Direct Bookings',
+    includes: 'OTA sync · Direct booking engine · 0% direct fee',
   },
   prices: [
-    { label: "OTA listings", value: "All synced", tone: "blue" },
-    { label: "New properties", value: "Onboard anytime", tone: "pink" },
+    { label: 'OTA listings', value: 'All synced', tone: 'blue' },
+    { label: 'New properties', value: 'Add anytime', tone: 'pink' },
   ],
-  chips: ["Channel manager", "Booking engine"],
-};
+  chips: ['Channel manager', 'Booking engine'],
+}
 
 export const housekeepingBlock = {
-  title: "Housekeeping",
+  title: 'Housekeeping',
   description:
-    "Manage cleaning teams and cleaner assignments across every rental property in your portfolio.",
+    'Assign cleaners and manage turnovers across all properties.',
   rows: [
-    { label: "Housekeeping board", value: "Clean, Dirty & In Progress" },
-    { label: "Cleaner management", value: "Assigned across units" },
+    { label: 'Housekeeping board', value: 'Clean, Dirty & In Progress' },
+    { label: 'Cleaner management', value: 'Assigned across units' },
   ],
-  note: "Multi-property cleaning",
-};
+  note: 'Multi-property cleaning',
+}
 
 export const reportsHrmBlock = {
-  title: "Reports & staff payroll",
+  title: 'Reports & Staff Payroll',
   description:
-    "Track revenue per property in LKR and USD and pay staff through SaaSBeds HRM.",
-  tag: "Per-property reporting",
+    'Track property revenue in LKR and USD and manage staff payroll.',
+  tag: 'Property reports',
   items: [
-    { name: "Per-property reports", status: "Filters & export" },
-    { name: "SaaSBeds HRM", status: "Rosters & payroll" },
+    { name: 'Property reports', status: 'Filter & export' },
+    { name: 'SaaSBeds HRM', status: 'Rosters & payroll' },
   ],
-};
+}
 
 export const summaryBlock = {
-  title: "Built for rental property managers",
-  description: "All six core portfolio capabilities included under one login.",
-  badge: "Rental Portfolio",
+  title: 'Built for Rental Managers',
+  description: 'Manage your entire portfolio from one account.',
+  badge: 'Rental Portfolio',
   rows: [
     {
-      name: "Property switcher · Switch between owners’ properties from the header",
-      status: "Included",
+      name: 'Property switcher · Manage multiple owners’ properties',
+      status: 'Included',
     },
     {
-      name: "Super Admin view · Portfolio-wide oversight above individual listings",
-      status: "Included",
+      name: 'Super Admin · Oversee your entire portfolio',
+      status: 'Included',
     },
     {
-      name: "Channel manager · Sync all portfolio properties across major OTAs",
-      status: "Included",
+      name: 'Channel manager · Sync listings across OTAs',
+      status: 'Included',
     },
     {
-      name: "Booking engine · Commission-free direct bookings for your portfolio",
-      status: "Included",
+      name: 'Booking engine · Accept direct bookings',
+      status: 'Included',
     },
     {
-      name: "Housekeeping · Manage cleaning teams and turnovers across properties",
-      status: "Included",
+      name: 'Housekeeping · Manage cleaners and turnovers',
+      status: 'Included',
     },
     {
-      name: "Reports · Per-property revenue, occupancy and payment reports",
-      status: "Included",
+      name: 'Reports · Track revenue, occupancy and payments',
+      status: 'Included',
     },
   ],
-  footer: "Priced by rooms per property",
-};
+  footer: 'Priced by rooms per property',
+}
