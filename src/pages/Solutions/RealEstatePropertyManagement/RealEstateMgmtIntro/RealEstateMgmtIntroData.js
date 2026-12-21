@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  "../../../../assets/RealEstatePropertyManagement/*.{png,jpg,jpeg,webp,avif,svg}",
+  "../../../../assets/Solutions/RealEstatePropertyManagement/*.{png,jpg,jpeg,webp,avif,svg}",
   {
     eager: true,
     query: "?url",
@@ -27,11 +27,11 @@ const resolveImage = (value) => {
 };
 
 export const showcase = {
-  title: "Apartments and villas across buildings, managed in one console",
+  title: "Manage apartments and villas in one console",
   description:
-    "Configure rental units in the Room Manager, list short-term units on OTAs, track rent and outstanding balances per stay, and monitor vacant units and maintenance.",
+    "Set up rental units, sync OTA listings, track payments and monitor vacancies and maintenance.",
   tags: [
-    "Unit setup in Room Manager",
+    "Unit setup",
     "Channel manager",
     "Booking engine",
     "Payments",
@@ -44,7 +44,7 @@ export const teamImage = {
   src: resolveImage("REPMIntro1.webp"),
   alt: "Real estate agency team managing apartment buildings and villas on SaaSBeds",
   label: "Built for developers & agencies",
-  caption: "Multi-building switcher, payment tracking & vacancy reports.",
+  caption: "Manage buildings, payments and vacancies.",
 };
 
 export const realEstateImage = {
@@ -56,19 +56,19 @@ export const features = {
   title: "Why developers & agencies choose SaaSBeds",
   items: [
     {
-      title: "Unit setup across several buildings",
+      title: "Multi-building Unit Setup",
       description:
-        "Organise apartments and villas in the Room Manager and switch between buildings effortlessly using the header property switcher.",
+        "Organise apartments and villas and switch between buildings easily.",
     },
     {
-      title: "OTA distribution & direct website bookings",
+      title: "OTA & Direct Bookings",
       description:
-        "Rent units short-term on Booking.com and Airbnb through the channel manager while taking direct bookings via the booking engine.",
+        "List units on Booking.com and Airbnb, and accept direct website bookings.",
     },
     {
-      title: "Payments, vacant unit visibility & maintenance",
+      title: "Payments & Maintenance",
       description:
-        "Track outstanding balances per booking, check the Vacant Room report and log out-of-order units in the Maintenance report.",
+        "Track balances, vacant units and maintenance across your properties.",
     },
   ],
 };
@@ -80,7 +80,7 @@ export const dashboard = {
     { label: "Vacant", value: "05", unit: "ready" },
   ],
   occupancy: {
-    label: "Portfolio unit occupancy · LKR & USD",
+    label: "Portfolio occupancy · LKR & USD",
     value: "90%",
     bars: 14,
     activeBars: 13,
@@ -88,12 +88,12 @@ export const dashboard = {
   alerts: [
     {
       title: "Tower A · Unit 12B payment recorded",
-      detail: "Monthly & nightly balances tracked in LKR & USD",
+      detail: "Balances tracked in LKR & USD",
       time: "Just now",
     },
     {
-      title: "Unit 04A · Maintenance resolved & back on sale",
-      detail: "Housekeeping & Maintenance report updated",
+      title: "Unit 04A · Maintenance resolved",
+      detail: "Housekeeping & Maintenance updated",
       time: "6 min ago",
     },
   ],
