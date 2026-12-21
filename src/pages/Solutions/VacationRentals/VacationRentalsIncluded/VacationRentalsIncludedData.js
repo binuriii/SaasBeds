@@ -9,50 +9,50 @@ const resolveImage = (name) => {
   return key ? local[key] : ''
 }
 
-// Illustrative preview and fictional example data, not live vacation rental records.
+// Illustrative preview data, not live rental records.
 export const includedHeading = {
   title: "What's included",
   description:
-    'Channel manager, booking engine and free website, seasonal Rate Manager, housekeeping, payments and mobile app in one console.'
+    'Channel sync, direct bookings, seasonal rates, housekeeping and mobile access.'
 }
 
 export const panels = [
   {
     id: 'channels-website',
     label: '01 · Distribution & direct',
-    title: 'Channel manager, booking engine & free website',
+    title: 'Channel Manager & Direct Bookings',
     image: resolveImage('VacationRentalIncluded1'),
     steps: [
       {
         number: '01',
-        text: 'Channel manager — keep Airbnb, Booking.com and other OTAs on one calendar to avoid double bookings.'
+        text: 'Channel manager — sync Airbnb, Booking.com and other OTAs.'
       },
       {
         number: '02',
-        text: 'Booking engine and free website — take commission-free direct bookings on your own included website.'
+        text: 'Booking engine — accept direct bookings through your free website.'
       },
       {
         number: '03',
-        text: 'Property switcher — manage one bungalow or several holiday homes from a single login.'
+        text: 'Property switcher — manage multiple rentals from one login.'
       }
     ],
     windows: [
       {
-        title: 'Channel manager sync',
+        title: 'Channel manager',
         tag: 'Example',
         fields: [
           { label: 'Channels', value: 'Airbnb · Booking.com' },
           { label: 'Calendar', value: 'One shared grid' }
         ],
         lines: [
-          { label: 'Free website + booking engine', value: '0% commission', tone: 'green' }
+          { label: 'Website bookings', value: '0% commission', tone: 'green' }
         ]
       },
       {
-        title: 'Direct holiday home booking',
+        title: 'Direct bookings',
         tag: 'Example',
         lines: [
-          { label: 'Website booking alert', value: 'Instant to phone', tone: 'lime' },
+          { label: 'Booking alerts', value: 'Instant to phone', tone: 'lime' },
           { label: 'Property switcher', value: 'Multi-home ready', tone: 'green' }
         ]
       }
@@ -61,20 +61,20 @@ export const panels = [
   {
     id: 'rates-payments',
     label: '02 · Pricing & balances',
-    title: 'Seasonal Rate Manager & payments',
+    title: 'Seasonal Rates & Payments',
     image: resolveImage('VacationRentalIncluded2'),
     steps: [
       {
         number: '01',
-        text: 'Seasonal Rate Manager — set peak and off-peak seasonal direct rates in LKR and USD while adjusting daily OTA prices to demand.'
+        text: 'Rate Manager — set seasonal rates and adjust daily OTA prices in LKR and USD.'
       },
       {
         number: '02',
-        text: 'Payments — track deposits, payments and outstanding balances per booking in both currencies.'
+        text: 'Payments — track deposits, payments and balances per booking.'
       },
       {
         number: '03',
-        text: 'Extras and packages — offer transfers, meals or local experiences at checkout.'
+        text: 'Extras — offer transfers, meals and experiences.'
       }
     ],
     windows: [
@@ -86,8 +86,8 @@ export const panels = [
           { label: 'Local rate', value: 'LKR 45,000 / night' }
         ],
         lines: [
-          { label: 'Deposits & balances', value: 'Tracked per stay', tone: 'green' },
-          { label: 'Daily OTA CM Rate', value: 'Demand-adjusted', tone: 'lime' }
+          { label: 'Payments', value: 'Tracked per stay', tone: 'green' },
+          { label: 'OTA pricing', value: 'Demand-adjusted', tone: 'lime' }
         ]
       }
     ]
@@ -95,33 +95,33 @@ export const panels = [
   {
     id: 'housekeeping-mobile',
     label: '03 · Turnover & mobile',
-    title: 'Housekeeping & mobile app',
+    title: 'Housekeeping & Mobile App',
     image: resolveImage('VacationRentalIncluded3'),
     steps: [
       {
         number: '01',
-        text: 'Housekeeping — schedule cleaning between guests on a live board with Clean, Dirty and In Progress statuses.'
+        text: 'Housekeeping — schedule cleaning and track room status.'
       },
       {
         number: '02',
-        text: 'Mobile app — check arrivals, departures, occupancy and new bookings from your phone on iOS and Android.'
+        text: 'Mobile app — manage bookings, arrivals and occupancy on iOS and Android.'
       },
       {
         number: '03',
-        text: 'Local Colombo support — setup, training and ongoing support from Sri Lanka on 0112 000 562.'
+        text: 'Local support — get setup and assistance from Sri Lanka on 0112 000 562.'
       }
     ],
     windows: [
       {
-        title: 'Housekeeping & mobile app',
+        title: 'Housekeeping & mobile',
         tag: 'Example',
         fields: [
           { label: 'Cleaning status', value: 'Clean · Ready' },
-          { label: 'SaaSBeds app', value: 'iOS & Android' }
+          { label: 'Mobile app', value: 'iOS & Android' }
         ],
         lines: [
-          { label: 'Between-stay turnaround', value: 'Scheduled', tone: 'green' },
-          { label: 'Live booking notifications', value: 'Active', tone: 'lime' }
+          { label: 'Cleaning schedule', value: 'Active', tone: 'green' },
+          { label: 'Booking notifications', value: 'Active', tone: 'lime' }
         ],
         stages: ['Check-out', 'Cleaning', 'Guest ready'],
         active: 2
