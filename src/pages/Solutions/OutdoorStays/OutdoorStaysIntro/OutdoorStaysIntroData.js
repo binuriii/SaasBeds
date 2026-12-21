@@ -19,7 +19,7 @@ const resolveImage = (name) => {
 };
 
 export const outdoorIntro = {
-  title: "Tents, cabins and treehouses sold with meals and safari experiences",
+  title: "Tents, cabins, meals & safari packages",
   image: resolveImage("OutdoorIntroMain"),
   alt: "Luxury safari tent and eco-lodge camp managed with SaaSBeds",
   primaryText: "Book a demo",
