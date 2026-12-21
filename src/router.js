@@ -60,6 +60,9 @@ import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
 import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 import Careers from './pages/Company/Careers/Careers.vue'
 import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
+import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsiteDesign.vue";
+import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
+import Pricing from "./pages/Pricing/Pricing.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -358,6 +361,22 @@ export default createRouter({
       path: '/demo',
       name: 'demo',
       component: BookDemo
+    },
+    {
+      path: "/services/hotel-website-design/",
+      name: "hotel-website-design",
+      component: HotelWebsiteDesign,
+    },
+    {
+      path: "/services/hotel-digital-marketing/",
+      name: "hotel-digital-marketing",
+      component: HotelDigitalMarketing,
+    },
+    {
+      path: "/pricing",
+      alias: "/pricing",
+      name: "pricing",
+      component: Pricing,
     },
 
     {
