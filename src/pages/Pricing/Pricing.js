@@ -8,7 +8,7 @@ export const hero = {
   ],
   description:
     'Choose your package, set your number of rooms and pick monthly or annual billing to see your price. Change plans any time; your data stays safe.',
-  primaryText: 'Calculate my price',
+  primaryText: 'BOOK A DEMO',
   primaryHref: '#calculator',
   secondaryText: 'Book a demo',
   secondaryHref: '/book-a-demo/'
