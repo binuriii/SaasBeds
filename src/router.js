@@ -44,6 +44,8 @@ import OutdoorStays from './pages/Solutions/OutdoorStays/OutdoorStays.vue'
 import HomeRentals from './pages/Solutions/HomeRentals/HomeRentals.vue' 
 import RentalPropertyManagement from './pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue'
 import RealEstatePropertyManagement from './pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue'
+import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsiteDesign.vue";
+import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
 
 import Blog from './pages/Resources/Blog/Blog.vue'
 import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
@@ -60,8 +62,6 @@ import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
 import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 import Careers from './pages/Company/Careers/Careers.vue'
 import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
-import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsiteDesign.vue";
-import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
 import Pricing from "./pages/Pricing/Pricing.vue";
 
 export default createRouter({
