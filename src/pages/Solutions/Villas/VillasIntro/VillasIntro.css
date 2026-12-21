@@ -521,7 +521,7 @@
 }
 
 .mav__bars span.is-active {
-  background: linear-gradient(180deg, #acfbb1, #eff171);
+  background: linear-gradient(180deg, #fbc8ac, #eff171);
 }
 
 .mav--visible .mav__bars span {
@@ -608,7 +608,7 @@
   width: 36px;
   height: 36px;
 
-  background: linear-gradient(135deg, #acfbb1, #eff171);
+  background: linear-gradient(135deg, #fbd9ac, #eff171);
 
   color: var(--color-black);
 

@@ -75,6 +75,15 @@
 .rpmi__accordion {
   width: 100%;
 }
+.rpmi__note {
+  align-self: flex-end;
+  max-width: 38ch;
+  margin: 0;
+  color: var(--rpmi-muted);
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.6;
+  text-align: left;
+}
 .rpmi__item {
   position: relative;
   width: 100%;
@@ -315,6 +324,10 @@
   }
   .rpmi__right {
     gap: 28px;
+  }
+  .rpmi__note {
+    align-self: flex-start;
+    max-width: 100%;
   }
   .rpmi__trigger {
     grid-template-columns: 30px minmax(0, 1fr) 32px;

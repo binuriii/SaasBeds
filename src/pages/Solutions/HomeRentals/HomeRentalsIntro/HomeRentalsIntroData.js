@@ -1,100 +1,100 @@
 const local = import.meta.glob(
-  "../../../../assets/HomeRentals/*.{png,jpg,jpeg,webp,avif,svg}",
+  '../../../../assets/Solutions/HomeRentals/*.{png,jpg,jpeg,webp,avif,svg}',
   {
     eager: true,
-    query: "?url",
-    import: "default",
+    query: '?url',
+    import: 'default',
   },
-);
+)
 
-const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v);
+const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v)
 
 const stem = (path) =>
   path
-    .split("/")
+    .split('/')
     .pop()
-    .replace(/\.[^.]+$/, "")
-    .toLowerCase();
+    .replace(/\.[^.]+$/, '')
+    .toLowerCase()
 
 const resolveImage = (value) => {
-  if (!value) return "";
-  if (isRemote(value)) return value;
-  if (value.startsWith("/")) {
-    return `${import.meta.env.BASE_URL}${value.slice(1)}`;
+  if (!value) return ''
+  if (isRemote(value)) return value
+  if (value.startsWith('/')) {
+    return `${import.meta.env.BASE_URL}${value.slice(1)}`
   }
-  const key = Object.keys(local).find((k) => stem(k) === stem(value));
-  return key ? local[key] : "";
-};
+  const key = Object.keys(local).find((k) => stem(k) === stem(value))
+  return key ? local[key] : ''
+}
 
 export const showcase = {
-  title: "Run one home or a few from your phone, even from abroad",
+  title: 'Manage your home from anywhere',
   description:
-    "Keep OTA listings and direct bookings on one calendar, record payments per stay, coordinate cleaning with caretakers and monitor everything on the SaaSBeds mobile app.",
+    'Manage bookings, payments and cleaning from one calendar and mobile app.',
   tags: [
-    "Calendar",
-    "Channel manager",
-    "Booking engine",
-    "Payments",
-    "Housekeeping",
-    "Mobile app",
+    'Calendar',
+    'Channel manager',
+    'Booking engine',
+    'Payments',
+    'Housekeeping',
+    'Mobile app',
   ],
-};
+}
 
 export const teamImage = {
-  src: resolveImage("HomeRentalIntro1.webp"),
-  alt: "Private home owner and caretaker coordinating guest check-in on SaaSBeds",
-  label: "Built for private homes & bungalows",
-  caption: "Manage from abroad with caretaker permissions & mobile app.",
-};
+  src: resolveImage('HomeRentalIntro1.webp'),
+  alt: 'Home owner and caretaker managing guest check-ins with SaaSBeds',
+  label: 'Built for private homes',
+  caption: 'Manage bookings and caretakers from anywhere.',
+}
 
 export const homeImage = {
-  src: resolveImage("HomeRentalIntro2.webp"),
-  alt: "Private holiday bungalow managed with SaaSBeds",
-};
+  src: resolveImage('HomeRentalIntro2.webp'),
+  alt: 'Private holiday bungalow managed with SaaSBeds',
+}
 
 export const features = {
-  title: "Why private home owners use SaaSBeds",
+  title: 'Why choose SaaSBeds?',
   items: [
     {
-      title: "One calendar across OTAs & your included website",
+      title: 'Bookings in One Calendar',
       description:
-        "List on Booking.com and Airbnb while taking commission-free direct bookings on your included website with zero double bookings.",
+        'Manage OTA and direct bookings through one shared calendar.',
     },
     {
-      title: "Payment & balance tracking in LKR and USD",
+      title: 'Payment Tracking',
       description:
-        "Record deposits, payments and outstanding balances per booking so you always know what is paid and owed.",
+        'Track deposits, payments and balances in LKR and USD.',
     },
     {
-      title: "Caretaker permissions & cloud mobile access",
+      title: 'Caretaker & Mobile Access',
       description:
-        "Give your caretaker limited user access to update cleaning on the housekeeping board while you check bookings from anywhere.",
+        'Give caretakers limited access and manage cleaning remotely.',
     },
   ],
-};
+}
 
 export const dashboard = {
   metrics: [
-    { label: "Homes", value: "03", unit: "listed" },
-    { label: "Direct", value: "52%", unit: "bookings" },
-    { label: "Caretakers", value: "02", unit: "active" },
+    { label: 'Homes', value: '03', unit: 'listed' },
+    { label: 'Direct', value: '52%', unit: 'bookings' },
+    { label: 'Caretakers', value: '02', unit: 'active' },
   ],
   occupancy: {
-    label: "Bungalow occupancy · LKR & USD",
-    value: "82%",
+    label: 'Bungalow occupancy · LKR & USD',
+    value: '82%',
     bars: 14,
     activeBars: 11,
   },
   alerts: [
     {
-      title: "Tea Estate Bungalow · Direct website booking",
-      detail: "3 nights · deposit recorded in USD",
-      time: "Just now",
+      title: 'Tea Estate Bungalow · New booking',
+      detail: '3 nights · USD deposit recorded',
+      time: 'Just now',
     },
     {
-      title: "Caretaker marked Garden Villa Clean",
-      detail: "Housekeeping board · ready for arrival",
-      time: "8 min ago",
+      title: 'Garden Villa · Cleaning complete',
+      detail: 'Ready for guest arrival',
+      time: '8 min ago',
     },
   ],
-};
+}

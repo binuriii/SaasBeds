@@ -521,7 +521,7 @@
 }
 
 .mah__bars span.is-active {
-  background: linear-gradient(180deg, #acfbb1, #eff171);
+  background: linear-gradient(180deg, #b2acfb, #f171b5);
 }
 
 .mah--visible .mah__bars span {
@@ -608,7 +608,7 @@
   width: 36px;
   height: 36px;
 
-  background: linear-gradient(135deg, #acfbb1, #eff171);
+  background: linear-gradient(135deg, #e5acfb, #f171ed);
 
   color: var(--color-black);
 

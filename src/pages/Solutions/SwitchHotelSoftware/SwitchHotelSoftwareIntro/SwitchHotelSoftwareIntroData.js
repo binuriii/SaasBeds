@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  "../../../../assets/SwitchHotelSoftware/*.{png,jpg,jpeg,webp,avif,svg}",
+  "../../../../assets/Solutions/SwitchHotelSoftware/*.{png,jpg,jpeg,webp,avif,svg}",
   {
     eager: true,
     query: "?url",

@@ -167,21 +167,21 @@ export default createRouter({
     },
 
     {
-      path: '/ai',
-      name: 'ai-agents-overview',
-      component: AIagentsOverview
+      path: "/ai",
+      name: "ai-agents-overview",
+      component: AIagentsOverview,
     },
 
     {
-      path: '/features/ai-receptionist',
-      name: 'ai-receptionist',
-      component: AiReceptionist
+      path: "/features/ai-receptionist",
+      name: "ai-receptionist",
+      component: AiReceptionist,
     },
 
     {
-      path: '/features/ai-front-desk-manager',
-      name: 'ai-front-desk-manager',
-      component: AiFrontDeskManager
+      path: "/features/ai-front-desk-manager",
+      name: "ai-front-desk-manager",
+      component: AiFrontDeskManager,
     },
 
     {

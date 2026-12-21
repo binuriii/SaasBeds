@@ -65,8 +65,9 @@ onBeforeUnmount(() => {
     <HotelsIntro />
     <HotelsIncluded />
     <HotelsAlsoIncluded />
-    <HotelsPricingTeaser />
     <HotelsSupport />
+    <HotelsPricingTeaser />
+    
 
     <!-- TODO: Confirm whether TestimonialsSection stays or switches to single client quote: "[Hotel client quote.]" — [Name, hotel] -->
     <TestimonialsSection />
@@ -75,33 +76,5 @@ onBeforeUnmount(() => {
 
     <AppShowcase />
     <FAQ v-bind="hotelsFaq" />
-
-    <section class="hrf section">
-      <div class="container">
-        <aside
-          class="hrf-related"
-          aria-label="Book a demo and explore features"
-        >
-          <div>
-            <h3>{{ closingCta.title }}</h3>
-            <p class="lead" style="margin: 0 0 14px">
-              {{ closingCta.description }}
-            </p>
-            <div class="hrf-related-links">
-              <RouterLink to="/features/hotel-property-management-system"
-                >Property Management System</RouterLink
-              >
-              <RouterLink to="/features/hotel-reports-analytics"
-                >Reports &amp; Analytics</RouterLink
-              >
-              <a href="https://saasbeds.com/pricing/">See pricing</a>
-            </div>
-          </div>
-          <a class="hrf-related-cta" :href="closingCta.ctaHref">
-            {{ closingCta.ctaText }}<span aria-hidden="true">↗</span>
-          </a>
-        </aside>
-      </div>
-    </section>
   </div>
 </template>

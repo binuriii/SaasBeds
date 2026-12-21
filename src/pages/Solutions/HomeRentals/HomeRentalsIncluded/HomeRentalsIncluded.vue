@@ -138,10 +138,6 @@ onBeforeUnmount(() => observer?.disconnect());
             </div>
           </article>
         </div>
-
-        <p class="hrrw-demo-note">
-          Illustrative preview · Example home rental data only
-        </p>
       </div>
     </div>
   </section>

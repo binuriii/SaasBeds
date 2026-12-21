@@ -195,12 +195,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.03),
-    transparent 50%,
-    rgba(0, 0, 0, 0.06)
-  );
+  display: none;
+
 }
 
 /* ---------- Mock windows ---------- */
@@ -422,19 +418,6 @@
   opacity: 1;
   transition: opacity 800ms var(--ease) 300ms;
 }
-
-/* ---------- Demo note ---------- */
-
-.vrw-demo-note {
-  font-size: 12px;
-  color: var(--vrw-muted);
-  margin-top: 14px;
-  text-align: center;
-}
-
-/* ==================================================
-   RESPONSIVE
-================================================== */
 
 @media (max-width: 1100px) {
   .vrw-win {

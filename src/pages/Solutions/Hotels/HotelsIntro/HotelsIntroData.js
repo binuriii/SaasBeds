@@ -73,28 +73,20 @@ export const hotelImage = {
 };
 
 export const features = {
-  title: "Why hotels run on SaaSBeds",
+  title: "Why hotels choose SaaSBeds",
 
   items: [
     {
-      title: "Front desk & housekeeping in sync",
-
-      description:
-        "Keep check-ins, guest folios and live room statuses connected without calling across departments.",
+      title: "Simplified hotel operations",
+      description: "Manage your team and rooms effortlessly.",
     },
-
     {
-      title: "Live OTA & direct channel control",
-
-      description:
-        "Update rooms and rates across booking channels in real time to prevent overbookings.",
+      title: "Real-time channel updates",
+      description: "Keep rates and availability in sync.",
     },
-
     {
-      title: "Clear numbers every day",
-
-      description:
-        "Track occupancy, daily revenue and 27 built-in reports from one place instead of spreadsheets.",
+      title: "Smarter daily reporting",
+      description: "Track performance from one dashboard.",
     },
   ],
 };

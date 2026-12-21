@@ -135,10 +135,6 @@ onBeforeUnmount(() => observer?.disconnect());
             </div>
           </article>
         </div>
-
-        <p class="ghrw-demo-note">
-          Illustrative preview · Example guest house data only
-        </p>
       </div>
     </div>
   </section>

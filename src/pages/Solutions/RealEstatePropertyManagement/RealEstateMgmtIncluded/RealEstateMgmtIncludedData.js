@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  "../../../../assets/RealEstatePropertyManagement/*.{png,jpg,jpeg,webp,avif,svg}",
+  "../../../../assets/Solutions/RealEstatePropertyManagement/*.{png,jpg,jpeg,webp,avif,svg}",
   { eager: true, query: "?url", import: "default" },
 );
 
@@ -17,23 +17,23 @@ const resolveImage = (name) => {
 export const includedHeading = {
   title: "What's included",
   description:
-    "Unit setup in the Room Manager, channel manager, booking engine, payments, housekeeping and reports for rental apartments and villas.",
+    "Manage rental units, bookings, payments, housekeeping and reports in one place.",
 };
 
 export const panels = [
   {
     id: "units-distribution",
     label: "01 · Units & distribution",
-    title: "Unit setup in Room Manager, channel manager & booking engine",
+    title: "Unit Setup & Booking Channels",
     image: resolveImage("REPMIncluded1"),
     steps: [
       {
         number: "01",
-        text: "Unit setup in the Room Manager — configure apartments and villas across several buildings with the property switcher.",
+        text: "Set up apartments and villas across buildings with the property switcher.",
       },
       {
         number: "02",
-        text: "Channel manager & booking engine — rent units short-term on OTAs and take commission-free direct bookings on your website.",
+        text: "Sync OTA listings and accept commission-free direct bookings.",
       },
     ],
     windows: [
@@ -58,16 +58,16 @@ export const panels = [
   {
     id: "payments-balances",
     label: "02 · Rent & balances",
-    title: "Payments & outstanding balance tracking",
+    title: "Payments & Balance Tracking",
     image: resolveImage("REPMIncluded2"),
     steps: [
       {
         number: "01",
-        text: "Payments — track rent, deposits and payments per unit in LKR and USD.",
+        text: "Track rent, deposits and payments per unit in LKR and USD.",
       },
       {
         number: "02",
-        text: "Outstanding balances — see which units or bookings have balances due in the Outstanding Payment report.",
+        text: "Identify outstanding balances with the Outstanding Payment report.",
       },
     ],
     windows: [
@@ -91,16 +91,16 @@ export const panels = [
   {
     id: "housekeeping-reports",
     label: "03 · Maintenance & vacancy",
-    title: "Housekeeping & reports",
+    title: "Housekeeping & Reports",
     image: resolveImage("REPMIncluded3"),
     steps: [
       {
         number: "01",
-        text: "Housekeeping — manage cleaning schedules and mark out-of-order units off sale during maintenance.",
+        text: "Schedule cleaning and mark units unavailable during maintenance.",
       },
       {
         number: "02",
-        text: "Reports — list available units in the Vacant Room report and track issues in the Maintenance report.",
+        text: "Track vacant units and maintenance issues with reports.",
       },
     ],
     windows: [
