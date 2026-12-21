@@ -35,7 +35,7 @@ export const hwdFeatures = [
     title: "Bespoke brand design & mobile-first storytelling",
     description:
       "Custom layouts tailored to your hotel, resort or villa—showcasing rooms, dining, experiences and local surroundings on every screen size.",
-    image: resolveImage("HWDIntro1"),
+    image: resolveImage("HWDIntro2"),
     alt: "Mobile-first responsive hotel website layout",
   },
   {
@@ -43,7 +43,7 @@ export const hwdFeatures = [
     title: "0% commission booking engine & LKR/USD rates built in",
     description:
       "Connected directly to your SaaSBeds Room Manager and Rate Manager so guests check live availability and book direct without OTA commissions.",
-    image: resolveImage("HWDIntro2"),
+    image: resolveImage("HWDIntro1"),
     alt: "Direct hotel booking engine with LKR and USD rates",
   },
   {
