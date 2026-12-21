@@ -46,6 +46,7 @@ import AboutUs from "./pages/Company/AboutUs/AboutUs.vue";
 import BookaDemo from "./pages/BookaDemo/BookaDemo.vue";
 import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsiteDesign.vue";
 import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
+import Pricing from "./pages/Pricing/Pricing.vue";
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -291,6 +292,12 @@ export default createRouter({
       alias: "/book-a-demo",
       name: "book-a-demo",
       component: BookaDemo,
+    },
+     {
+      path: "/pricing",
+      alias: "/pricing",
+      name: "pricing",
+      component: Pricing,
     },
 
     {
