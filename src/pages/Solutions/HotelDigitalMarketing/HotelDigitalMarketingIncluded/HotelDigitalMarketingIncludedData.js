@@ -1,15 +1,11 @@
 const local = import.meta.glob(
-  "../../../../assets/HotelDigitalMarketing/*.{png,jpg,jpeg,webp,avif,svg}",
+  "../../../../assets/Solutions/HotelDigitalMarketing/*.{png,jpg,jpeg,webp,avif,svg}",
   { eager: true, query: "?url", import: "default" },
 );
 
 const resolveImage = (name) => {
   const stem = (v) =>
-    v
-      .split("/")
-      .pop()
-      .replace(/\.[^.]+$/, "")
-      .toLowerCase();
+    v.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase();
   const key = Object.keys(local).find((k) => stem(k) === stem(name));
   return key ? local[key] : "";
 };
@@ -17,23 +13,23 @@ const resolveImage = (name) => {
 export const includedHeading = {
   title: "What's included",
   description:
-    "Hospitality SEO, Google Search and Hotel Ads, social media campaigns, repeat-guest outreach and direct booking source reporting.",
+    "SEO, Google Ads, social campaigns, guest outreach and booking reports.",
 };
 
 export const panels = [
   {
     id: "seo-search",
     label: "01 · Search & SEO",
-    title: "Hospitality SEO & Google Search / Hotel Ads",
+    title: "Hotel SEO & Google Ads",
     image: resolveImage("HDMIncluded1"),
     steps: [
       {
         number: "01",
-        text: "Hospitality SEO — rank for destination, boutique hotel, villa and resort searches with optimised room pages and Google Business Profile tuning.",
+        text: "Improve search rankings with optimised room pages and Google Business Profile.",
       },
       {
         number: "02",
-        text: "Google Search & Hotel Ads — protect your brand name from OTA bidding and show live direct rates in search results.",
+        text: "Protect your hotel brand and promote direct rates on Google.",
       },
     ],
     windows: [
@@ -56,17 +52,17 @@ export const panels = [
   },
   {
     id: "social-seasonal",
-    label: "02 · Paid social & offers",
-    title: "Social media campaigns & seasonal promotions",
+    label: "02 · Social & offers",
+    title: "Social Campaigns & Seasonal Offers",
     image: resolveImage("HDMIncluded2"),
     steps: [
       {
         number: "01",
-        text: "Meta (Facebook & Instagram) campaigns — showcase rooms, pools, dining and packages to local and international audiences.",
+        text: "Promote rooms, dining and packages through Facebook and Instagram.",
       },
       {
         number: "02",
-        text: "Dual-currency targeting — run LKR campaigns for Sri Lankan holiday weekends and USD campaigns for overseas markets.",
+        text: "Target local guests with LKR offers and international travellers with USD campaigns.",
       },
     ],
     windows: [
@@ -79,7 +75,7 @@ export const panels = [
         ],
         lines: [
           {
-            label: "Booking engine landing links",
+            label: "Booking engine links",
             value: "Pre-filtered",
             tone: "lime",
           },
@@ -90,16 +86,16 @@ export const panels = [
   {
     id: "retention-reporting",
     label: "03 · Retention & ROI",
-    title: "Repeat-guest outreach & source reporting",
+    title: "Guest Retention & Booking Reports",
     image: resolveImage("HDMIncluded3"),
     steps: [
       {
         number: "01",
-        text: "Repeat-guest campaigns — turn past OTA guests into repeat direct bookers using your SaaSBeds guest profiles and Repeat-Guest report.",
+        text: "Reach past guests with targeted campaigns to encourage direct repeat bookings.",
       },
       {
         number: "02",
-        text: "Direct attribution reporting — track direct website revenue alongside OTAs inside the Revenue by Booking Source report.",
+        text: "Compare direct website revenue with OTA bookings in source reports.",
       },
     ],
     windows: [

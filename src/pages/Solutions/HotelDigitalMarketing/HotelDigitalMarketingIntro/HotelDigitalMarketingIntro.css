@@ -342,7 +342,7 @@
   transform-origin: bottom center;
 }
 .mahd__bars span.is-active {
-  background: linear-gradient(180deg, #acfbb1, #eff171);
+  background: linear-gradient(180deg, #acfafb, #edb3f3);
 }
 .mahd--visible .mahd__bars span {
   animation: mahd-bar-enter 700ms var(--ease) both;
@@ -402,7 +402,7 @@
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #acfbb1, #eff171);
+  background: linear-gradient(135deg, #acfafb, #edb3f3);
   color: var(--color-black);
   border-radius: 50%;
 }

@@ -9,8 +9,8 @@ export const hero = {
   secondLine: "built to grow your direct bookings",
   rotatingLines: [
     "built to grow your direct bookings",
-    "with hospitality SEO, Google Ads & social campaigns",
-    "tracked straight to confirmed bookings in SaaSBeds",
+    "with hospitality SEO",
+    'Google Ads & social campaigns',
   ],
   description:
     "Attract local and international travellers directly to your website with search engine optimisation, targeted paid campaigns and conversion tracking linked to your booking engine.",

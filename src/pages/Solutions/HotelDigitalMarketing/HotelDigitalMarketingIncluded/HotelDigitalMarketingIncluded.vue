@@ -143,10 +143,6 @@ onBeforeUnmount(() => observer?.disconnect());
             </div>
           </article>
         </div>
-
-        <p class="hdmrw-demo-note">
-          Illustrative preview · Example hotel digital marketing metrics only
-        </p>
       </div>
     </div>
   </section>
