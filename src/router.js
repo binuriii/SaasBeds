@@ -51,8 +51,12 @@ import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStor
 import Glossary from './pages/Resources/Glossary/Glossary.vue'
 import Guides from './pages/Resources/Guides/Guides.vue'
 import Integrations from './pages/Resources/Integrations/Integrations.vue'
+import HelpCentre from './pages/Resources/HelpCentre/HelpCentre.vue'
+import FAQ from "./pages/Resources/FAQ/FAQ.vue";
 import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
 import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
+import FeatureRequests from './pages/Resources/FeatureRequests/FeatureRequests.vue'
+import AppDownload from './pages/Resources/AppDownload/AppDownload.vue'
 
 import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
 import PartnersResellers from './pages/Company/PartnersResellers/PartnersResellers.vue'
@@ -311,10 +315,32 @@ export default createRouter({
       component: Integrations,
     },
     {
+      path: '/help',
+      name: 'help-centre',
+      component: HelpCentre,
+    },
+
+    {
+      path: "/faq/",
+      name: "faq",
+      component: FAQ,
+    },
+   {
       path: '/product-updates/',
       name: 'product-updates',
       component: ProductUpdates,
     },
+     {
+      path: '/feature-requests/',
+      name: 'feature-requests',
+      component: FeatureRequests
+    },
+    {
+      path: '/app/',
+      name: 'app-download',
+      component: AppDownload
+    },
+
     {
       path: '/resources/',
       name: 'resources-overview',

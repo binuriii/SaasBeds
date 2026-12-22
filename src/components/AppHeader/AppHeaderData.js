@@ -263,10 +263,10 @@ export const resources = {
     {
       label: "Support",
       items: [
-        page("Help Centre", "https://help.saasbeds.com"),
+        page("Help Centre", "/help/"),
         page("FAQs", "/faq/"),
         page("Product Updates", "/product-updates/"),
-        page("Feature Requests", "https://requests.saasbeds.com"),
+        page("Feature Requests", "/feature-requests/"),
         page("App Download", "/app/"),
       ],
     },
