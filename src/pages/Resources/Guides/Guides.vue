@@ -1,16 +1,18 @@
 <script setup>
 import InnerHero from '../../../components/InnerPages/InnerHero.vue'
 import FAQ from '../../../components/FAQ/FAQ.vue'
-import GuidesShowcase from './GuidesShowcase/GuidesShowcase.vue'
-import GuidesFeatures from './GuidesFeatures/GuidesFeatures.vue'
+import TestimonialsSection from '../../../components/InnerPages/TestimonialsSection.vue'
+import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 import { hero, seo, guidesFaq, useGuidesSeo } from './Guides.js'
+import GuidePage from './GuidePage/GuidePage.vue'
 useGuidesSeo(() => seo)
 </script>
 <template>
   <div class="all-features guides-page">
     <InnerHero v-bind="hero" />
-    <GuidesShowcase />
-    <GuidesFeatures />
+    <GuidePage/>
+    <TestimonialsSection />
+    <AppShowcase />
     <FAQ v-bind="guidesFaq" />
   </div>
 </template>
