@@ -51,6 +51,36 @@ const root = ref(null)
 const entered = ref(false)
 let io = null
 
+const FAQ_SCHEMA_ATTR = 'data-saasbeds-faq-schema'
+
+const syncFaqSchema = (items) => {
+  if (typeof document === 'undefined') return
+  const existing = document.head.querySelector(`script[${FAQ_SCHEMA_ATTR}]`)
+  if (!items || !items.length) {
+    existing?.remove()
+    return
+  }
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  }
+  const script = existing || document.createElement('script')
+  script.type = 'application/ld+json'
+  script.setAttribute(FAQ_SCHEMA_ATTR, 'true')
+  script.textContent = JSON.stringify(schema)
+  if (!existing) document.head.appendChild(script)
+}
+
+watch(faqItems, (items) => syncFaqSchema(items), { immediate: true })
+
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     entered.value = true
@@ -65,7 +95,10 @@ onMounted(() => {
   io.observe(root.value)
 })
 
-onBeforeUnmount(() => io && io.disconnect())
+onBeforeUnmount(() => {
+  io && io.disconnect()
+  document.head.querySelector(`script[${FAQ_SCHEMA_ATTR}]`)?.remove()
+})
 </script>
 
 <template>

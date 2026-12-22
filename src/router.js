@@ -1,5 +1,6 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
+import { applyRouteSeo } from './seo.js'
 import Home from './pages/Home/Home.vue'
 import PlatformOverview from './pages/Platform/PlatformOverview/PlatformOverview.vue'
 import PropertyManagementSystem from './pages/Platform/PropertyManagementSystem/PropertyManagementSystem.vue'
@@ -64,7 +65,7 @@ import Careers from './pages/Company/Careers/Careers.vue'
 import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
 import Pricing from "./pages/Pricing/Pricing.vue";
 
-export default createRouter({
+const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
@@ -414,3 +415,9 @@ export default createRouter({
     }
   }
 })
+
+router.afterEach((to) => {
+  applyRouteSeo(to)
+})
+
+export default router
