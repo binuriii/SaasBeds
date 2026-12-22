@@ -9,7 +9,8 @@ import FeaturePortal from './FeaturePortal/FeaturePortal.vue'
 import FeatureStatuses from './FeatureStatuses/FeatureStatuses.vue'
 import FeatureCompleted from './FeatureCompleted/FeatureCompleted.vue'
 import FeatureAccess from './FeatureAccess/FeatureAccess.vue'
-
+import TestimonialsSection from '../../../components/InnerPages/TestimonialsSection.vue'
+import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 import { hero, seo, featureRequestsFaq } from './FeatureRequests.js'
 import './shared.css'
 
@@ -36,6 +37,8 @@ onMounted(() => {
     <FeatureStatuses />
     <FeatureCompleted />
     <FeatureAccess />
+    <TestimonialsSection />
+    <AppShowcase />
     <div id="faq">
       <FAQ v-bind="featureRequestsFaq" />
     </div>

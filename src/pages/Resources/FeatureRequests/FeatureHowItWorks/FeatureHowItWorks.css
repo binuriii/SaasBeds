@@ -97,3 +97,14 @@
     border-radius: 32px;
   }
 }
+
+/* Top spacing, same as AppFeatureShowcase */
+.fr-how__head {
+  padding-top: 5vh;
+}
+
+@media (max-width: 900px) {
+  .fr-how__head {
+    padding-top: 0;
+  }
+}
