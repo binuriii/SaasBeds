@@ -1,0 +1,53 @@
+/* Heading and lead sizes come from your global styles */
+.st {
+  --st-radius: clamp(18px,1.7vw,29px);
+  --st-muted: var(--color-text-muted,#666b75);
+  --st-blue: var(--color-blue-dark,#153c94);
+  --st-line: color-mix(in srgb,var(--color-black,#101010) 12%,transparent);
+  display:grid; gap:clamp(28px,3vw,48px); font-family:var(--font-primary,inherit);
+}
+.st *, .st *::before, .st *::after { box-sizing:border-box; }
+.st__story { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:clamp(24px,4vw,64px); align-items:center; }
+.st__photo { position:relative; margin:0; aspect-ratio:4/5; overflow:hidden; border-radius:var(--st-radius); background:linear-gradient(160deg,#c9dce5,#8fb0c0); }
+.st__photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.st__photo figcaption { position:absolute; left:16px; bottom:16px; max-width:calc(100% - 32px); display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; background:rgba(255,255,255,.92); color:#101010; font-size:13px; }
+.st__photo i { flex:none; width:7px; height:7px; border-radius:50%; background:var(--st-blue); }
+.st__thumbs { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.st__thumbs button { width:64px; height:48px; padding:0; border:2px solid transparent; border-radius:10px; overflow:hidden; cursor:pointer; }
+.st__thumbs button[aria-pressed="true"] { border-color:var(--st-blue); }
+.st__thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
+.st__copy { min-width:0; text-align:left; }
+.st__copy h3 { margin:0; text-align:left; text-wrap:balance; }
+.st__copy .lead { max-width:52ch; margin:var(--space-2,16px) 0 0; text-align:left; color:var(--st-muted); }
+.st__quote { max-width:52ch; margin:var(--space-2,16px) 0 0; color:var(--st-muted); font-size:clamp(14px,1.15vw,16px); line-height:1.7; }
+.st__quote p { margin:0; }
+.st__quote cite { display:block; margin-top:6px; font-size:13px; font-style:normal; font-weight:500; }
+.st__facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:var(--space-3,24px) 0 0; padding-top:var(--space-3,24px); border-top:1px solid var(--st-line); }
+.st__facts div { padding:0 18px; border-left:1px solid var(--st-line); }
+.st__facts div:first-child { padding-left:0; border-left:0; }
+.st__facts dt { color:var(--st-muted); font-size:12px; }
+.st__facts dd { margin:5px 0 0; font-size:14px; font-weight:500; line-height:1.4; }
+.st__facts strong { display:block; font-size:clamp(28px,2.8vw,40px); font-weight:500; line-height:1.1; letter-spacing:-.03em; }
+.st__cta { display:inline-flex; gap:10px; margin-top:var(--space-3,24px); padding:14px 26px; border-radius:999px; background:var(--color-black,#101010); color:#fff; font-size:clamp(13px,1vw,15px); font-weight:500; text-decoration:none; transition:background .3s; }
+.st__cta:hover { background:var(--st-blue); }
+.st__cta:focus-visible, .st__thumbs button:focus-visible { outline:2px solid var(--st-blue); outline-offset:3px; }
+@media (max-width:900px) { .st__story { grid-template-columns:minmax(0,1fr); } .st__photo { aspect-ratio:4/3; } }
+@media (max-width:560px) {
+  .st__facts { grid-template-columns:1fr; gap:14px; }
+  .st__facts div { padding:0; border-left:0; }
+}
+
+/* Section heading and arrows */
+.st__head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; text-align:left; }
+.st__head h2 { margin:0; text-align:left; }
+.st__head .lead { max-width:52ch; margin:var(--space-2,16px) 0 0; text-align:left; color:var(--st-muted); }
+.st__arrows { display:flex; gap:10px; margin-left:auto; }
+.st__arrows button { display:grid; place-items:center; width:clamp(46px,4vw,56px); height:clamp(46px,4vw,56px); padding:0; border:1px solid var(--st-line); border-radius:16px; background:#fff; color:#101010; cursor:pointer; transition:background .3s,color .3s; }
+.st__arrows button:last-child { background:#101010; color:#fff; }
+.st__arrows button:hover { background:var(--st-blue); color:#fff; }
+.st__arrows button:focus-visible { outline:2px solid var(--st-blue); outline-offset:3px; }
+.st__arrows svg { width:38%; height:38%; }
+
+/* Heading spacing, same as .pms-value-intro__heading */
+.st__head { padding-top:5vh; }
+@media (max-width:900px) { .st__head { padding-top:0; } }

@@ -47,7 +47,6 @@ import RealEstatePropertyManagement from './pages/Solutions/RealEstatePropertyMa
 
 import Blog from './pages/Resources/Blog/Blog.vue'
 import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
-import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
 import Guides from './pages/Resources/Guides/Guides.vue'
 import Integrations from './pages/Resources/Integrations/Integrations.vue'
 import HelpCentre from './pages/Resources/HelpCentre/HelpCentre.vue'
@@ -293,11 +292,7 @@ export default createRouter({
       name: 'customer-stories',
       component: CustomerStories,
     },
-    {
-      path: '/customers/:hotel',
-      name: 'customer-story-detail',
-      component: CustomerStoryDetails
-    },
+
     {
       path: '/guides/',
       name: 'guides',
