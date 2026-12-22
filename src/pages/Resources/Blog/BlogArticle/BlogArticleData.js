@@ -38,7 +38,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A generic chatbot can only repeat a few stock phrases. The SaaSBeds AI Front Desk Manager is connected to your property management system, so it can check which rooms are free on the guest's dates and quote the current rate. Instead of \"please email reservations\", the guest hears \"Yes, a Deluxe Sea View room is available from 12 to 15 March at LKR 28,500 per night with breakfast\" [example rate]."
+        "text": "A generic chatbot can only repeat a few stock phrases. The SaaSBeds AI Front Desk Manager is connected to your property management system, so it can check which rooms are free on the guest's dates and quote the current rate. Instead of \"please email reservations\", the guest hears \"Yes, a Deluxe Sea View room is available from 12 to 15 March at LKR 28,500 per night with breakfast\" (example rate)."
       },
       {
         "type": "p",
@@ -293,7 +293,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Is an AI receptionist expensive? Usually it costs far less than an extra member of staff. See Pricing for SaaSBeds plans [confirm AI pricing]."
+        "text": "Is an AI receptionist expensive? Compare the price with the cost of covering the same hours with staff. See our Pricing page, or ask us when you book a demo."
       },
       {
         "type": "p",
@@ -877,7 +877,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "The SaaSBeds AI Front Desk Manager works on your website and booking engine. When a guest writes in German, French, Chinese or another language, it understands the question and replies in that same language [confirm supported languages]. It uses the same live information as it does in English:"
+        "text": "The SaaSBeds AI Front Desk Manager works on your website and booking engine. When a guest writes in German, French, Chinese or another language, it understands the question and replies in that same language. It uses the same live information as it does in English:"
       },
       {
         "type": "p",
@@ -925,7 +925,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A multilingual AI receptionist is a quick win, but it works best alongside a website and booking engine that also show key pages in your main guest languages. The SaaSBeds Booking Engine and Free Hotel Website can display content in more than one language [confirm], so guests can read room details and book in a language they trust."
+        "text": "A multilingual AI receptionist is a quick win, but it works best alongside a website and booking engine that also show key pages in your main guest languages. That way, guests can read room details and book in a language they trust."
       },
       {
         "type": "h2",
@@ -965,7 +965,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Which languages does the SaaSBeds AI support? It supports many major languages, including German, French and Chinese [confirm full list]."
+        "text": "Which languages does the SaaSBeds AI support? Ask our team for the current list, and test the languages your guests use most before you switch it on."
       },
       {
         "type": "p",
@@ -1028,7 +1028,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "The pool is not heated, but in December the water is usually warm because of the weather [confirm]. Our Family Suite is free on your dates, sleeps two adults and two children, and includes breakfast. Would you like me to open it in the booking page for you?"
+        "text": "The pool is not heated, but in December the water is usually warm because of the weather. Our Family Suite is free on your dates, sleeps two adults and two children, and includes breakfast. Would you like me to open it in the booking page for you?"
       },
       {
         "type": "h2",
@@ -1068,7 +1068,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Track the number of chats, the share that end in a booking, and the revenue from those bookings. In SaaSBeds, bookings that start in chat can be tagged so you see the real return [confirm tagging]. Review a few conversations each week to spot questions the AI could not answer, then add that information to your system."
+        "text": "Track the number of chats, the share that end in a booking, and the revenue from those bookings. If your system lets you mark bookings that started in chat, use it to see the real return. Review a few conversations each week to spot questions the AI could not answer, then add that information to your system."
       },
       {
         "type": "h2",
@@ -1167,7 +1167,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Before booking, in website chat. When a guest asks about a room, the SaaSBeds AI Front Desk Manager can mention a package that includes breakfast and dinner, or a better room that is only a little more per night. For example: \"For LKR 4,000 more per night [example], the Deluxe room has a balcony facing the sea.\""
+        "text": "Before booking, in website chat. When a guest asks about a room, the SaaSBeds AI Front Desk Manager can mention a package that includes breakfast and dinner, or a better room that is only a little more per night. For example: \"For LKR 4,000 more per night (example), the Deluxe room has a balcony facing the sea.\""
       },
       {
         "type": "p",
@@ -1263,7 +1263,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Which extras sell best? Airport transfers, meal plans, room upgrades and local experiences usually sell well [check your own data]."
+        "text": "Which extras sell best? Airport transfers, meal plans, room upgrades and local experiences usually sell well. Check your own sales to see which work best for you."
       },
       {
         "type": "p",
@@ -1573,7 +1573,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A new receptionist joins a 30-room hotel in Kandy [example]. On her second night shift, a guest asks to move to a quieter room and split the bill with a friend. Instead of calling her supervisor at home, she asks the AI Receptionist how to move the booking and split the folio. She follows the steps, the guest is happy, and the supervisor reviews the change in the morning. By the end of her first month, she rarely needs to ask anyone, and she feels confident on every shift."
+        "text": "A new receptionist joins a 30-room hotel in Kandy (example). On her second night shift, a guest asks to move to a quieter room and split the bill with a friend. Instead of calling her supervisor at home, she asks the AI Receptionist how to move the booking and split the folio. She follows the steps, the guest is happy, and the supervisor reviews the change in the morning. By the end of her first month, she rarely needs to ask anyone, and she feels confident on every shift."
       },
       {
         "type": "h2",
@@ -1716,7 +1716,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Here is the kind of summary a manager might get [example]:"
+        "text": "Here is the kind of summary a manager might get (example):"
       },
       {
         "type": "p",
@@ -2368,7 +2368,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "details are never typed into chat. You can read more on our Security page [confirm hosting and encryption details]."
+        "text": "details are never typed into chat. Ask our team how SaaSBeds stores and protects your data."
       },
       {
         "type": "h2",
@@ -2404,7 +2404,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Sri Lanka's Personal Data Protection Act sets out rules for collecting and using personal data, and many of your guests come from countries with their own strict rules, such as GDPR in Europe. Ask a legal adviser which apply to your property, and make sure your AI provider can support them [legal to confirm]."
+        "text": "Sri Lanka's Personal Data Protection Act sets out rules for collecting and using personal data, and many of your guests come from countries with their own strict rules, such as GDPR in Europe. Ask a legal adviser which apply to your property, and make sure your AI provider can support them."
       },
       {
         "type": "h2",
@@ -2675,7 +2675,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "How long does it take to set up an AI receptionist? If your rooms, rates and policies are already in SaaSBeds, setup can be quick. Writing good FAQs is usually the longest step [confirm typical setup time]."
+        "text": "How long does it take to set up an AI receptionist? If your rooms, rates and policies are already in SaaSBeds, much of the information is already there. Writing good FAQs often takes the most time."
       },
       {
         "type": "p",
@@ -2786,7 +2786,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Imagine a 25-room hotel [example figures]. Before AI, it took 30 direct bookings a month. After three months, it takes 38. If the average booking is worth LKR 60,000 and those 8 bookings would otherwise have come through an OTA at 18% commission, the hotel saves around LKR 86,400 a month in commission alone, before counting extras and staff time. Use your own figures; every property is different."
+        "text": "Imagine a 25-room hotel (example figures). Before AI, it took 30 direct bookings a month. After three months, it takes 38. If the average booking is worth LKR 60,000 and those 8 bookings would otherwise have come through an OTA at 18% commission, the hotel saves around LKR 86,400 a month in commission alone, before counting extras and staff time. Use your own figures; every property is different."
       },
       {
         "type": "h2",
@@ -2905,7 +2905,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Give exact times and say what happens if guests arrive early or want to leave late. \"Check-in is from 2 p.m. If you arrive earlier, you can leave your bags and use the pool. Late check-out until 2 p.m. is LKR 5,000 [example], subject to availability.\""
+        "text": "Give exact times and say what happens if guests arrive early or want to leave late. \"Check-in is from 2 p.m. If you arrive earlier, you can leave your bags and use the pool. Late check-out until 2 p.m. is LKR 5,000 (example), subject to availability.\""
       },
       {
         "type": "h2",
@@ -3216,7 +3216,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Moving to a connected POS mainly means setting up your menu, prices, tables and printers. If you already use SaaSBeds PMS, the guest and room data is already there. Most restaurants train servers in a short session, because the screens follow the way they already work [confirm typical setup time]."
+        "text": "Moving to a connected POS mainly means setting up your menu, prices, tables and printers. If you already use SaaSBeds PMS, the guest and room data is already there. Plan a short training session for servers, and let them practise with test orders before you go live."
       },
       {
         "type": "h2",
@@ -3534,7 +3534,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Keeps working during internet problems, or recovers safely [confirm offline mode]"
+        "text": "Keeps working during internet problems, or recovers safely"
       },
       {
         "type": "h2",
@@ -3844,7 +3844,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Choose to charge to their room or pay online [confirm payment options] Get confirmation that the order was received"
+        "text": "Choose how to pay from the options your hotel offers. Get confirmation that the order was received"
       },
       {
         "type": "h2",
@@ -3860,7 +3860,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Language. Menus can be shown in more than one language [confirm]."
+        "text": "Language. If many of your guests speak another language, offer the menu in that language too."
       },
       {
         "type": "p",
@@ -4019,7 +4019,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "2. Contribution margin. The selling price minus the cost of the ingredients. If a chicken curry sells for LKR 2,400 and its ingredients cost LKR 800, its contribution margin is LKR 1,600 [example figures]."
+        "text": "2. Contribution margin. The selling price minus the cost of the ingredients. If a chicken curry sells for LKR 2,400 and its ingredients cost LKR 800, its contribution margin is LKR 1,600 (example figures)."
       },
       {
         "type": "p",
@@ -4055,7 +4055,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Imagine your mains section has eight dishes [example]. Seafood fried rice sells most but has a low margin because prawns are expensive. Grilled chicken sells well and has a good margin. A lamb shank sells rarely but makes a strong margin. A vegetable lasagne sells rarely and has a low margin."
+        "text": "Imagine your mains section has eight dishes (example). Seafood fried rice sells most but has a low margin because prawns are expensive. Grilled chicken sells well and has a good margin. A lamb shank sells rarely but makes a strong margin. A vegetable lasagne sells rarely and has a low margin."
       },
       {
         "type": "p",
@@ -4162,7 +4162,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Food cost percentage is the cost of the ingredients you used divided by the food revenue you earned in the same period. If you used LKR 1,200,000 of ingredients and earned LKR 4,000,000 from food, your food cost is 30% [example]. The right target depends on your menu and style, but the important thing is to know your number and watch it every month."
+        "text": "Food cost percentage is the cost of the ingredients you used divided by the food revenue you earned in the same period. If you used LKR 1,200,000 of ingredients and earned LKR 4,000,000 from food, your food cost is 30% (example). The right target depends on your menu and style, but the important thing is to know your number and watch it every month."
       },
       {
         "type": "h2",
@@ -4664,7 +4664,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Here is the kind of short note an F&B manager might share each Monday [example figures]:"
+        "text": "Here is the kind of short note an F&B manager might share each Monday (example figures):"
       },
       {
         "type": "p",
@@ -4962,7 +4962,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Rotate night shifts, weekends and public holidays fairly. Respect rest days, maximum working hours and overtime rules under Sri Lankan labour law [confirm with HR adviser]. Record leave requests early and plan around them."
+        "text": "Rotate night shifts, weekends and public holidays fairly. Respect rest days, maximum working hours and overtime rules under Sri Lankan labour law, and check the current rules with your HR adviser. Record leave requests early and plan around them."
       },
       {
         "type": "h2",
@@ -5018,7 +5018,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "SaaSBeds HRM, at hrm.saasbeds.com, brings rosters, attendance, leave and payroll information together [confirm feature list]. Because it sits alongside the PMS and POS, managers can plan staff"
+        "text": "SaaSBeds HRM, at hrm.saasbeds.com, keeps staff records and pay in one place. Because it sits alongside the PMS and POS, managers can plan staff"
       },
       {
         "type": "p",
@@ -5030,7 +5030,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A 40-room resort [example] expects 28 departures and 25 arrivals on Sunday. A room attendant can clean around 12–14 check-out rooms in a shift, depending on room size and standards. The housekeeping manager plans for three attendants on departures, one on stay-overs and public areas, and a supervisor checking rooms. Because arrivals start at 2 p.m., two attendants start early. On a quiet Tuesday with six departures, the roster drops to two attendants, and the saved hours are used for deep cleaning. The roster follows the business, not the habit."
+        "text": "A 40-room resort (example) expects 28 departures and 25 arrivals on Sunday. A room attendant can clean around 12–14 check-out rooms in a shift, depending on room size and standards. The housekeeping manager plans for three attendants on departures, one on stay-overs and public areas, and a supervisor checking rooms. Because arrivals start at 2 p.m., two attendants start early. On a quiet Tuesday with six departures, the roster drops to two attendants, and the saved hours are used for deep cleaning. The roster follows the business, not the habit."
       },
       {
         "type": "h2",
@@ -5137,7 +5137,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Set leave types clearly: annual, casual, sick, maternity, paternity, no-pay and public holiday leave, in line with Sri Lankan law [confirm with HR adviser]."
+        "text": "Set leave types clearly: annual, casual, sick, maternity, paternity, no-pay and public holiday leave. Ask your HR adviser which types and minimums the law requires."
       },
       {
         "type": "p",
@@ -5376,7 +5376,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Record training completed in your HR system. It helps with performance reviews, shows who is qualified for which tasks, and supports compliance with food safety and other rules. SaaSBeds HRM keeps staff records, documents and training together [confirm]."
+        "text": "Record training completed in your HR system. It helps with performance reviews, shows who is qualified for which tasks, and supports compliance with food safety and other rules. SaaSBeds HRM keeps staff records in one place."
       },
       {
         "type": "h2",
@@ -5471,7 +5471,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A clear, consistent and well-recorded process prevents most problems. This article explains how to build one. It is general guidance, not legal advice; check current rules with your HR or legal adviser [legal to confirm]."
+        "text": "A clear, consistent and well-recorded process prevents most problems. This article explains how to build one. It is general guidance, not legal advice; check current rules with your HR or legal adviser."
       },
       {
         "type": "h2",
@@ -5499,7 +5499,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Service charge must be added correctly to guest bills, at the correct rate, on the correct items. Your PMS and POS should apply it automatically, so it is not left to individual staff. In SaaSBeds, taxes and service charge are set up in the system and applied consistently on room and restaurant bills [confirm configuration]."
+        "text": "Service charge must be added correctly to guest bills, at the correct rate, on the correct items. Your PMS and POS should apply it automatically, so it is not left to individual staff. Check a few room and restaurant bills each month to make sure it is correct."
       },
       {
         "type": "h2",
@@ -5523,7 +5523,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Follow the law and any collective agreements that apply [legal to confirm]. Apply it the same way every month."
+        "text": "Follow the law and any collective agreements that apply. Apply it the same way every month."
       },
       {
         "type": "h2",
@@ -5531,7 +5531,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Use attendance and employment records to calculate each person's share, especially if days worked or leave affect it. When attendance, leave and staff records are in one HR system, the calculation is faster and less error-prone. SaaSBeds HRM brings these records together [confirm service charge calculation support]."
+        "text": "Use attendance and employment records to calculate each person's share, especially if days worked or leave affect it. When attendance, leave and staff records are in one HR system, the calculation is faster and less error-prone. SaaSBeds HRM keeps staff records and pay in one place."
       },
       {
         "type": "h2",
@@ -5591,7 +5591,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Many hotels post a short notice for staff each month [example format]:"
+        "text": "Many hotels post a short notice for staff each month (example format):"
       },
       {
         "type": "p",
@@ -5750,7 +5750,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Track how many people leave each year by department, and how long they stayed. In SaaSBeds HRM, staff records make this easy to see [confirm reporting]. Set a goal to reduce it, and review progress every quarter."
+        "text": "Track how many people leave each year by department, and how long they stayed. Good staff records make this easier to work out. Set a goal to reduce it, and review progress every quarter."
       },
       {
         "type": "h2",
@@ -5837,7 +5837,7 @@ export const posts = [
     "blocks": [
       {
         "type": "p",
-        "text": "Online travel agencies like Booking.com, Agoda and Expedia bring hotels a lot of business. They also take a large share of it. Commission on OTA bookings commonly falls somewhere between 15% and 25% of the booking value, depending on the agency, your contract and any visibility programmes you join [check your own contracts]. For many hotels, OTA commission is one of the biggest costs after staff."
+        "text": "Online travel agencies like Booking.com, Agoda and Expedia bring hotels a lot of business. They also take a large share of it. Commission on OTA bookings commonly falls somewhere between 15% and 25% of the booking value, depending on the agency, your contract and any visibility programmes you join. Check your own contracts for the exact rate. For many hotels, OTA commission is one of the biggest costs after staff."
       },
       {
         "type": "p",
@@ -5988,7 +5988,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Let's imagine a 20-room hotel [example figures]:"
+        "text": "Let's imagine a 20-room hotel (example figures):"
       },
       {
         "type": "p",
@@ -6124,7 +6124,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Even after these costs, direct bookings usually work out cheaper than OTA commission for most properties. But knowing the real number helps you decide how much to invest. If direct bookings cost you 6–8% of their value and OTA bookings cost 18% [example figures], every booking you move is worth roughly 10–12% more to you."
+        "text": "Even after these costs, direct bookings usually work out cheaper than OTA commission for most properties. But knowing the real number helps you decide how much to invest. If direct bookings cost you 6–8% of their value and OTA bookings cost 18% (example figures), every booking you move is worth roughly 10–12% more to you."
       },
       {
         "type": "h2",
@@ -6195,7 +6195,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Reply quickly on social media and by phone Offer local payment options and bank transfers [confirm]"
+        "text": "Reply quickly on social media and by phone Offer local payment options and bank transfers"
       },
       {
         "type": "h2",
@@ -6438,7 +6438,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Some OTA contracts have included rate parity clauses that limit how you price on your own website. The rules vary by agency, contract and country, and they change over time [check your contracts and seek advice]. Many hotels use value-adds and member-only rates, which are not public prices, to give direct guests a better deal while staying within their agreements."
+        "text": "Some OTA contracts have included rate parity clauses that limit how you price on your own website. The rules vary by agency, contract and country, and they change over time, so check your contracts and ask for advice if you are unsure. Many hotels use value-adds and member-only rates, which are not public prices, to give direct guests a better deal while staying within their agreements."
       },
       {
         "type": "h2",
@@ -6462,7 +6462,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Keep your promise short and visible: \"Book direct and get our best price, guaranteed. Find it cheaper elsewhere within 24 hours of booking and we'll match it and add a free welcome dinner.\" [example]. Then link to the full terms. Guests should understand the promise in a few seconds, and your team should be able to apply it without confusion. Review the wording once a year, and whenever your distribution contracts change."
+        "text": "Keep your promise short and visible: \"Book direct and get our best price, guaranteed. Find it cheaper elsewhere within 24 hours of booking and we'll match it and add a free welcome dinner.\" (example). Then link to the full terms. Guests should understand the promise in a few seconds, and your team should be able to apply it without confusion. Review the wording once a year, and whenever your distribution contracts change."
       },
       {
         "type": "h2",
@@ -6621,7 +6621,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Before choosing perks, estimate their cost per booking and compare it with the OTA commission you save. For example [example figures]: a direct booking of LKR 75,000 that would otherwise pay 18% commission saves LKR 13,500. Breakfast for two for three nights might cost you LKR 9,000 in food and labour. The guest gets something they value, and you still keep more than you would from an OTA booking."
+        "text": "Before choosing perks, estimate their cost per booking and compare it with the OTA commission you save. For example (example figures): a direct booking of LKR 75,000 that would otherwise pay 18% commission saves LKR 13,500. Breakfast for two for three nights might cost you LKR 9,000 in food and labour. The guest gets something they value, and you still keep more than you would from an OTA booking."
       },
       {
         "type": "p",
@@ -6804,7 +6804,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Three Nights of Ayurveda by the Sea [example]"
+        "text": "Three Nights of Ayurveda by the Sea (example)"
       },
       {
         "type": "p",
@@ -7082,7 +7082,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Ask your booking engine provider whether they connect to Google free booking links. For SaaSBeds, see the Free Hotel Website and Booking Engine pages [confirm Google connection status]."
+        "text": "Ask your booking engine provider whether they connect to Google free booking links. If you use SaaSBeds, ask our team what is available for your property."
       },
       {
         "type": "h2",
@@ -7488,7 +7488,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Use tracking links (UTM tags) on every social link so your analytics show which posts and ads bring visitors and bookings. Ask guests at check-in how they heard about you. In SaaSBeds, record the booking source so your reports show social media as a channel [confirm source tagging]."
+        "text": "Use tracking links (UTM tags) on every social link so your analytics show which posts and ads bring visitors and bookings. Ask guests at check-in how they heard about you. Record the answers in the same way each time, so you can count how many bookings social media brings."
       },
       {
         "type": "h2",
@@ -7528,7 +7528,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Here is what a balanced week might look like for a beach hotel [example]:"
+        "text": "Here is what a balanced week might look like for a beach hotel (example):"
       },
       {
         "type": "p",
@@ -7667,7 +7667,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "SaaSBeds Guest Engagement helps you send messages to the right guests at the right time [confirm features]."
+        "text": "SaaSBeds Guest Engagement gives you guest profiles, booking history and repeat-guest reports to help you choose who to contact."
       },
       {
         "type": "h2",
@@ -7691,7 +7691,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Track the share of bookings from returning guests and how many of those booked direct. In SaaSBeds, guest profiles show stay history, so you can see who has returned and how often [confirm reporting]."
+        "text": "Track the share of bookings from returning guests and how many of those booked direct. In SaaSBeds, guest profiles show stay history, so you can see who has returned and how often."
       },
       {
         "type": "h2",
@@ -7707,7 +7707,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A couple from the UK book their first stay through an OTA [example]. At check-in, the receptionist asks for their email and whether they would like occasional offers; they say yes. The team notes they love the sea-view room and the morning hoppers. Two days after check-out, they receive a personal thank-you with a review link. A month later, they get a returning-guest offer for direct bookings: breakfast included and a free airport transfer. Eleven months after their first stay, a short"
+        "text": "A couple from the UK book their first stay through an OTA (example). At check-in, the receptionist asks for their email and whether they would like occasional offers; they say yes. The team notes they love the sea-view room and the morning hoppers. Two days after check-out, they receive a personal thank-you with a review link. A month later, they get a returning-guest offer for direct bookings: breakfast included and a free airport transfer. Eleven months after their first stay, a short"
       },
       {
         "type": "p",
@@ -7774,7 +7774,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "OTA contracts usually limit what you can do with guest data from their bookings, and some prohibit actively marketing to guests using contact details the OTA provided [check your contracts]. The safest approach is to build your own relationship during the stay and ask for the guest's direct contact details and permission at check-in. Everything below follows that principle."
+        "text": "OTA contracts usually limit what you can do with guest data from their bookings, and some prohibit actively marketing to guests using contact details the OTA provided, so check your contracts. The safest approach is to build your own relationship during the stay and ask for the guest's direct contact details and permission at check-in. Everything below follows that principle."
       },
       {
         "type": "h2",
@@ -7866,7 +7866,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Staff often feel awkward asking for contact details. A simple, natural script helps [example]:"
+        "text": "Staff often feel awkward asking for contact details. A simple, natural script helps (example):"
       },
       {
         "type": "p",
@@ -7937,7 +7937,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "For example [example figures], if a typical stay brings LKR 40,000 profit after costs and commission, and a loyal guest returns four times over several years, that guest is worth around LKR 160,000, not LKR 40,000."
+        "text": "For example (example figures), if a typical stay brings LKR 40,000 profit after costs and commission, and a loyal guest returns four times over several years, that guest is worth around LKR 160,000, not LKR 40,000."
       },
       {
         "type": "h2",
@@ -8005,7 +8005,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "The SaaSBeds AI Receptionist can answer some of these in plain English [confirm]."
+        "text": "Start with the one or two numbers you can already find in your reports."
       },
       {
         "type": "h2",
@@ -8029,7 +8029,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Compare two guests over five years [example figures]:"
+        "text": "Compare two guests over five years (example figures):"
       },
       {
         "type": "p",
@@ -8152,7 +8152,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Example: \"As a returning guest, enjoy a free room upgrade and breakfast when you book your next stay on our website. Use code WELCOMEBACK [example].\""
+        "text": "Example: \"As a returning guest, enjoy a free room upgrade and breakfast when you book your next stay on our website. Use code WELCOMEBACK (example).\""
       },
       {
         "type": "p",
@@ -8224,7 +8224,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "SaaSBeds Guest Engagement can send post-stay messages automatically based on check-out dates [confirm automation features]. Review the templates every season, and make sure messages do not go to guests who had a serious complaint until it is resolved."
+        "text": "If your system can send post-stay messages automatically, set them to go out based on check-out dates. Review the templates every season, and make sure messages do not go to guests who had a serious complaint until it is resolved."
       },
       {
         "type": "h2",
@@ -8423,7 +8423,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A boutique hotel in Ella [example] offers returning guests breakfast included on direct bookings, plus a free upgrade on their third stay. The owner sends a personal email on the anniversary of each guest's stay. Over time, returning guests make up a growing share of bookings, most of them direct."
+        "text": "A boutique hotel in Ella (example) offers returning guests breakfast included on direct bookings, plus a free upgrade on their third stay. The owner sends a personal email on the anniversary of each guest's stay. Over time, returning guests make up a growing share of bookings, most of them direct."
       },
       {
         "type": "h2",
@@ -8594,7 +8594,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Some OTA contracts have included rate parity clauses about how you price on your own channels. The rules depend on the agency, your contract and local regulations, and they have changed in many countries [check your contracts]. Either way, it is in your interest to make sure your website is never the most expensive place to book."
+        "text": "Some OTA contracts have included rate parity clauses about how you price on your own channels. The rules depend on the agency, your contract and local regulations, and they have changed in many countries, so check your contracts. Either way, it is in your interest to make sure your website is never the most expensive place to book."
       },
       {
         "type": "h2",
@@ -8769,7 +8769,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A simple table makes patterns visible [example]:"
+        "text": "A simple table makes patterns visible (example):"
       },
       {
         "type": "p",
@@ -8888,7 +8888,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Ask your booking engine provider which metasearch sites it connects to [confirm SaaSBeds connections]."
+        "text": "Ask your booking engine provider which metasearch sites it connects to."
       },
       {
         "type": "h2",
@@ -9015,7 +9015,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Commission or cost per acquisition (CPA). You pay only when a guest completes a booking, usually as a percentage of the booking value. Some platforms also charge commission on stays that are completed rather than booked [check each platform's terms]."
+        "text": "Commission or cost per acquisition (CPA). You pay only when a guest completes a booking, usually as a percentage of the booking value. Some platforms also charge commission on stays that are completed rather than booked, so check each platform's terms."
       },
       {
         "type": "h2",
@@ -9115,7 +9115,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Imagine [example figures] that 100 clicks cost LKR 300 each (LKR 30,000 in total) and produce 4 bookings worth LKR 75,000 each. CPC cost per booking is LKR 7,500, or 10% of booking value. With a 15% commission model, the same 4 bookings would cost LKR 45,000. Here, CPC is cheaper. But if only 2 bookings came from 100 clicks, CPC would cost 20% per booking, and commission would win. Your conversion rate decides."
+        "text": "Imagine (example figures) that 100 clicks cost LKR 300 each (LKR 30,000 in total) and produce 4 bookings worth LKR 75,000 each. CPC cost per booking is LKR 7,500, or 10% of booking value. With a 15% commission model, the same 4 bookings would cost LKR 45,000. Here, CPC is cheaper. But if only 2 bookings came from 100 clicks, CPC would cost 20% per booking, and commission would win. Your conversion rate decides."
       },
       {
         "type": "h2",
@@ -9139,7 +9139,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Metasearch can be technical. A digital marketing partner or your booking engine provider can help set up campaigns and reporting. SaaSBeds Hotel Digital Marketing services can advise on whether metasearch suits your property [confirm service scope]."
+        "text": "Metasearch can be technical. A digital marketing partner or your booking engine provider can help set up campaigns and reporting. You can also ask the SaaSBeds Hotel Digital Marketing team whether it suits your property."
       },
       {
         "type": "h2",
@@ -9274,7 +9274,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "2. Answer common questions on your site. An FAQ page and detailed room pages help both guests and AI. The SaaSBeds Free Hotel Website includes room pages and FAQs [confirm]."
+        "text": "2. Answer common questions on your site. An FAQ page and detailed room pages help both guests and AI. The SaaSBeds Free Hotel Website includes FAQs and a built-in booking engine."
       },
       {
         "type": "p",
@@ -9481,7 +9481,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "This area is changing quickly. Keep an eye on announcements from Google, major AI companies and your technology partners. Ask your booking engine provider how they plan to support AI agents [confirm SaaSBeds roadmap]."
+        "text": "This area is changing quickly. Keep an eye on announcements from Google, major AI companies and your technology partners. Ask your booking engine provider how they plan to support AI agents."
       },
       {
         "type": "h2",
@@ -9735,7 +9735,7 @@ export const posts = [
     "blocks": [
       {
         "type": "p",
-        "text": "Hotel marketers often say that direct guests are worth more than OTA guests: they stay longer, spend more on property, cancel less and come back more often. Industry studies have reported results along these lines [cite sources if used]. But every hotel is different. The best way to know is to look at your own numbers."
+        "text": "Hotel marketers often say that direct guests are worth more than OTA guests: they stay longer, spend more on property, cancel less and come back more often. That may be true for your property, but every hotel is different. The best way to know is to look at your own numbers."
       },
       {
         "type": "p",
@@ -9783,7 +9783,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "SaaSBeds Reports & Analytics shows revenue and bookings by source. Because the Restaurant POS posts room charges to the guest's folio, on-property spend is linked to the reservation and its source, so you can compare it by channel. The AI Receptionist can answer questions like \"What was average restaurant spend per stay for direct bookings last quarter?\" [confirm]."
+        "text": "SaaSBeds Reports & Analytics shows revenue and bookings by source. Because the Restaurant POS posts room charges to the guest's folio, on-property spend is linked to the reservation and its source, so you can compare it by channel. A useful question to start with is: what was the average restaurant spend per stay for direct bookings last quarter?"
       },
       {
         "type": "h2",
@@ -9942,7 +9942,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "3. They are often allowed where public discounts are not. Because member rates are not openly published to everyone, many hotels use them to offer a better direct price while respecting their distribution agreements [check your contracts and local rules]."
+        "text": "3. They are often allowed where public discounts are not. Because member rates are not openly published to everyone, many hotels use them to offer a better direct price while respecting their distribution agreements. Check your contracts and local rules first."
       },
       {
         "type": "p",
@@ -9978,11 +9978,11 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Create the rate in your booking engine. In SaaSBeds Rates, Packages & Offers, set up a member rate linked to your main rate plan [confirm member-rate feature]."
+        "text": "Create the rate in your booking engine. Link it to your main rate plan if your system allows it, so both prices change together."
       },
       {
         "type": "p",
-        "text": "Make sign-up easy. Ask for only name and email. Explain clearly what members get. Show it prominently in the booking engine and on your website: \"Members save 10% [example]. Join free.\""
+        "text": "Make sign-up easy. Ask for only name and email. Explain clearly what members get. Show it prominently in the booking engine and on your website: \"Members save 10% (example). Join free.\""
       },
       {
         "type": "p",
@@ -10046,7 +10046,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Keep the message short and clear on the booking page [example]:"
+        "text": "Keep the message short and clear on the booking page (example):"
       },
       {
         "type": "p",
@@ -10249,7 +10249,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A 30-room hotel in Unawatuna [example] sees that two weeks in June are below 40% occupancy. On a Thursday morning, it launches a 48-hour flash sale: stay three nights, pay for two, with breakfast, for stays in those two weeks, limited to 25 room-nights. It emails 2,000 past guests and members who have agreed to hear from it, posts on Instagram and Facebook, sends a text message to domestic contacts and puts a banner on its website."
+        "text": "A 30-room hotel in Unawatuna (example) sees that two weeks in June are below 40% occupancy. On a Thursday morning, it launches a 48-hour flash sale: stay three nights, pay for two, with breakfast, for stays in those two weeks, limited to 25 room-nights. It emails 2,000 past guests and members who have agreed to hear from it, posts on Instagram and Facebook, sends a text message to domestic contacts and puts a banner on its website."
       },
       {
         "type": "p",
@@ -10344,7 +10344,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "You can only email guests who gave you their email address and, depending on local rules, agreed to receive messages [check the data protection rules for your markets]. Many booking engines capture the email early in the process and include a consent checkbox. Be transparent about how you use it."
+        "text": "You can only email guests who gave you their email address and, depending on local rules, agreed to receive messages. Check the data protection rules for your markets. Many booking engines capture the email early in the process and include a consent checkbox. Be transparent about how you use it."
       },
       {
         "type": "h2",
@@ -10396,7 +10396,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Hi David, you were looking at our Garden Villa for 4–7 February. Good news: it's still available at LKR 32,000 per night with breakfast [example]. Book directly with us and enjoy a free airport transfer for stays of three nights or more. Any questions? Just reply, or chat with us on our website. [Complete my booking]"
+        "text": "Hi David, you were looking at our Garden Villa for 4–7 February. Good news: it's still available at LKR 32,000 per night with breakfast (example). Book directly with us and enjoy a free airport transfer for stays of three nights or more. Any questions? Just reply, or chat with us on our website. [Complete my booking]"
       },
       {
         "type": "h2",
@@ -10428,7 +10428,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Ask your booking engine provider whether abandoned booking emails are built in or can be connected to an email tool [confirm SaaSBeds support]. You will need email capture early in the booking, a consent option, templates and timing rules."
+        "text": "Ask your booking engine provider whether abandoned booking emails are built in or can be connected to an email tool. You will need email capture early in the booking, a consent option, templates and timing rules."
       },
       {
         "type": "h2",
@@ -10527,7 +10527,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "You must tell visitors about this in your cookie notice and privacy policy, and follow consent rules in your markets [check local rules]."
+        "text": "You must tell visitors about this in your cookie notice and privacy policy, and follow the consent rules in your markets."
       },
       {
         "type": "h2",
@@ -10615,7 +10615,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Retargeting works best alongside abandoned booking emails, a fast booking engine and an AI receptionist that answers questions when visitors return. SaaSBeds Hotel Digital Marketing services can help set up and manage campaigns [confirm service scope]."
+        "text": "Retargeting works best alongside abandoned booking emails, a fast booking engine and an AI receptionist that answers questions when visitors return. You can ask the SaaSBeds Hotel Digital Marketing team about help with campaigns."
       },
       {
         "type": "h2",
@@ -10623,7 +10623,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A boutique hotel in Ella [example] creates three audiences: people who reached the booking engine in the last 14 days but did not book, people who viewed a room page in the last 30 days, and past guests from more than a year ago. It shows the first group an ad with the room they viewed and \"Book direct for free breakfast\". The second group sees short videos of the view, the train and the breakfast terrace. Past guests see a returning-guest offer."
+        "text": "A boutique hotel in Ella (example) creates three audiences: people who reached the booking engine in the last 14 days but did not book, people who viewed a room page in the last 30 days, and past guests from more than a year ago. It shows the first group an ad with the room they viewed and \"Book direct for free breakfast\". The second group sees short videos of the view, the train and the breakfast terrace. Past guests see a returning-guest offer."
       },
       {
         "type": "p",
@@ -10718,7 +10718,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Imagine two bookings of LKR 100,000 each [example]. One comes from an OTA with 18% commission; the other from your website with a 3% payment fee and a small share of marketing cost. The first nets about LKR 82,000; the second perhaps LKR 95,000. On a RevPAR report they look identical. On a net revenue report, one is clearly worth more."
+        "text": "Imagine two bookings of LKR 100,000 each (example). One comes from an OTA with 18% commission; the other from your website with a 3% payment fee and a small share of marketing cost. The first nets about LKR 82,000; the second perhaps LKR 95,000. On a RevPAR report they look identical. On a net revenue report, one is clearly worth more."
       },
       {
         "type": "p",
@@ -10806,7 +10806,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Here is how a simple monthly table might look for a 25-room hotel [example figures]:"
+        "text": "Here is how a simple monthly table might look for a 25-room hotel (example figures):"
       },
       {
         "type": "p",
@@ -10893,7 +10893,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "\"The European long-stayers.\" Couples aged 50+ from Germany and the Netherlands, staying 10–14 nights between December and March. Book 3–6 months ahead, mainly through OTAs. Value quiet, half board, Ayurveda and local tours. Often return. [Example persona]"
+        "text": "\"The European long-stayers.\" Couples aged 50+ from Germany and the Netherlands, staying 10–14 nights between December and March. Book 3–6 months ahead, mainly through OTAs. Value quiet, half board, Ayurveda and local tours. Often return. (example persona)"
       },
       {
         "type": "p",
@@ -11009,7 +11009,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "\"Colombo weekenders\" [example]: domestic couples and families, booking one to two weeks before long weekends, often by phone or Facebook. Value good food, a pool and easy parking."
+        "text": "\"Colombo weekenders\" (example): domestic couples and families, booking one to two weeks before long weekends, often by phone or Facebook. Value good food, a pool and easy parking."
       },
       {
         "type": "p",
@@ -11017,11 +11017,11 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "\"Indian short-breakers\" [example]: couples and friends from India on four- to six-night trips, booking a few weeks ahead, often through OTAs. Value vegetarian options, transfers and a central location. Respond to clear inclusions and airport pick-up offers."
+        "text": "\"Indian short-breakers\" (example): couples and friends from India on four- to six-night trips, booking a few weeks ahead, often through OTAs. Value vegetarian options, transfers and a central location. Respond to clear inclusions and airport pick-up offers."
       },
       {
         "type": "p",
-        "text": "\"Remote workers\" [example]: solo travellers aged 25–45, staying two to six weeks in low season. Value fast Wi-Fi, a desk, laundry and a community feel. Respond to weekly rates and honest information about connectivity."
+        "text": "\"Remote workers\" (example): solo travellers aged 25–45, staying two to six weeks in low season. Value fast Wi-Fi, a desk, laundry and a community feel. Respond to weekly rates and honest information about connectivity."
       },
       {
         "type": "h2",
@@ -11108,7 +11108,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Hotel prices in Sri Lanka can involve a service charge and government taxes, and the rules and rates change from time to time [confirm current rates with your accountant]. Whatever applies to your property, guests should understand it before they book."
+        "text": "Hotel prices in Sri Lanka can involve a service charge and government taxes, and the rules and rates change from time to time. Ask your accountant for the current rates. Whatever applies to your property, guests should understand it before they book."
       },
       {
         "type": "h2",
@@ -11148,7 +11148,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "In SaaSBeds, taxes and service charges are configured in the system and applied consistently to bookings, folios and restaurant bills [confirm configuration]. That means the booking engine, confirmation and final bill all use the same rules, reducing errors and disputes."
+        "text": "Set up taxes and service charges in one system where you can, so the booking engine, confirmation and final bill all use the same rules. This reduces errors and disputes."
       },
       {
         "type": "h2",
@@ -11180,7 +11180,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A clear booking summary might look like this [example figures, check current rates]:"
+        "text": "A clear booking summary might look like this (example figures, check current rates):"
       },
       {
         "type": "p",
@@ -11391,7 +11391,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A 20-room hotel on the south coast [example] finds two quiet weeks in late May. Its data shows that domestic families and returning international couples have stayed in previous Mays. It creates two offers: a family half-board package for the Vesak long weekend, promoted on Facebook and by text message to domestic past guests, and a \"monsoon retreat\" with a spa treatment and dinner, emailed to returning international guests who agreed to receive offers."
+        "text": "A 20-room hotel on the south coast (example) finds two quiet weeks in late May. Its data shows that domestic families and returning international couples have stayed in previous Mays. It creates two offers: a family half-board package for the Vesak long weekend, promoted on Facebook and by text message to domestic past guests, and a \"monsoon retreat\" with a spa treatment and dinner, emailed to returning international guests who agreed to receive offers."
       },
       {
         "type": "p",
@@ -11518,7 +11518,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Connect your booking engine to Google free booking links so your website's price appears next to the OTAs in Google's price panel. This is one of the most important steps for direct bookings [confirm SaaSBeds connection]. Keep your website price competitive."
+        "text": "Connect your booking engine to Google free booking links so your website's price appears next to the OTAs in Google's price panel. Ask your booking engine provider whether this connection is available. Keep your website price competitive."
       },
       {
         "type": "h2",
@@ -11785,7 +11785,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A west-coast beach hotel might plan its quiet months like this [example]:"
+        "text": "A west-coast beach hotel might plan its quiet months like this (example):"
       },
       {
         "type": "p",
@@ -11924,7 +11924,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "Guests increasingly recognise these tricks, and regulators in several markets have acted against misleading booking pressure [check rules in your key markets]."
+        "text": "Guests increasingly recognise these tricks, and regulators in several markets have acted against misleading booking pressure. Check the rules in your key markets."
       },
       {
         "type": "h2",
@@ -12243,7 +12243,7 @@ export const posts = [
       },
       {
         "type": "p",
-        "text": "A plan works when every task has an owner. In a small hotel, the split might look like this [example]:"
+        "text": "A plan works when every task has an owner. In a small hotel, the split might look like this (example):"
       },
       {
         "type": "p",
