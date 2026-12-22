@@ -49,7 +49,7 @@ import Blog from './pages/Resources/Blog/Blog.vue'
 import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
 import Guides from './pages/Resources/Guides/Guides.vue'
 import Integrations from './pages/Resources/Integrations/Integrations.vue'
-import HelpCentre from './pages/Resources/HelpCentre/HelpCentre.vue'
+import HelpCenter from './pages/Resources/HelpCenter/HelpCenter.vue'
 import FAQ from "./pages/Resources/FAQ/FAQ.vue";
 import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
 import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
@@ -303,10 +303,11 @@ export default createRouter({
       name: 'integrations',
       component: Integrations,
     },
+
     {
       path: '/help',
       name: 'help-centre',
-      component: HelpCentre,
+      component: HelpCenter,
     },
 
     {

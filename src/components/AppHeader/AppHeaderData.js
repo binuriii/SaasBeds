@@ -262,7 +262,7 @@ export const resources = {
     {
       label: "Support",
       items: [
-        page("Help Centre", "/help/"),
+        page("Help Center", "/help/"),
         page("FAQs", "/faq/"),
         page("Product Updates", "/product-updates/"),
         page("Feature Requests", "/feature-requests/"),
