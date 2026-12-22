@@ -1,10 +1,12 @@
 <script setup>
-import { image, todayLabel, arrivals, sides, heading, login, moreLink } from './AppFeatureShowcase.js'
+import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
+import { image, todayLabel, arrivals, sides, heading, login, moreLink, downloadText, stores } from './AppFeatureShowcase.js'
 import './AppFeatureShowcase.css'
 </script>
 
 <template>
-  <section class="ad ad-why">
+  <CurvedSection tone="white">
+  <div class="ad ad-why">
     <h2>{{ heading.title }}</h2>
     <p class="lead ad-why__lead">{{ heading.text }}</p>
 
@@ -57,6 +59,34 @@ import './AppFeatureShowcase.css'
       <p>{{ login.text }}</p>
     </div>
 
-    <a class="ad-why__more" :href="moreLink.href">{{ moreLink.label }}</a>
-  </section>
+    <p class="ad-why__download">{{ downloadText }}</p>
+
+    <div class="ad-why__actions">
+      <a class="ad-why__more" :href="moreLink.href">{{ moreLink.label }}</a>
+
+      <component
+        :is="store.href ? 'a' : 'span'"
+        v-for="store in stores"
+        :key="store.id"
+        class="ad-why__badge"
+        :href="store.href || undefined"
+        :target="store.href ? '_blank' : undefined"
+        :rel="store.href ? 'noopener' : undefined"
+      >
+        <svg v-if="store.id === 'ios'" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="22" rx="5.5" fill="#1d8cf8" />
+          <path d="M8 15.8 13.2 6.8M10.8 6.8 16 15.8M5 15.8h8.5M16.5 15.8H19M6.3 18.6l.7-1.2M17.7 18.6l-.7-1.2"
+            fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#00c4ff" d="M3.6 2.3c-.4.2-.6.6-.6 1.1v17.2c0 .5.2.9.6 1.1L13.2 12z" />
+          <path fill="#00e676" d="M3.6 2.3 13.2 12l3.3-3.3L5 2.2c-.5-.3-1-.2-1.4.1z" />
+          <path fill="#ffca28" d="M16.5 8.7 13.2 12l3.3 3.3 3.9-2.2c.9-.5.9-1.7 0-2.2z" />
+          <path fill="#ff3d47" d="M13.2 12 3.6 21.7c.4.3.9.4 1.4.1l11.5-6.5z" />
+        </svg>
+        <span><small>{{ store.small }}</small><strong>{{ store.name }}</strong></span>
+      </component>
+    </div>
+  </div>
+  </CurvedSection>
 </template>

@@ -1,14 +1,18 @@
-/* Section spacing. The h2 keeps your global font size. */
+/* Spacing matches the showcase section. CurvedSection handles the rest. */
 .ad-why {
-  width: min(100% - 40px, 1200px);
-  margin-inline: auto;
-  padding-block: 5vh;
+  padding-top: 5vh;
+}
+
+@media (max-width: 900px) {
+  .ad-why {
+    padding-top: 0;
+  }
 }
 
 .ad-why h2 {
   max-width: 20ch;
-  margin: 0 auto;
-  text-align: center;
+  margin: 0;
+  text-align: left;
   text-wrap: balance;
 }
 
@@ -184,8 +188,8 @@
 /* ---------- text, login card and button ---------- */
 
 .ad-why .ad-why__lead {
-  margin: 12px auto clamp(24px, 4vw, 56px);
-  text-align: center;
+  margin: 12px 0 clamp(24px, 4vw, 56px);
+  text-align: left;
 }
 
 .ad-why__cards strong,
@@ -228,10 +232,10 @@
 }
 
 .ad-why__more {
-  display: block;
-  width: fit-content;
-  margin: 24px auto 0;
-  padding: 14px 28px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
   border-radius: 100px;
   background: #010101;
   color: #fff;
@@ -240,6 +244,40 @@
   text-decoration: none;
   text-transform: uppercase;
 }
+
+/* ---------- download row ---------- */
+
+.ad-why .ad-why__download {
+  max-width: 48ch;
+  margin: 32px auto 0;
+  color: #000;
+  text-align: center;
+  font-size: clamp(16px, 1.3vw, 19px);
+}
+
+.ad-why__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ad-why__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 22px 8px 16px;
+  border-radius: 14px;
+  background: #010101;
+  color: #fff;
+  line-height: 1.15;
+}
+
+.ad-why__badge svg { width: 30px; height: 30px; }
+.ad-why__badge small { display: block; font-size: 11px; opacity: 0.8; }
+.ad-why__badge strong { display: block; font-size: 19px; font-weight: 600; }
 
 /* ---------- mobile ---------- */
 

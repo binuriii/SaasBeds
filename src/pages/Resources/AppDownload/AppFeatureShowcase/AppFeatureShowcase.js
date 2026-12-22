@@ -44,3 +44,12 @@ export const moreLink = {
   label: 'See all mobile app features',
   href: `${import.meta.env.BASE_URL}features/hotel-management-app/`
 }
+
+export const downloadText =
+  'Run the day from your phone: arrivals, room status, bookings and reports, wherever you are.'
+
+/* Add the store links once confirmed. Without a link, a badge is not clickable. */
+export const stores = [
+  { id: 'ios', small: 'Download on the', name: 'App Store', href: '' },
+  { id: 'android', small: 'Get it on', name: 'Google Play', href: '' }
+]
