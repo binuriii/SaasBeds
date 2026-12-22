@@ -244,7 +244,7 @@ const router = createRouter({
       component: SwitchHotelSoftware
     },
     {
-      path: '/solutions/onboarding',
+      path: '/onboarding',
       name: 'onboarding',
       component: Onboarding
     },
@@ -326,8 +326,7 @@ const router = createRouter({
     },
 
     {
-      path: '/about',
-      alias: '/about-us',
+      path: '/about-us',
       name: 'about',
       component: AboutUs
     },
@@ -340,14 +339,13 @@ const router = createRouter({
     },
 
     {
-      path: '/contact',
-      alias: '/contact-us',
+      path: '/contact-us',
       name: 'contact',
       component: ContactUs
     },
 
     {
-      path: '/press',
+      path: '/news',
       name: 'press',
       component: NewsPress
     },
@@ -360,7 +358,7 @@ const router = createRouter({
     },
 
     {
-      path: '/demo',
+      path: '/book-a-demo',
       name: 'demo',
       component: BookDemo
     },
@@ -380,6 +378,13 @@ const router = createRouter({
       name: "pricing",
       component: Pricing,
     },
+
+    // Old addresses. The server should also send a 301 for each of these.
+    { path: '/about', redirect: '/about-us/' },
+    { path: '/contact', redirect: '/contact-us/' },
+    { path: '/press', redirect: '/news/' },
+    { path: '/demo', redirect: '/book-a-demo/' },
+    { path: '/solutions/onboarding', redirect: '/onboarding/' },
 
     {
       path: '/:pathMatch(.*)*',

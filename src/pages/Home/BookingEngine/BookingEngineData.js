@@ -112,7 +112,7 @@ export const dayView = {
   title: 'Your whole day at a glance',
   text: 'See every arrival, departure, room and balance on one screen, and watch revenue, occupancy, ADR and RevPAR in LKR and USD as they happen.',
   buttons: [
-    { label: 'Book a demo', href: '/demo/' },
+    { label: 'Book a demo', href: '/book-a-demo/' },
     { label: 'See Pricing', href: '/pricing/' }
   ]
 }
