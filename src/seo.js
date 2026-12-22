@@ -1,3 +1,5 @@
+import { nextTick } from 'vue'
+
 const SITE_URL = 'https://saasbeds.com'
 
 const DEFAULT_SEO = {
@@ -115,7 +117,19 @@ const upsertCanonical = (url) => {
   link.setAttribute('href', url)
 }
 
+// Many page components set document.title themselves when they mount, and put the
+// old title back when they unmount. Applying again after the update keeps the agreed one.
+let latest = 0
 export function applyRouteSeo(to) {
+  const call = ++latest
+  writeSeo(to)
+  if (!seoByPath.has(normalizePath(to.path))) return
+  nextTick(() => {
+    if (call === latest) writeSeo(to)
+  })
+}
+
+function writeSeo(to) {
   const normalized = normalizePath(to.path)
   const meta = seoByPath.get(normalized) || DEFAULT_SEO
   const title = meta.title || DEFAULT_SEO.title
