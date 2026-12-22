@@ -1,235 +1,127 @@
 
-export const faqSeo = {
-  title: "SaaSBeds FAQs: Pricing, Setup, Features & Support",
+import { watchEffect, onBeforeUnmount } from 'vue'
+
+export const seo = {
+  title: 'SaaSBeds FAQs: Pricing, Setup, Features & Support',
   description:
-    "Answers to common questions about SaaSBeds hotel software: pricing, setup time, features, OTAs, data and support.",
-};
+    'Answers to common questions about SaaSBeds hotel software: pricing, setup time, features, OTAs, data and support.'
+}
+
+export const hero = {
+  firstLine: 'Frequently',
+  secondLine: 'asked questions',
+  rotatingLines: [
+    'asked questions',
+    'about SaaSBeds',
+    'about hotel software'
+  ],
+  description:
+    'Find answers about SaaSBeds pricing, setup, features, integrations, security and support.'
+}
 
 export const faqGroups = [
-  "General",
-  "Pricing & billing",
-  "Setup & switching",
-  "Features",
-  "Integrations",
-  "Security & data",
-  "Support",
-];
-
-export const faqContent = {
-  faq: {
-    title: "Frequently asked questions",
-    description:
-      "Quick answers about SaaSBeds pricing, setup, features and support.",
-
+  {
+    id: 'general',
+    title: 'General',
     items: [
-      {
-        id: "what-is-saasbeds",
-        group: "General",
-        question: "What is SaaSBeds?",
-        answer:
-          "SaaSBeds is a cloud hotel management platform with a Property Management System (PMS), channel manager, booking engine, POS, HRM and AI agents, built in Sri Lanka.",
-      },
-      {
-        id: "mobile",
-        group: "General",
-        question: "Does SaaSBeds work on mobile?",
-        answer:
-          "Yes. You can access SaaSBeds through a mobile browser and the mobile app.",
-      },
-      {
-        id: "install",
-        group: "General",
-        question: "Do I need to install anything?",
-        answer:
-          "No. SaaSBeds runs in your web browser, so you can access the platform without installing desktop software.",
-      },
-      {
-        id: "currencies",
-        group: "General",
-        question: "Which currencies are supported?",
-        answer: "SaaSBeds supports LKR and USD.",
-      },
-
-      {
-        id: "pricing",
-        group: "Pricing & billing",
-        question: "How much does SaaSBeds cost?",
-        answer:
-          "Pricing depends on the number of rooms and the package you choose. Visit our Pricing page for more information.",
-        link: {
-          label: "View Pricing",
-          href: "/pricing/",
-        },
-      },
-      {
-        id: "trial",
-        group: "Pricing & billing",
-        question: "Is there a free trial?",
-        answer:
-          "Free-trial availability needs to be confirmed with the SaaSBeds team. Contact us for the latest information.",
-        link: {
-          label: "Contact us",
-          href: "/contact/",
-        },
-      },
-      {
-        id: "cancel",
-        group: "Pricing & billing",
-        question: "Can I cancel anytime?",
-        answer:
-          "Cancellation terms depend on your agreement. Contact the SaaSBeds team to confirm the terms that apply to your package.",
-        link: {
-          label: "Contact us",
-          href: "/contact/",
-        },
-      },
-
-      {
-        id: "setup-time",
-        group: "Setup & switching",
-        question: "How long does setup take?",
-        answer:
-          "The typical setup timeline should be confirmed with the SaaSBeds team based on your property and setup requirements.",
-        link: {
-          label: "Book a demo",
-          href: "/book-a-demo/",
-        },
-      },
-      {
-        id: "switch-pms",
-        group: "Setup & switching",
-        question: "Can I switch from my current PMS?",
-        answer:
-          "Yes. We help move your rooms, rates and future bookings from your current property management system.",
-        link: {
-          label: "Explore the Property Management System",
-          href: "/features/hotel-property-management-system/",
-        },
-      },
-      {
-        id: "getting-started",
-        group: "Setup & switching",
-        question: "How can I get started with SaaSBeds?",
-        answer:
-          "Book a demo with our team to explore SaaSBeds and discuss the setup requirements for your property.",
-        link: {
-          label: "Book a demo",
-          href: "/book-a-demo/",
-        },
-      },
-
-      {
-        id: "features",
-        group: "Features",
-        question: "What features are included in SaaSBeds?",
-        answer:
-          "SaaSBeds brings hotel operations together with a PMS, channel manager, booking engine, POS, HRM and AI agents. Available features depend on your selected package.",
-        link: {
-          label: "Explore all features",
-          href: "/features/",
-        },
-      },
-      {
-        id: "pms",
-        group: "Features",
-        question: "What can I manage with the Property Management System?",
-        answer:
-          "The Property Management System helps manage your property's day-to-day hotel operations.",
-        link: {
-          label: "Property Management System",
-          href: "/features/hotel-property-management-system/",
-        },
-      },
-      {
-        id: "channel-manager",
-        group: "Features",
-        question: "How does the channel manager help my property?",
-        answer:
-          "The channel manager helps you manage room rates and availability across connected booking channels.",
-        link: {
-          label: "Hotel Channel Manager",
-          href: "/features/hotel-channel-manager/",
-        },
-      },
-      {
-        id: "booking-engine",
-        group: "Features",
-        question: "Can guests book directly through my website?",
-        answer:
-          "SaaSBeds includes a booking engine that supports direct bookings through your website.",
-        link: {
-          label: "Hotel Booking Engine",
-          href: "/features/hotel-booking-engine/",
-        },
-      },
-
-      {
-        id: "ota",
-        group: "Integrations",
-        question: "Can SaaSBeds connect to OTAs?",
-        answer:
-          "Yes. SaaSBeds provides a channel manager for managing rates and availability across connected online travel agency channels.",
-        link: {
-          label: "Explore the Channel Manager",
-          href: "/features/hotel-channel-manager/",
-        },
-      },
-      {
-        id: "integrations",
-        group: "Integrations",
-        question: "Where can I find information about integrations?",
-        answer:
-          "Visit the Integrations page to explore available connections and integration information.",
-        link: {
-          label: "View integrations",
-          href: "/integrations/",
-        },
-      },
-
-      {
-        id: "data-safe",
-        group: "Security & data",
-        question: "Is my data safe?",
-        answer:
-          "SaaSBeds stores data in the cloud and uses role-based access to help control who can access information. Visit the Security page for more details.",
-        link: {
-          label: "Security",
-          href: "/security/",
-        },
-      },
-      {
-        id: "user-access",
-        group: "Security & data",
-        question: "Can I manage access for different team members?",
-        answer:
-          "Yes. SaaSBeds uses role-based access to help manage which platform information team members can access.",
-      },
-
-      {
-        id: "support-contact",
-        group: "Support",
-        question: "How do I contact SaaSBeds support?",
-        answer:
-          "Call 0112 000 562 or use the contact form on the Contact page. The support team is based in Colombo.",
-        link: {
-          label: "Contact us",
-          href: "/contact/",
-        },
-      },
-      {
-        id: "support-hours",
-        group: "Support",
-        question: "What are SaaSBeds support hours?",
-        answer:
-          "Please contact the SaaSBeds team to confirm the current support hours.",
-        link: {
-          label: "Contact support",
-          href: "/contact/",
-        },
-      },
-    ],
+      ['What is SaaSBeds?', 'SaaSBeds is a cloud hotel management platform with PMS, channel manager, booking engine, POS, HRM and AI agents, built in Sri Lanka.'],
+      ['Does SaaSBeds work on mobile?', 'Yes. SaaSBeds works through your mobile browser and the mobile app.'],
+      ['Do I need to install anything?', 'No. SaaSBeds runs in your browser, so you can access the platform online.']
+    ]
   },
-};
+  {
+    id: 'pricing',
+    title: 'Pricing & Billing',
+    items: [
+      ['How much does SaaSBeds cost?', 'Pricing depends on the number of rooms and the package you choose. Contact our team for pricing details.'],
+      ['Is there a free trial?', 'Free trial availability is pending confirmation. Contact our team for available options.'],
+      ['Which currencies are supported?', 'SaaSBeds supports LKR and USD.'],
+      ['Can I cancel anytime?', 'Cancellation terms depend on your package and agreement. Contact our team for confirmation.']
+    ]
+  },
+  {
+    id: 'setup',
+    title: 'Setup & Switching',
+    items: [
+      ['How long does setup take?', 'Setup time depends on your property size and requirements. The typical setup timeframe is pending confirmation.'],
+      ['Can I switch from my current PMS?', 'Yes. Our team helps transfer your room details, rates and future bookings from your existing system.']
+    ]
+  },
+  {
+    id: 'features',
+    title: 'Features',
+    items: [
+      ['What features does SaaSBeds offer?', 'SaaSBeds includes PMS, housekeeping, channel management, booking engine, restaurant POS, HRM, reporting and AI agents.'],
+      ['Can I manage room rates and availability?', 'Yes. Manage room rates and availability through the Rate Manager and connected booking channels.'],
+      ['Can guests book directly through my website?', 'Yes. The booking engine allows guests to check availability and make direct reservations through your website.']
+    ]
+  },
+  {
+    id: 'integrations',
+    title: 'Integrations',
+    items: [
+      ['Can SaaSBeds connect with OTAs?', 'Yes. The channel manager connects your property with supported online travel agencies to manage rates and availability.'],
+      ['Can I manage multiple booking channels?', 'Yes. Manage your connected booking channels from one central platform.']
+    ]
+  },
+  {
+    id: 'security',
+    title: 'Security & Data',
+    items: [
+      ['Is my data safe?', 'Yes. SaaSBeds stores data in the cloud and supports role-based access to help manage access to your property information.']
+    ]
+  },
+  {
+    id: 'support',
+    title: 'Support',
+    items: [
+      ['How do I contact SaaSBeds support?', 'Call our support team on 0112 000 562 or visit our Help Centre for guides and assistance.'],
+      ['Is training available for new staff?', 'Yes. Staff can use Help Centre guides and onboarding sessions to learn how to use SaaSBeds.']
+    ]
+  }
+]
 
-export const getFaqContent = (pageKey = "faq") =>
-  faqContent[pageKey] || faqContent.faq;
+export const faq = {
+  title: 'Frequently Asked Questions',
+  description: 'Everything you need to know about SaaSBeds hotel software, pricing, setup and support.',
+  items: faqGroups.flatMap((group, groupIndex) =>
+    group.items.map(([question, answer], index) => ({
+      id: `faq-${groupIndex + 1}-${index + 1}`,
+      question,
+      answer
+    }))
+  )
+}
+
+export function useGuidesSeo(getSeo) {
+  const oldTitle = document.title
+  let meta = document.querySelector('meta[name="description"]')
+  const created = !meta
+
+  if (!meta) {
+    meta = document.createElement('meta')
+    meta.name = 'description'
+    document.head.appendChild(meta)
+  }
+
+  const oldDescription = meta.getAttribute('content')
+
+  const stop = watchEffect(() => {
+    const data = getSeo()
+    document.title = data.title
+    meta.setAttribute('content', data.description)
+  })
+
+  onBeforeUnmount(() => {
+    stop()
+    document.title = oldTitle
+
+    if (created) {
+      meta.remove()
+    } else if (oldDescription === null) {
+      meta.removeAttribute('content')
+    } else {
+      meta.setAttribute('content', oldDescription)
+    }
+  })
+}
