@@ -250,7 +250,6 @@ export const resources = {
       items: [
         page("Blog", "/blog/"),
         page("Guides & eBooks", "/guides/"),
-        page("Glossary", "/glossary/"),
       ],
     },
     {
