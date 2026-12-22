@@ -1,5 +1,4 @@
-// Photos: src/assets/Company/Stories/  e.g. GrandKandyan1.jpg, GrandKandyan2.jpg, CocoBay1.webp
-const local = import.meta.glob('../../../../assets/Company/Stories/*.{png,jpg,jpeg,webp,avif}',
+const local = import.meta.glob('../../../../assets/Resources/CustomerStories/*.{png,jpg,jpeg,webp,avif}',
   { eager: true, query: '?url', import: 'default' })
 
 // All photos whose file name starts with the given name, in order

@@ -6,7 +6,7 @@ import { intro, stories, demo } from './Stories.js'
 import './Stories.css'
 
 const chosen = reactive({}) // selected photo per story
-const active = ref(0)
+const active = ref(2)
 const move = step => { active.value = (active.value + step + stories.length) % stories.length }
 </script>
 

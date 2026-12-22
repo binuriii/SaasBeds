@@ -42,7 +42,7 @@
 .st__head h2 { margin:0; text-align:left; }
 .st__head .lead { max-width:52ch; margin:var(--space-2,16px) 0 0; text-align:left; color:var(--st-muted); }
 .st__arrows { display:flex; gap:10px; margin-left:auto; }
-.st__arrows button { display:grid; place-items:center; width:clamp(46px,4vw,56px); height:clamp(46px,4vw,56px); padding:0; border:1px solid var(--st-line); border-radius:16px; background:#fff; color:#101010; cursor:pointer; transition:background .3s,color .3s; }
+.st__arrows button { display:grid; place-items:center; width:clamp(46px,4vw,56px); height:clamp(46px,4vw,56px); padding:0; border:1px solid var(--st-line); border-radius:999px; background:#fff; color:#101010; cursor:pointer; transition:background .3s,color .3s; }
 .st__arrows button:last-child { background:#101010; color:#fff; }
 .st__arrows button:hover { background:var(--st-blue); color:#fff; }
 .st__arrows button:focus-visible { outline:2px solid var(--st-blue); outline-offset:3px; }
