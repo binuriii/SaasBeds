@@ -340,6 +340,7 @@ export default createRouter({
 
     {
       path: '/contact',
+      alias: '/contact-us',
       name: 'contact',
       component: ContactUs
     },
