@@ -13,8 +13,8 @@ export const blogImages = {
   'Direct bookings': resourceImage2,
   'Repeat bookings': resourceImage2,
   'Restaurant POS': resourceImage,
-  HR: resourceImage,
-  Industry: resourceImage2
+  'HR': resourceImage,
+  'Industry': resourceImage2
 }
 
 export const categoryHeadings = {
