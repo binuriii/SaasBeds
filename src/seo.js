@@ -1,4 +1,5 @@
 import { nextTick } from 'vue'
+import { posts, articlePath } from './pages/Resources/Blog/BlogArticle/BlogArticleData.js'
 
 const SITE_URL = 'https://saasbeds.com'
 
@@ -90,6 +91,10 @@ for (const mod of Object.values(pageModules)) {
   if (address && mod.seo.title) {
     seoByPath.set(normalizePath(address), mod.seo)
   }
+}
+
+for (const post of posts) {
+  seoByPath.set(normalizePath(articlePath(post)), { title: `${post.title} | SaaSBeds`, description: post.description })
 }
 
 for (const [path, [title, description]] of Object.entries(AGREED_SEO)) {
