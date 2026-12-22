@@ -10,8 +10,8 @@
 .pu-bento__meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
 .pu-bento__pill, .pu-bento__chip { border-radius:999px; padding:6px 13px; font-size:13px; line-height:1.2; }
 .pu-bento__pill { background:#e6fa4b; color:#1a2610; font-weight:600; }
-.pu-bento__pill--improved { background:#94d1e5; color:#173e50; }
-.pu-bento__pill--fixed { background:#d5e8e4; color:#21463d; }
+.pu-bento__pill--improved { background:#D3F4FF; color:#173e50; }
+.pu-bento__pill--fixed { background:#F7E1F6; color:#21463d; }
 .pu-bento__chip { background:#151918; color:#fff; }
 .pu-bento__card h3 { margin:22px 0 0; font-size:clamp(26px,3vw,40px); font-weight:500; line-height:1.15; letter-spacing:-.045em; text-align:left; }
 .pu-bento__card p { margin:10px 0 24px; max-width:40ch; color:var(--muted); font-size:clamp(14px,1.15vw,16px); line-height:1.48; text-align:left; }
@@ -26,3 +26,6 @@
 .pu-bento--animated [data-reveal].is-visible { opacity:1; transform:none; }
 @media(max-width:700px) { .pu-bento__card { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { .pu-bento * { transition:none!important; } }
+/* Top spacing, same as the FAQ heading */
+.pu-bento__head { padding-top: 5vh; }
+@media (max-width: 900px) { .pu-bento__head { padding-top: 0; } }
