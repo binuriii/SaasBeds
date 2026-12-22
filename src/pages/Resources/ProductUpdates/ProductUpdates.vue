@@ -3,6 +3,8 @@ import { onMounted } from 'vue'
 import InnerHero from '../../../components/InnerPages/InnerHero.vue'
 import FAQ from '../../../components/FAQ/FAQ.vue'
 import ProductUpdatesList from './ProductUpdatesList/ProductUpdatesList.vue'
+import TestimonialsSection from '../../../components/InnerPages/TestimonialsSection.vue'
+import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
 import { seo, hero, updatesFaq } from './ProductUpdates.js'
 
 onMounted(() => {
@@ -20,6 +22,8 @@ onMounted(() => {
   <div class="all-features">
     <InnerHero v-bind="hero" />
     <ProductUpdatesList />
+    <TestimonialsSection />
+    <AppShowcase />
     <FAQ v-bind="updatesFaq" />
   </div>
 </template>
