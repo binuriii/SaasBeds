@@ -1,12 +1,9 @@
-/* ==================================================
-   LAYOUT
-================================================== */
-
 .ad-store__grid {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
+  padding-top: 5vh; /* same top spacing as the FAQ heading */
 }
 
 .ad-store__intro {
@@ -52,7 +49,7 @@
 }
 
 a.ad-badge:hover {
-  background: var(--ad-blue);
+  background: #262626;
   transform: translateY(-2px);
 }
 
@@ -61,8 +58,8 @@ a.ad-badge:hover {
 }
 
 .ad-badge svg {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
 }
 
@@ -113,6 +110,7 @@ a.ad-badge:hover {
 .ad-store__points strong,
 .ad-store__points span:not(.ad-store__dot) {
   display: block;
+  color: #000;
 }
 
 .ad-store__points strong {
@@ -123,7 +121,6 @@ a.ad-badge:hover {
 
 .ad-store__points span:not(.ad-store__dot) {
   margin-top: 2px;
-  color: var(--color-text-muted);
   font-size: clamp(14px, 1.05vw, 16px);
 }
 
@@ -553,7 +550,6 @@ a.ad-badge:hover {
   height: var(--h);
   border-radius: 0.3em;
   background: linear-gradient(180deg, #acfbb1, #eff171);
-  transform-origin: bottom;
 }
 
 .ad-ui__chart em {
@@ -585,30 +581,25 @@ a.ad-badge:hover {
    MOTION (runs only while the section is on screen)
 ================================================== */
 
-.ad-store--armed .ad-store__intro > *,
-.ad-store--armed .ad-store__points li {
-  opacity: 0;
+.ad-store--visible .ad-phone {
+  animation: ad-float 6s ease-in-out calc(1.2s + var(--i) * 0.5s) infinite;
 }
 
-.ad-store--visible .ad-store__intro > * {
-  animation: ad-fade-up 0.8s var(--ease) both;
+.ad-store--visible .ad-store__phone--rooms .ad-phone { animation-duration: 7s; }
+
+.ad-store--visible .ad-room.is-changed {
+  animation: ad-pop 0.6s var(--ease);
 }
 
-.ad-store--visible .ad-store__intro > :nth-child(2) { animation-delay: 80ms; }
-.ad-store--visible .ad-store__intro > :nth-child(3) { animation-delay: 160ms; }
-
-.ad-store--visible .ad-store__points {
-  animation: none;
-  opacity: 1;
+@keyframes ad-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
-.ad-store--visible .ad-store__points li {
-  animation: ad-fade-up 0.7s var(--ease) both;
+@keyframes ad-pop {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.1); }
 }
-
-.ad-store--visible .ad-store__points li:nth-child(1) { animation-delay: 300ms; }
-.ad-store--visible .ad-store__points li:nth-child(2) { animation-delay: 400ms; }
-.ad-store--visible .ad-store__points li:nth-child(3) { animation-delay: 500ms; }
 
 .ad-store--armed .ad-store__phone {
   opacity: 0;
@@ -618,18 +609,8 @@ a.ad-badge:hover {
   animation: ad-phone-in 1s var(--ease) calc(150ms + var(--i) * 140ms) both;
 }
 
-.ad-store--visible .ad-phone {
-  animation: ad-float 6s ease-in-out calc(1.2s + var(--i) * 0.5s) infinite;
-}
-
-.ad-store--visible .ad-store__phone--rooms .ad-phone { animation-duration: 7s; }
-
 .ad-store--visible .ad-ui__list .ad-guest {
   animation: ad-row-in 0.5s var(--ease) calc(var(--r) * 90ms) both;
-}
-
-.ad-store--visible .ad-room.is-changed {
-  animation: ad-pop 0.6s var(--ease);
 }
 
 .ad-store--visible .ad-ui__chart i {
@@ -641,30 +622,14 @@ a.ad-badge:hover {
   animation: ad-swap 0.5s var(--ease);
 }
 
-@keyframes ad-fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-
 @keyframes ad-phone-in {
   from { opacity: 0; transform: translateY(48px); }
   to { opacity: 1; transform: none; }
 }
 
-@keyframes ad-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
 @keyframes ad-row-in {
   from { opacity: 0; transform: translateX(14px); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes ad-pop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.1); }
-  100% { transform: scale(1); }
 }
 
 @keyframes ad-grow {
@@ -692,6 +657,12 @@ a.ad-badge:hover {
 
   .ad-store__stage {
     --pw: clamp(150px, 24vw, 210px);
+  }
+}
+
+@media (max-width: 900px) {
+  .ad-store__grid {
+    padding-top: 0;
   }
 }
 

@@ -1,0 +1,260 @@
+/* Section spacing. The h2 keeps your global font size. */
+.ad-why {
+  width: min(100% - 40px, 1200px);
+  margin-inline: auto;
+  padding-block: 5vh;
+}
+
+.ad-why h2 {
+  max-width: 20ch;
+  margin: 0 auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ad-why__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 22vw, 280px) minmax(0, 1fr);
+  grid-template-areas: "left phone right";
+  align-items: center;
+}
+
+.ad-why__cards {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* left cards sit higher and tuck behind the phone, right cards sit lower */
+.ad-why__cards--left { grid-area: left; margin: 0 -8px 90px 0; }
+.ad-why__cards--right { grid-area: right; margin: 90px 0 0 -8px; }
+
+.ad-why__cards li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  color: #000;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.3;
+}
+
+.ad-why__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ad-why__icon svg { width: 24px; height: 24px; }
+
+.ad-why__phone {
+  grid-area: phone;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- phone ---------- */
+
+.ad-why-phone {
+  position: relative;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  container-type: inline-size;
+  border: 7px solid #010101;
+  border-radius: 38px;
+  background: #f6f8fb;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.35);
+}
+
+.ad-why-phone::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  z-index: 1;
+  width: 28%;
+  height: 11px;
+  border-radius: 100px;
+  background: #010101;
+  transform: translateX(-50%);
+}
+
+.ad-why-phone__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ad-why-ui {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.7em 0.9em 0;
+  font-size: 5cqw;
+  line-height: 1.25;
+  color: #161a1f;
+}
+
+.ad-why .ad-why-ui p,
+.ad-why .ad-why-ui h4 {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.ad-why-ui__status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9em;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.ad-why-ui__battery {
+  width: 1.8em;
+  height: 0.8em;
+  border-radius: 0.3em;
+  background: #161a1f;
+}
+
+.ad-why .ad-why-ui__eyebrow {
+  font-size: 0.66em;
+  opacity: 0.6;
+}
+
+.ad-why .ad-why-ui__title {
+  font-size: 1.35em;
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+
+.ad-why-guest {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5em;
+  padding: 0.7em;
+  border-radius: 0.9em;
+  background: #fff;
+}
+
+.ad-why-guest__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-why-guest__info strong { font-size: 0.78em; }
+.ad-why-guest__info small { font-size: 0.64em; opacity: 0.6; }
+.ad-why-guest__side { font-size: 0.64em; }
+
+.ad-why-ui__cta {
+  margin-top: 0.9em;
+  padding: 0.65em;
+  border-radius: 100px;
+  background: #010101;
+  color: #fff;
+  font-size: 0.7em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ad-why-ui__nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: auto -0.9em 0;
+  padding: 0.8em 0.4em 1.4em;
+  background: #fff;
+  font-size: 0.55em;
+  text-align: center;
+}
+
+.ad-why-ui__nav .is-on { font-weight: 700; }
+
+/* ---------- text, login card and button ---------- */
+
+.ad-why .ad-why__lead {
+  margin: 12px auto clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+
+.ad-why__cards strong,
+.ad-why__cards small {
+  display: block;
+}
+
+.ad-why__cards strong {
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 600;
+}
+
+.ad-why__cards small {
+  margin-top: 4px;
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+
+.ad-why__login {
+  max-width: 720px;
+  margin: 32px auto 0;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: #f4f6f8;
+  color: #000;
+  text-align: center;
+}
+
+.ad-why .ad-why__login h3 {
+  margin: 0;
+  color: #000;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 600;
+}
+
+.ad-why .ad-why__login p {
+  max-width: none;
+  margin: 6px 0 0;
+  color: #000;
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+
+.ad-why__more {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 14px 28px;
+  border-radius: 100px;
+  background: #010101;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 900px) {
+  .ad-why__stage {
+    grid-template-columns: 1fr;
+    grid-template-areas: "phone" "left" "right";
+    gap: 10px;
+  }
+
+  .ad-why__phone {
+    width: min(240px, 100%);
+    margin: 0 auto 16px;
+  }
+
+  .ad-why__cards--left,
+  .ad-why__cards--right { margin: 0; }
+}
