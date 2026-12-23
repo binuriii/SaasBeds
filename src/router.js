@@ -49,6 +49,7 @@ import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsit
 import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
 
 import Blog from './pages/Resources/Blog/Blog.vue'
+import BlogArticle from './pages/Resources/Blog/BlogArticle/BlogArticle.vue'
 import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
 import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
 import Glossary from './pages/Resources/Glossary/Glossary.vue'
@@ -290,6 +291,11 @@ const router = createRouter({
       path: '/blog/',
       name: 'blog',
       component: Blog,
+    },
+    {
+      path: '/blog/:slug',
+      name: 'blog-article',
+      component: BlogArticle,
     },
         {
       path: '/customers/',
