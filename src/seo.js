@@ -78,6 +78,9 @@ const AGREED_SEO = {
   '/partners': ['Hotel Software Reseller & Partner Programme | SaaSBeds', 'Join the SaaSBeds hotel software reseller programme and offer a complete hotel platform to your own clients. See how it works and get in touch today.'],
   '/careers': ['Careers at SaaSBeds', 'Explore careers at SaaSBeds and help build software that hotels rely on every day. See open roles in engineering, sales and support, and apply today.'],
   '/news': ['News & Press | SaaSBeds', 'Read SaaSBeds news and press, including company announcements and product milestones. Find the latest stories and contact our team for media requests.'],
+
+  '/privacy-policy': ['Privacy Policy | SaaSBeds', 'Read the SaaSBeds privacy policy to see what personal information we collect, why we use it, who we share it with and how to ask for a change or copy.'],
+  '/cookie-policy': ['Cookie Policy | SaaSBeds', 'Read the SaaSBeds cookie policy to see which cookies this website uses, what each one does, how long it lasts and how to accept or reject analytics.'],
 }
 
 // Pages not on the agreed list keep the `export const seo` from their own module.
