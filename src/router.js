@@ -64,6 +64,8 @@ import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 import Careers from './pages/Company/Careers/Careers.vue'
 import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
 import Pricing from "./pages/Pricing/Pricing.vue";
+import PrivacyPolicy from './pages/Legal/PrivacyPolicy.vue'
+import CookiePolicy from './pages/Legal/CookiePolicy.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -378,6 +380,9 @@ const router = createRouter({
       name: "pricing",
       component: Pricing,
     },
+
+    { path: '/privacy-policy', name: 'privacy-policy', component: PrivacyPolicy },
+    { path: '/cookie-policy', name: 'cookie-policy', component: CookiePolicy },
 
     // Old addresses. The server should also send a 301 for each of these.
     { path: '/about', redirect: '/about-us/' },
