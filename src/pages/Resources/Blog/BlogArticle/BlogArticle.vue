@@ -40,6 +40,7 @@ const product = computed(() => {
               <p class="ba-lead">{{ post.description }}</p>
               <p class="ba-meta">
                 <RouterLink :to="{ path: '/blog/', query: { category: post.category }, hash: '#blog-library' }">{{ post.category }}</RouterLink>
+                <span>By {{ post.author || 'SaaSBeds Team' }}</span>
                 <span>{{ post.readingTime }} min read</span>
               </p>
             </div>
@@ -57,7 +58,6 @@ const product = computed(() => {
         </nav>
 
         <article class="ba-body">
-          <p v-if="!post.date" class="ba-draft">Editorial preview. Review source claims and examples before publishing.</p>
           <template v-for="(b, i) in blocks" :key="i">
             <h2 v-if="b.type === 'h2'" :id="b.id">{{ b.text }}</h2>
             <ol v-else-if="b.type === 'ol'"><li v-for="(t, n) in b.items" :key="n">{{ t }}</li></ol>
