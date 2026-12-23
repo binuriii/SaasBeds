@@ -23,8 +23,7 @@ function loadAnalytics() {
   if (loaded) return
   loaded = true
   window.dataLayer = window.dataLayer || []
-  function gtag() { window.dataLayer.push(arguments) }
-  gtag('js', new Date())
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtm.js?id=${TAG_ID}`
