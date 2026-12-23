@@ -19,6 +19,7 @@ import './AppFooter.css'
 
 const year = new Date().getFullYear()
 const logoFailed = ref(false)
+const openCookieSettings = () => window.dispatchEvent(new Event('open-cookie-settings'))
 
 // Respect a Vite deployment under a subfolder without changing external/tel links.
 const base = import.meta.env.BASE_URL ?? '/'
@@ -151,6 +152,7 @@ function resolveHref(href = '/') {
             <a v-for="item in legalLinks" :key="item.href" :href="resolveHref(item.href)">
               {{ item.label }}
             </a>
+            <a href="#cookie-settings" role="button" @click.prevent="openCookieSettings" @keydown.space.prevent="openCookieSettings">Cookie Settings</a>
           </nav>
         </div>
       </div>
