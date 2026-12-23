@@ -250,7 +250,6 @@ export const resources = {
       items: [
         page("Blog", "/blog/"),
         page("Guides & eBooks", "/guides/"),
-        page("Glossary", "/glossary/"),
       ],
     },
     {
@@ -263,10 +262,10 @@ export const resources = {
     {
       label: "Support",
       items: [
-        page("Help Centre", "https://help.saasbeds.com"),
+        page("Help Center", "/help/"),
         page("FAQs", "/faq/"),
         page("Product Updates", "/product-updates/"),
-        page("Feature Requests", "https://requests.saasbeds.com"),
+        page("Feature Requests", "/feature-requests/"),
         page("App Download", "/app/"),
       ],
     },

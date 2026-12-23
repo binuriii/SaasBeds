@@ -1,18 +1,30 @@
 <script setup>
+import { onMounted } from 'vue'
 import InnerHero from '../../../components/InnerPages/InnerHero.vue'
 import FAQ from '../../../components/FAQ/FAQ.vue'
-import CustomerLogos from './CustomerLogos/CustomerLogos.vue'
-import CustomerStoryCards from './CustomerStoryCards/CustomerStoryCards.vue'
-import { hero, seo, customerFaq, preview } from './CustomerStories.js'
-import { useCustomerSeo } from './useCustomerPage.js'
-import './CustomerStories.css'
-useCustomerSeo(() => ({...seo, robots:preview?'noindex, nofollow':'index, follow', faq:customerFaq.items}))
+
+import { seo, hero, customerFaq } from './CustomerStories.js'
+import AppShowcase from '../../../components/AppShowcase/AppShowcase.vue'
+import Stories from './Stories/Stories.vue'
+
+onMounted(() => {
+  document.title = seo.title
+
+  let metaDescription = document.querySelector('meta[name="description"]')
+  if (!metaDescription) {
+    metaDescription = document.createElement('meta')
+    metaDescription.setAttribute('name', 'description')
+    document.head.appendChild(metaDescription)
+  }
+  metaDescription.setAttribute('content', seo.description)
+})
 </script>
+
 <template>
-  <div class="all-features cst-page">
+  <div class="about-us-page">
     <InnerHero v-bind="hero" />
-    <CustomerStoryCards />
-    <CustomerLogos />
-    <FAQ id="customer-faq" v-bind="customerFaq" />
+    <Stories/>
+    <AppShowcase />
+    <FAQ v-bind="customerFaq" />
   </div>
 </template>

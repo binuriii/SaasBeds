@@ -45,6 +45,7 @@ onBeforeUnmount(() => observer?.disconnect())
               </li>
             </ul>
           </div>
+          <p class="blf__footnote">{{ valueIntro.footnote }}</p>
         </div>
 
         <RouterLink :to="articlePath(portrait)" class="blf__portrait blf-reveal" :aria-label="portrait.title">

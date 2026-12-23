@@ -8,7 +8,7 @@ export const hero = {
   firstLine: 'Ideas and how-tos', secondLine: 'for hoteliers',
   rotatingLines: ['for hoteliers', 'for hotel teams', 'for growing properties'],
   description: seo.description,
-  primaryText: 'Explore articles', primaryHref: '#blog-library'
+  primaryText: 'Book a demo', primaryHref: '#blog-library'
 }
 export const blogFaq = {title: 'Frequently asked questions', description: 'Practical answers to common hotel management questions.', items: [
   {question:'How do I increase hotel bookings?',answer:'Improve your website and booking engine, sell on the right OTAs, and give past guests reasons to book direct. See the direct bookings articles.'},

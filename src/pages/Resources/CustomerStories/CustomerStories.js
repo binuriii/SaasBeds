@@ -9,10 +9,7 @@ export const hero = {
   primaryText: 'Explore customer stories', primaryHref: '#customer-stories',
   secondaryText: 'Book a demo', secondaryHref: 'https://saasbeds.com/book-a-demo/'
 }
-export const demoHref = 'https://saasbeds.com/book-a-demo/'
-export const contactHref = 'tel:+94112000562'
-// Local development shows drafts. Set VITE_CUSTOMER_STORIES_PREVIEW=true only on a private staging build.
-export const preview = import.meta.env.DEV || import.meta.env.VITE_CUSTOMER_STORIES_PREVIEW === 'true'
+
 export const customerFaq = {
   title: 'Frequently Asked Questions',
   description: 'Find out more about SaaSBeds customer stories.',

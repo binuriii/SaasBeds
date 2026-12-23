@@ -1,0 +1,107 @@
+.fr-statuses__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--fr-gap);
+  padding: var(--fr-gap);
+  background: var(--fr-frame);
+  border-radius: calc(var(--fr-radius) + 10px);
+}
+
+.fr-statuses__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: clamp(170px, 16vw, 220px);
+  grid-column: span 3;
+}
+
+.fr-statuses__card:nth-child(n + 5) {
+  grid-column: span 4;
+}
+
+.fr-statuses__card .fr-status {
+  padding: 7px 14px;
+  font-size: clamp(13px, 1.05vw, 15px);
+}
+
+.fr-statuses__card p {
+  max-width: 32ch;
+  margin: auto 0 0;
+  color: var(--color-text-muted);
+  font-size: clamp(14px, 1.1vw, 16px);
+}
+
+/* Idea page card */
+
+.fr-statuses__idea {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: var(--fr-gap);
+  background: #010101;
+  color: var(--color-white);
+}
+
+.fr-statuses__idea h3 {
+  margin: 0;
+  max-width: 16ch;
+}
+
+.fr-statuses__idea p {
+  max-width: 38ch;
+  margin: var(--space-1) 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(14px, 1.15vw, 17px);
+}
+
+.fr-statuses__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fr-statuses__items li {
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  background: #444444;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.3;
+}
+
+@media (max-width: 1100px) {
+  .fr-statuses__card,
+  .fr-statuses__card:nth-child(n + 5) {
+    grid-column: span 6;
+  }
+
+  .fr-statuses__card:nth-child(7) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 800px) {
+  .fr-statuses__idea {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .fr-statuses__grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    border-radius: 32px;
+  }
+
+  .fr-statuses__card,
+  .fr-statuses__card:nth-child(n + 5),
+  .fr-statuses__card:nth-child(7) {
+    grid-column: 1;
+    min-height: 150px;
+  }
+}

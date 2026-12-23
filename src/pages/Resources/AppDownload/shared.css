@@ -1,0 +1,87 @@
+/* App download: shared tokens and helpers.
+   Section padding, container, h2, .lead and .btn come from the global CSS. */
+
+.ad {
+  --ad-gap: clamp(12px, 1.6vw, 24px);
+  --ad-radius: clamp(24px, 3vw, 42px);
+  --ad-pad: clamp(20px, 2.5vw, 36px);
+  --ad-blue: var(--color-blue-dark, #153c94);
+  --ad-frame: #e9edf1;
+
+  width: 100%;
+  min-width: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-primary);
+}
+
+.ad *,
+.ad *::before,
+.ad *::after {
+  box-sizing: border-box;
+}
+
+.ad__head {
+  margin-bottom: clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+
+.ad__head > * {
+  margin-inline: auto;
+}
+
+.ad__head h2 {
+  margin: 0 auto var(--space-2);
+}
+
+.ad__head .lead {
+  max-width: 52ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ad-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--ad-pad);
+  background: var(--color-white);
+  border-radius: var(--ad-radius);
+}
+
+.ad--animated [data-ad-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms var(--ease), transform 900ms var(--ease);
+}
+
+.ad--animated [data-ad-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--delay, 0ms);
+}
+
+.ad--animated [data-ad-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.ad a:focus-visible,
+.ad button:focus-visible {
+  outline: 2px solid var(--ad-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad *,
+  .ad *::before,
+  .ad *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ad--animated [data-ad-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,221 @@
+.fr-access__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.fr-access__intro {
+  margin-bottom: var(--space-3);
+}
+
+.fr-access__intro h2 {
+  max-width: 16ch;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.fr-access__intro .lead {
+  max-width: 46ch;
+  margin: var(--space-2) 0 0;
+}
+
+.fr-access__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fr-access__item {
+  padding: 16px 0;
+  border-top: 1px solid var(--fr-line);
+}
+
+.fr-access__item:last-child {
+  border-bottom: 1px solid var(--fr-line);
+}
+
+.fr-access__item h3 {
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fr-access__item p {
+  max-width: 52ch;
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+
+.fr-access__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--space-3);
+}
+
+/* Console mock */
+
+.fr-access__visual {
+  padding: var(--fr-gap);
+  background: var(--fr-frame);
+  border-radius: calc(var(--fr-radius) + 10px);
+}
+
+.fr-console {
+  overflow: hidden;
+  background: var(--color-white);
+  border-radius: var(--fr-radius);
+}
+
+.fr-console__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: #010101;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+}
+
+.fr-console__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.fr-console__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #444444;
+}
+
+.fr-console__body {
+  position: relative;
+  min-height: clamp(300px, 28vw, 380px);
+  padding: clamp(18px, 2.2vw, 30px);
+}
+
+.fr-console__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fr-console__module {
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.fr-console__help {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--fr-blue);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fr-console__menu {
+  position: absolute;
+  top: clamp(64px, 6vw, 80px);
+  right: clamp(18px, 2.2vw, 30px);
+  z-index: 2;
+  width: min(250px, 70%);
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.fr-console__menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.fr-console__menu li.is-active {
+  background: var(--color-blue-light);
+  color: var(--fr-blue);
+  font-weight: 600;
+}
+
+.fr-console__menu svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fr-console__rows {
+  display: grid;
+  gap: 8px;
+  width: 52%;
+  margin-top: clamp(44px, 5vw, 64px);
+}
+
+.fr-console__rows span {
+  height: 14px;
+  border-radius: 100px;
+  background: #edf0f3;
+}
+
+.fr-console__rows span:nth-child(2) { width: 78%; }
+.fr-console__rows span:nth-child(3) { width: 56%; }
+
+.fr-console__suggest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(24px, 3vw, 40px);
+  padding: 10px 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--fr-blue) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-blue-light) 55%, #fff);
+  color: var(--fr-blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fr-console__suggest svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 900px) {
+  .fr-access__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fr-access__intro h2 {
+    max-width: 22ch;
+  }
+}
+
+@media (max-width: 700px) {
+  .fr-access__visual {
+    padding: 10px;
+    border-radius: 32px;
+  }
+
+  .fr-console__rows {
+    width: 70%;
+  }
+
+  .fr-console__menu {
+    width: 80%;
+  }
+}
