@@ -66,6 +66,7 @@ import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
 import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 import Careers from './pages/Company/Careers/Careers.vue'
 import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
+import DemoThankYou from './pages/Company/BookDemo/DemoThankYou.vue'
 import Pricing from "./pages/Pricing/Pricing.vue";
 import PrivacyPolicy from './pages/Legal/PrivacyPolicy.vue'
 import CookiePolicy from './pages/Legal/CookiePolicy.vue'
@@ -403,6 +404,7 @@ const router = createRouter({
       component: Pricing,
     },
 
+    { path: '/demo-thank-you', name: 'demo-thank-you', component: DemoThankYou },
     { path: '/privacy-policy', name: 'privacy-policy', component: PrivacyPolicy },
     { path: '/cookie-policy', name: 'cookie-policy', component: CookiePolicy },
 
