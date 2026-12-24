@@ -43,7 +43,7 @@ const submit = async () => {
     sessionStorage.setItem('demoSubmitted', '1')
     router.push(demoThankYouPath)
   } catch {
-    error.value = 'Sorry, your request was not sent. Please try again.'
+    error.value = 'Sorry, your request was not sent. Please try again or call 0112 000 562.'
   } finally {
     sending.value = false
   }

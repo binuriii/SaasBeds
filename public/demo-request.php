@@ -1,11 +1,12 @@
 <?php
-// Receives the "Book a demo" form (JSON) and emails it to the SaaSBeds team.
-// Vite copies this file from public/ to the root of the build. It needs PHP on the server.
+// Receives the "Book a demo" form (JSON) and emails it via authenticated SMTP.
+// Vite copies this file from public/ to the root of the build. It needs PHP 8.1+ on the server.
+// SMTP credentials live outside httpdocs in ../saasbeds-mail-config.php (never in Git).
 
 declare(strict_types=1);
 
-const RECIPIENTS = ['thiya@weblook.com', 'viraj@weblook.com'];
-const SENDER = 'noreply@saasbeds.com';
+const RECIPIENTS = ['thiya@weblook.com', 'viraj@weblook.com', 'kavindu@eweblook.com', 'dev@weblook.com'];
+const SENDER = 'support@saasbeds.com';
 const MAX_PER_HOUR = 10; // per visitor
 
 ini_set('display_errors', '0');
@@ -36,6 +37,99 @@ function tooMany(): bool
     if ($count >= MAX_PER_HOUR) return true;
     @file_put_contents($file, (string) ($count + 1), LOCK_EX);
     return false;
+}
+
+function smtpRead($sock): array
+{
+    $lines = '';
+    $code = 0;
+    while (($line = fgets($sock, 515)) !== false) {
+        $lines .= $line;
+        if (preg_match('/^(\d{3})([ -])/', $line, $m)) {
+            $code = (int) $m[1];
+            if ($m[2] === ' ') break;
+        }
+    }
+    return [$code, trim($lines)];
+}
+
+function smtpCmd($sock, string $cmd, array $expected): void
+{
+    fwrite($sock, $cmd . "\r\n");
+    [$code, $resp] = smtpRead($sock);
+    if (!in_array($code, $expected, true)) {
+        throw new RuntimeException("SMTP error ($code): $resp");
+    }
+}
+
+function sendSmtp(array $cfg, array $recipients, string $replyTo, string $subject, string $body): void
+{
+    $host = (string) ($cfg['host'] ?? '');
+    $port = (int) ($cfg['port'] ?? 587);
+    $secure = strtolower((string) ($cfg['secure'] ?? 'tls'));
+    $user = (string) ($cfg['user'] ?? SENDER);
+    $pass = (string) ($cfg['pass'] ?? '');
+
+    if ($host === '' || $user === '' || $pass === '') {
+        throw new RuntimeException('SMTP config is incomplete');
+    }
+
+    $remote = ($secure === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port;
+    $sock = @stream_socket_client($remote, $errno, $errstr, 15);
+    if (!$sock) {
+        throw new RuntimeException("SMTP connect failed ($errno): $errstr");
+    }
+    stream_set_timeout($sock, 15);
+
+    try {
+        [$code, $resp] = smtpRead($sock);
+        if ($code !== 220) throw new RuntimeException("SMTP greeting error ($code): $resp");
+
+        $ehloHost = $_SERVER['SERVER_NAME'] ?? 'saasbeds.com';
+        smtpCmd($sock, "EHLO $ehloHost", [250]);
+
+        if ($secure === 'tls') {
+            smtpCmd($sock, 'STARTTLS', [220]);
+            if (!stream_socket_enable_crypto($sock, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+                throw new RuntimeException('STARTTLS negotiation failed');
+            }
+            smtpCmd($sock, "EHLO $ehloHost", [250]);
+        }
+
+        smtpCmd($sock, 'AUTH LOGIN', [334]);
+        smtpCmd($sock, base64_encode($user), [334]);
+        smtpCmd($sock, base64_encode($pass), [235]);
+
+        smtpCmd($sock, 'MAIL FROM:<' . SENDER . '>', [250]);
+        foreach ($recipients as $rcpt) {
+            smtpCmd($sock, 'RCPT TO:<' . $rcpt . '>', [250, 251]);
+        }
+
+        smtpCmd($sock, 'DATA', [354]);
+
+        $encodedBody = rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
+        $headers = [
+            'Date: ' . date(DATE_RFC2822),
+            'From: SaaSBeds website <' . SENDER . '>',
+            'To: ' . implode(', ', $recipients),
+            'Reply-To: ' . $replyTo,
+            'Subject: ' . $subject,
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@saasbeds.com>',
+            'MIME-Version: 1.0',
+            'Content-Type: text/plain; charset=utf-8',
+            'Content-Transfer-Encoding: base64',
+        ];
+        $message = implode("\r\n", $headers) . "\r\n\r\n" . $encodedBody;
+        $message = preg_replace('/^\./m', '..', $message);
+
+        fwrite($sock, $message . "\r\n.\r\n");
+        [$code, $resp] = smtpRead($sock);
+        if ($code !== 250) throw new RuntimeException("SMTP DATA error ($code): $resp");
+
+        @fwrite($sock, "QUIT\r\n");
+    } finally {
+        fclose($sock);
+    }
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -70,6 +164,15 @@ $interests = array_filter(array_map(fn ($item) => clean($item, 60), $interests))
 
 if (tooMany()) reply(429, false);
 
+$configPath = dirname(__DIR__) . '/saasbeds-mail-config.php';
+$smtpConfig = is_file($configPath) ? require $configPath : [
+    'host' => getenv('SAASBEDS_SMTP_HOST') ?: '',
+    'port' => (int) (getenv('SAASBEDS_SMTP_PORT') ?: 587),
+    'secure' => getenv('SAASBEDS_SMTP_SECURE') ?: 'tls',
+    'user' => getenv('SAASBEDS_SMTP_USER') ?: SENDER,
+    'pass' => getenv('SAASBEDS_SMTP_PASS') ?: '',
+];
+
 $now = new DateTimeImmutable('now', new DateTimeZone('Asia/Colombo'));
 $body = "New demo request from saasbeds.com\n\n"
     . implode("\n", $lines) . "\n"
@@ -77,19 +180,16 @@ $body = "New demo request from saasbeds.com\n\n"
     . 'Sent: ' . $now->format('j F Y, H:i') . " (Sri Lanka time)\n\n"
     . "Reply to this email to answer the customer.\n";
 
-$sent = mail(
-    implode(', ', RECIPIENTS),
-    'New demo request, ' . $now->format('j M Y H:i:s'),
-    chunk_split(base64_encode($body)),
-    [
-        'From' => 'SaaSBeds website <' . SENDER . '>',
-        'Reply-To' => $email,
-        'MIME-Version' => '1.0',
-        'Content-Type' => 'text/plain; charset=utf-8',
-        'Content-Transfer-Encoding' => 'base64',
-    ],
-    '-f' . SENDER
-);
-
-if (!$sent) error_log('demo-request.php: the server did not accept the email');
-reply($sent ? 200 : 502, $sent);
+try {
+    sendSmtp(
+        is_array($smtpConfig) ? $smtpConfig : [],
+        RECIPIENTS,
+        $email,
+        'New demo request, ' . $now->format('j M Y H:i:s'),
+        $body
+    );
+    reply(200, true);
+} catch (Throwable $e) {
+    error_log('demo-request.php: ' . $e->getMessage());
+    reply(502, false);
+}
