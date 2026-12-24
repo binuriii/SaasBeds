@@ -68,6 +68,7 @@ function sendSmtp(array $cfg, array $recipients, string $replyTo, string $subjec
     $port = (int) ($cfg['port'] ?? 587);
     $secure = strtolower((string) ($cfg['secure'] ?? 'tls'));
     $user = (string) ($cfg['user'] ?? SENDER);
+    $from = (string) ($cfg['from'] ?? ($user !== '' ? $user : SENDER));
     $pass = (string) ($cfg['pass'] ?? '');
 
     if ($host === '' || $user === '' || $pass === '') {
@@ -100,7 +101,7 @@ function sendSmtp(array $cfg, array $recipients, string $replyTo, string $subjec
         smtpCmd($sock, base64_encode($user), [334]);
         smtpCmd($sock, base64_encode($pass), [235]);
 
-        smtpCmd($sock, 'MAIL FROM:<' . SENDER . '>', [250]);
+        smtpCmd($sock, 'MAIL FROM:<' . $from . '>', [250]);
         foreach ($recipients as $rcpt) {
             smtpCmd($sock, 'RCPT TO:<' . $rcpt . '>', [250, 251]);
         }
@@ -110,7 +111,7 @@ function sendSmtp(array $cfg, array $recipients, string $replyTo, string $subjec
         $encodedBody = rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
         $headers = [
             'Date: ' . date(DATE_RFC2822),
-            'From: SaaSBeds website <' . SENDER . '>',
+            'From: SaaSBeds website <' . $from . '>',
             'To: ' . implode(', ', $recipients),
             'Reply-To: ' . $replyTo,
             'Subject: ' . $subject,
