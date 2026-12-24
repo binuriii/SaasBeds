@@ -22,6 +22,7 @@ const AGREED_SEO = {
   '/features': ['Hotel Software Features: Every Module | SaaSBeds', 'Browse all SaaSBeds hotel software features, from front desk and housekeeping to channel manager, booking engine, POS and reports. Book a demo today.'],
   '/pricing': ['Hotel Software Pricing & Price Calculator | SaaSBeds', 'See SaaSBeds hotel software pricing and use the price calculator to estimate the cost for your property and the modules you need. Then book a demo.'],
   '/book-a-demo': ['Book a Hotel Software Demo | SaaSBeds', 'Book a hotel software demo with the SaaSBeds team. See the PMS, channel manager and booking engine working for a property like yours. Pick a time now.'],
+  '/demo-thank-you': ['Thank You for Your Demo Request | SaaSBeds', 'Thank you for asking for a SaaSBeds demo. We will check your details and call you to agree a time that suits you.'],
 
   '/features/hotel-property-management-system': ['Hotel Property Management System (PMS) | SaaSBeds', 'Handle reservations, check-ins, folios and room status in one hotel property management system built for busy front desk teams. Book a SaaSBeds demo.'],
   '/features/hotel-housekeeping-software': ['Hotel Housekeeping Software | SaaSBeds', 'Assign rooms, track cleaning status and keep the front desk informed with hotel housekeeping software connected to your SaaSBeds PMS. Book a demo.'],
