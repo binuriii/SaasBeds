@@ -5,7 +5,6 @@ import InnerHero from '../../../components/InnerPages/InnerHero.vue'
 import FAQ from '../../../components/FAQ/FAQ.vue'
 
 import FeatureHowItWorks from './FeatureHowItWorks/FeatureHowItWorks.vue'
-import FeaturePortal from './FeaturePortal/FeaturePortal.vue'
 import FeatureStatuses from './FeatureStatuses/FeatureStatuses.vue'
 import FeatureCompleted from './FeatureCompleted/FeatureCompleted.vue'
 import FeatureAccess from './FeatureAccess/FeatureAccess.vue'
@@ -33,10 +32,9 @@ onMounted(() => {
   <div class="feature-requests">
     <InnerHero v-bind="hero" />
     <FeatureHowItWorks />
-    <FeaturePortal />
     <FeatureStatuses />
-    <FeatureCompleted />
     <FeatureAccess />
+    <FeatureCompleted />
     <TestimonialsSection />
     <AppShowcase />
     <div id="faq">

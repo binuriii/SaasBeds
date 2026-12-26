@@ -1,66 +1,6 @@
 .fr-how {
+  padding-top: 5vh;
   background: var(--color-white);
-}
-
-.fr-how__list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--fr-gap);
-  margin: 0;
-  padding: var(--fr-gap);
-  list-style: none;
-  background: var(--fr-frame);
-  border-radius: calc(var(--fr-radius) + 10px);
-}
-
-.fr-how__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-height: clamp(250px, 25vw, 330px);
-  background: var(--tone);
-}
-
-.fr-how__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-bottom: auto;
-}
-
-.fr-how__num {
-  font-size: clamp(56px, 6vw, 88px);
-  font-weight: 300;
-  line-height: 0.85;
-  letter-spacing: -0.07em;
-}
-
-.fr-how__icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.7);
-  color: var(--fr-blue);
-}
-
-.fr-how__icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.fr-how__card h3 {
-  margin: var(--space-3) 0 0;
-}
-
-.fr-how__card p {
-  max-width: 34ch;
-  margin: 0;
-  color: rgba(0, 0, 0, 0.72);
-  font-size: clamp(14px, 1.15vw, 17px);
 }
 
 .fr-how__head {
@@ -81,30 +21,157 @@
   text-align: left;
 }
 
+.fr-how__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fr-how__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(340px, 29vw, 400px);
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--tone);
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.3);
+}
+
+.fr-how__card:nth-child(2) {
+  min-height: clamp(420px, 38vw, 520px);
+}
+
+.fr-how__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- glass panel ---------- */
+
+.fr-how__glass {
+  position: relative;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff;
+}
+
+.fr-how__glass {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.fr-how__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fr-how__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: clamp(300px, 24vw, 360px);
+  overflow: hidden;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--tone);
+}
+
+.fr-how__card:nth-child(2) {
+  height: clamp(340px, 29vw, 420px);
+}
+
+.fr-how__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fr-how__glass {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+
+.fr-how__num {
+  flex-shrink: 0;
+  font-size: clamp(64px, 6vw, 96px);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+
+.fr-how .fr-how__glass h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.25;
+}
+
+.fr-how .fr-how__glass p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(13px, 0.95vw, 14px);
+  line-height: 1.45;
+}
+
 @media (max-width: 900px) {
+  .fr-how {
+    padding-top: 0;
+  }
+
   .fr-how__list {
     grid-template-columns: 1fr;
   }
 
-  .fr-how__card {
-    min-height: 220px;
+  .fr-how__card,
+  .fr-how__card:nth-child(2) {
+    height: 320px;
   }
-}
-
-@media (max-width: 700px) {
-  .fr-how__list {
-    padding: 10px;
-    border-radius: 32px;
-  }
-}
-
-/* Top spacing, same as AppFeatureShowcase */
-.fr-how__head {
-  padding-top: 5vh;
 }
 
 @media (max-width: 900px) {
-  .fr-how__head {
+  .fr-how {
     padding-top: 0;
   }
+
+  .fr-how__list {
+    grid-template-columns: 1fr;
+  }
+
+  .fr-how__card,
+  .fr-how__card:nth-child(2) {
+    min-height: 340px;
+  }
 }
+
