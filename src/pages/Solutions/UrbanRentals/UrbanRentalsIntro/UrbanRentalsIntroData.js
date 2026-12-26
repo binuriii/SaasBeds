@@ -1,102 +1,102 @@
 const local = import.meta.glob(
-  "../../../../assets/UrbanRentals/*.{png,jpg,jpeg,webp,avif,svg}",
+  '../../../../assets/Solutions/UrbanRentals/*.{png,jpg,jpeg,webp,avif,svg}',
   {
     eager: true,
-    query: "?url",
-    import: "default",
+    query: '?url',
+    import: 'default',
   },
-);
+)
 
-const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v);
+const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v)
 
 const stem = (path) =>
   path
-    .split("/")
+    .split('/')
     .pop()
-    .replace(/\.[^.]+$/, "")
-    .toLowerCase();
+    .replace(/\.[^.]+$/, '')
+    .toLowerCase()
 
 const resolveImage = (value) => {
-  if (!value) return "";
-  if (isRemote(value)) return value;
-  if (value.startsWith("/")) {
-    return `${import.meta.env.BASE_URL}${value.slice(1)}`;
+  if (!value) return ''
+  if (isRemote(value)) return value
+  if (value.startsWith('/')) {
+    return `${import.meta.env.BASE_URL}${value.slice(1)}`
   }
-  const key = Object.keys(local).find((k) => stem(k) === stem(value));
-  return key ? local[key] : "";
-};
+  const key = Object.keys(local).find((k) => stem(k) === stem(value))
+  return key ? local[key] : ''
+}
 
 export const showcase = {
-  title: "Dynamic daily OTA pricing and instant alerts for city apartments",
+  title: 'Manage city rentals with ease',
   description:
-    "Adjust weekday, weekend and event rates day by day in CM Rate, bulk-update whole date ranges in one click, and handle same-day turnovers smoothly.",
+    'Adjust daily rates, update date ranges and manage same-day turnovers from one place.',
   tags: [
-    "CM Rate daily pricing",
-    "Bulk updates",
-    "OTA booking register",
-    "Booking alerts",
-    "Booking engine",
-    "Housekeeping",
-    "Reports",
+    'Daily CM rates',
+    'Bulk updates',
+    'OTA bookings',
+    'Booking alerts',
+    'Booking engine',
+    'Housekeeping',
+    'Reports',
   ],
-};
+}
 
 export const teamImage = {
-  src: resolveImage("UrbanRentalIntro1.webp"),
-  alt: "City apartment host managing same-day check-ins and OTA rates on SaaSBeds",
-  label: "Built for fast city markets",
-  caption: "Daily CM Rate adjustments, bulk updates & instant alerts.",
-};
+  src: resolveImage('UrbanRentalIntro1.webp'),
+  alt: 'City apartment host managing bookings and rates with SaaSBeds',
+  label: 'Built for city rentals',
+  caption: 'Manage daily rates, bulk updates and booking alerts.',
+}
 
 export const urbanImage = {
-  src: resolveImage("UrbanRentalIntro2.webp"),
-  alt: "Modern city apartment interior managed with SaaSBeds",
-};
+  src: resolveImage('UrbanRentalIntro2.webp'),
+  alt: 'Modern city apartment managed with SaaSBeds',
+}
 
 export const features = {
-  title: "Why urban rentals run on SaaSBeds",
+  title: 'Why choose SaaSBeds?',
   items: [
     {
-      title: "Day-by-day CM Rate & bulk updates",
+      title: 'Daily Rates & Bulk Updates',
       description:
-        "React to city events, weekday business demand and weekends by editing single dates or bulk-updating entire date ranges.",
+        'Adjust daily prices and update date ranges to match demand and events.',
     },
     {
-      title: "OTA booking register & instant alerts",
+      title: 'OTA Bookings & Alerts',
       description:
-        "See every OTA and direct website reservation arrive on one calendar without logging into separate extranets.",
+        'Manage OTA and direct reservations from one shared calendar.',
     },
     {
-      title: "Same-day housekeeping priorities & monthly occupancy",
+      title: 'Housekeeping & Reports',
       description:
-        "Flag urgent turnovers on the housekeeping board and track monthly occupancy and revenue on the dashboard.",
+        'Track urgent turnovers, occupancy and revenue from one dashboard.',
     },
   ],
-};
+}
 
-/* Sample values filling the mock urban rental overview card */
+/* Sample values for the mock urban rental overview card */
 export const dashboard = {
   metrics: [
-    { label: "City units", value: "14", unit: "active" },
-    { label: "Arrivals", value: "06", unit: "today" },
-    { label: "Turnovers", value: "05", unit: "same-day" },
+    { label: 'City units', value: '14', unit: 'active' },
+    { label: 'Arrivals', value: '06', unit: 'today' },
+    { label: 'Turnovers', value: '05', unit: 'same-day' },
   ],
   occupancy: {
-    label: "City apartment occupancy · LKR & USD",
-    value: "89%",
+    label: 'City apartment occupancy · LKR & USD',
+    value: '89%',
     bars: 14,
     activeBars: 13,
   },
   alerts: [
     {
-      title: "City Studio 4B · New Booking.com stay",
-      detail: "3 nights · arriving today · alert sent",
-      time: "Just now",
+      title: 'City Studio 4B · New Booking.com stay',
+      detail: '3 nights · arriving today',
+      time: 'Just now',
     },
     {
-      title: "Weekend CM Rate bulk update applied",
-      detail: "14 units updated across next 30 days",
-      time: "2 min ago",
+      title: 'Weekend rate update applied',
+      detail: '14 units updated for 30 days',
+      time: '2 min ago',
     },
   ],
-};
+}

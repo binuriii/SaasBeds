@@ -10,35 +10,30 @@ const local = import.meta.glob(
 const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v);
 
 const stem = (path) =>
-  path
-    .split("/")
-    .pop()
-    .replace(/\.[^.]+$/, "")
-    .toLowerCase();
+  path.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase();
 
 const resolveImage = (value) => {
   if (!value) return "";
   if (isRemote(value)) return value;
+
   if (value.startsWith("/")) {
     return `${import.meta.env.BASE_URL}${value.slice(1)}`;
   }
+
   const key = Object.keys(local).find((k) => stem(k) === stem(value));
+
   if (!key && import.meta.env.DEV) {
-    console.warn(
-      `[GuestHousesIntro] Image not found: "${value}". Files found:`,
-      Object.keys(local),
-    );
+    console.warn(`[GuestHousesIntro] Image not found: "${value}"`);
   }
+
   return key ? local[key] : "";
 };
 
 export const showcase = {
-  title: "Every booking on one calendar, built for owner-run stays",
+  title: "Every booking in one place",
 
-  description:
-    "Stop juggling notebooks, spreadsheets and separate OTA apps. See every booking on one calendar, sync your OTAs and take direct bookings, priced for small properties.",
+  description: "Manage bookings, guests and daily operations with ease.",
 
-  // Short labels matching the 6 core Guest House & B&B capabilities
   tags: [
     "Front desk calendar",
     "Channel manager",
@@ -52,48 +47,35 @@ export const showcase = {
 
 export const teamImage = {
   src: resolveImage("GuestHouseIntro1.webp"),
-
-  alt: "Guest house host welcoming guests at check-in",
-
-  label: "Built for guest houses & B&Bs",
-
-  caption: "Walk-ins, OTAs and breakfast stays on one calendar.",
+  alt: "Guest house host welcoming guests",
+  label: "Built for guest houses",
+  caption: "Bookings and stays, simplified.",
 };
 
 export const guestHouseImage = {
   src: resolveImage("GuestHouseIntro2.webp"),
-
-  alt: "Cozy guest house and bed and breakfast managed with SaaSBeds",
+  alt: "Guest house managed with SaaSBeds",
 };
 
 export const features = {
-  title: "Why guest houses run on SaaSBeds",
+  title: "Why guest houses choose SaaSBeds",
 
   items: [
     {
-      title: "One front desk calendar for every source",
-
-      description:
-        "Put every booking from Booking.com, Agoda, your website and walk-ins onto a single live calendar.",
+      title: "One booking calendar",
+      description: "Manage OTA, website and walk-in bookings together.",
     },
-
     {
-      title: "Free website & B&B direct bookings",
-
-      description:
-        "Get a free website with the booking engine built in, and offer Bed & Breakfast meal plans in the Rate Manager.",
+      title: "Free website & direct bookings",
+      description: "Accept direct bookings and manage breakfast rates.",
     },
-
     {
-      title: "Phone access, cleaning & ready reports",
-
-      description:
-        "Manage stays from the SaaSBeds mobile app, track room housekeeping and view clear reports—with setup and training included.",
+      title: "Simplified daily operations",
+      description: "Manage housekeeping, reports and bookings from your phone.",
     },
   ],
 };
 
-/* Sample values filling the mock guest house overview card */
 export const dashboard = {
   metrics: [
     { label: "Check-ins", value: "05", unit: "today" },
@@ -103,24 +85,20 @@ export const dashboard = {
 
   occupancy: {
     label: "Guest house occupancy",
-
     value: "80%",
-
     bars: 14,
-
     activeBars: 11,
   },
 
   alerts: [
     {
-      title: "Booking.com & Agoda synced",
-      detail: "10 rooms · zero double bookings",
+      title: "Channels synced",
+      detail: "10 rooms · one calendar",
       time: "Just now",
     },
-
     {
-      title: "Room 04 · Bed & Breakfast ready",
-      detail: "Housekeeping · clean for check-in",
+      title: "Room 04 ready",
+      detail: "Housekeeping completed",
       time: "3 min ago",
     },
   ],

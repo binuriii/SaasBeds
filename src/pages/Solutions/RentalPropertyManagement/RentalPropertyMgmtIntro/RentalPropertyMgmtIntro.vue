@@ -7,7 +7,7 @@ import "./RentalPropertyMgmtIntro.css";
 const root = ref(null);
 const visible = ref(false);
 const ready = ref(false);
-const activeIndex = ref(0);
+const activeIndex = ref(1);
 
 let observer;
 
@@ -124,6 +124,10 @@ onBeforeUnmount(() => observer?.disconnect());
               </div>
             </article>
           </div>
+
+          <p v-if="rpmIntro.description" class="rpmi__note">
+            {{ rpmIntro.description }}
+          </p>
         </div>
       </div>
     </div>

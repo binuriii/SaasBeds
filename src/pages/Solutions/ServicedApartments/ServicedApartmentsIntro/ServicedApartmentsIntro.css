@@ -385,7 +385,7 @@
 }
 
 .masa__bars span.is-active {
-  background: linear-gradient(180deg, #acfbb1, #eff171);
+  background: linear-gradient(180deg, #fab157, #eff171);
 }
 
 .masa--visible .masa__bars span {
@@ -452,7 +452,7 @@
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #acfbb1, #eff171);
+  background: linear-gradient(135deg, #fab157, #eff171);
   color: var(--color-black);
   border-radius: 50%;
 }

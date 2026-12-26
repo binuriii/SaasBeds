@@ -9,15 +9,14 @@ export const hero = {
   secondLine: "without the headache",
   rotatingLines: [
     "without the headache",
-    "running both systems side by side until go-live",
-    "with full data import and staff training in Colombo",
+    "with full data import",
   ],
   description:
     "We move your rooms, rates, future bookings, tour operators and guest records across, and you can run both systems side by side until you're ready.",
   primaryText: "Book a demo",
   primaryHref: "https://saasbeds.com/book-a-demo/",
   secondaryText: "Contact us",
-  secondaryHref: "https://saasbeds.com/contact/",
+  secondaryHref: "https://saasbeds.com/contact-us/",
 };
 
 export const closingCta = {

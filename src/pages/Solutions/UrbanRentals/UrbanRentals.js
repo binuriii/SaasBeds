@@ -1,90 +1,88 @@
 export const seo = {
-  title: "City Apartment Rental Software | SaaSBeds",
+  title: 'City Apartment Rental Software | SaaSBeds',
   description:
-    "Daily OTA price changes, bulk rate updates and booking alerts for city apartments and urban short-term rentals.",
-};
+    'Manage city apartments with daily OTA pricing, bulk rate updates and instant booking alerts.',
+}
 
 export const hero = {
-  firstLine: "Software for city apartments",
-  secondLine: "and urban rentals",
+  firstLine: 'Software for city apartments',
+  secondLine: 'and urban rentals',
   rotatingLines: [
-    "and urban rentals",
-    "with daily OTA pricing & bulk rate updates",
-    "with instant OTA & website booking alerts",
+    'and urban rentals',
+    'with daily pricing & bulk updates',
+    'with instant booking alerts',
   ],
   description:
-    "Compete in busy city markets by changing OTA prices day by day, updating whole ranges at once and seeing every booking the moment it arrives.",
-  primaryText: "Book a demo",
-  primaryHref: "https://saasbeds.com/book-a-demo/",
-  secondaryText: "See pricing",
-  secondaryHref: "https://saasbeds.com/pricing/",
-};
+    'Adjust daily rates, update date ranges and manage bookings from one place.',
+  primaryText: 'Book a demo',
+  primaryHref: 'https://saasbeds.com/book-a-demo/',
+  secondaryText: 'See pricing',
+  secondaryHref: 'https://saasbeds.com/pricing/',
+}
 
 export const closingCta = {
-  title: "Ready to price and manage your city apartments faster?",
+  title: 'Ready to manage your city apartments?',
   description:
-    "Book a walkthrough to see daily CM Rate pricing, bulk rate updates, instant booking alerts and housekeeping priorities in action.",
-  ctaText: "Book a demo",
-  ctaHref: "https://saasbeds.com/book-a-demo/",
-};
+    'Explore daily pricing, bulk updates, booking alerts and housekeeping tools.',
+  ctaText: 'Book a demo',
+  ctaHref: 'https://saasbeds.com/book-a-demo/',
+}
 
 export const urbanRentalsFaq = {
-  title: "Frequently Asked Questions",
+  title: 'Frequently Asked Questions',
   description:
-    "Everything you need to know about running city apartments and urban rentals on SaaSBeds.",
+    'Learn how SaaSBeds helps manage city apartments and urban rentals.',
   items: [
     {
-      id: "urban-1",
-      question: "What is an urban rental?",
+      id: 'urban-1',
+      question: 'What is an urban rental?',
       answer:
-        "A short-term rental in a city, often an apartment used by business and leisure travellers.",
+        'A city-based short-term rental, often used by business and leisure travellers.',
     },
     {
-      id: "urban-2",
-      question: "How do I price a city apartment?",
-      answer:
-        "Adjust daily prices to demand, events and weekdays versus weekends.",
+      id: 'urban-2',
+      question: 'How do I price a city apartment?',
+      answer: 'Adjust daily rates based on demand, events and weekdays.',
     },
     {
-      id: "urban-3",
-      question: "Can I update many dates at once?",
-      answer: "Yes, with bulk updates in the rate calendar.",
+      id: 'urban-3',
+      question: 'Can I update multiple dates at once?',
+      answer: 'Yes, use bulk updates in the rate calendar.',
     },
     {
-      id: "urban-4",
-      question: "Will I know when a booking arrives?",
-      answer: "Yes. OTA and website booking alerts notify you.",
+      id: 'urban-4',
+      question: 'Will I know when a booking arrives?',
+      answer: 'Yes, receive OTA and website booking alerts.',
     },
     {
-      id: "urban-5",
-      question: "Can I manage several apartments in one building?",
-      answer: "Yes, as room types and units.",
+      id: 'urban-5',
+      question: 'Can I manage several apartments?',
+      answer: 'Yes, manage multiple units in one system.',
     },
     {
-      id: "urban-6",
-      question: "How do I handle cleaning between short stays?",
-      answer:
-        "Use the housekeeping board with priorities for same-day arrivals.",
+      id: 'urban-6',
+      question: 'How do I manage cleaning between stays?',
+      answer: 'Prioritise same-day turnovers on the housekeeping board.',
     },
     {
-      id: "urban-7",
-      question: "Can I take direct bookings?",
-      answer: "Yes, through the booking engine.",
+      id: 'urban-7',
+      question: 'Can I take direct bookings?',
+      answer: 'Yes, through the booking engine.',
     },
     {
-      id: "urban-8",
-      question: "Can I see occupancy by month?",
-      answer: "Yes, on the dashboard and in reports.",
+      id: 'urban-8',
+      question: 'Can I view monthly occupancy?',
+      answer: 'Yes, use the dashboard and reports.',
     },
     {
-      id: "urban-9",
-      question: "Do I need an extranet login for every OTA?",
-      answer: "Daily rates and bookings run through SaaSBeds.",
+      id: 'urban-9',
+      question: 'Do I need separate OTA logins?',
+      answer: 'Manage rates and bookings through SaaSBeds.',
     },
     {
-      id: "urban-10",
-      question: "How much does it cost?",
-      answer: "See Pricing.",
+      id: 'urban-10',
+      question: 'How much does it cost?',
+      answer: 'View our pricing plans.',
     },
   ],
-};
+}

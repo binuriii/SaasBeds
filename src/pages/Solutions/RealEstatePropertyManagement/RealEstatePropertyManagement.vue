@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
               <RouterLink to="/features/hotel-reports-analytics"
                 >Vacant Room & Maintenance Reports</RouterLink
               >
-              <RouterLink to="/contact">Contact sales</RouterLink>
+              <RouterLink to="/contact-us/">Contact sales</RouterLink>
             </div>
           </div>
           <a class="hrf-related-cta" :href="closingCta.ctaHref">

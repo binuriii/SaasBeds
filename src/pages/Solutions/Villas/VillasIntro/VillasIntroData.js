@@ -7,10 +7,8 @@ const local = import.meta.glob(
   },
 );
 
-// Supports local images, external URLs and public paths
 const isRemote = (v) => /^(https?:)?\/\//i.test(v) || /^(data|blob):/i.test(v);
 
-// Matches by file name only, ignoring extension and letter case
 const stem = (path) =>
   path
     .split("/")
@@ -30,27 +28,22 @@ const resolveImage = (value) => {
   const key = Object.keys(local).find((k) => stem(k) === stem(value));
 
   if (!key && import.meta.env.DEV) {
-    console.warn(
-      `[VillasIntro] Image not found: "${value}". Files found:`,
-      Object.keys(local),
-    );
+    console.warn(`[VillasIntro] Image not found: "${value}"`);
   }
 
   return key ? local[key] : "";
 };
 
 export const showcase = {
-  title: "One login for a single villa or a whole portfolio",
+  title: "Everything your villa needs in one place",
 
-  description:
-    "Take direct bookings on a free website, sync Airbnb and Booking.com, track payments and keep housekeeping on schedule.",
+  description: "Manage bookings, guests and daily operations with ease.",
 
-  // Short labels matching the 6 core villa capabilities
   tags: [
     "Booking engine",
     "Free website",
     "Channel manager",
-    "Payments & balances",
+    "Payments",
     "Housekeeping",
     "Mobile app",
     "Property switcher",
@@ -59,48 +52,35 @@ export const showcase = {
 
 export const teamImage = {
   src: resolveImage("VillaIntro1.webp"),
-
-  alt: "Villa host managing direct bookings and guest stays",
-
-  label: "Built for villa hosts & portfolios",
-
-  caption: "Direct bookings, OTA sync and housekeeping in sync.",
+  alt: "Villa host managing bookings",
+  label: "Built for villa hosts",
+  caption: "Bookings and operations, simplified.",
 };
 
 export const villaImage = {
   src: resolveImage("VillaIntro2.webp"),
-
-  alt: "Private villa property managed with SaaSBeds",
+  alt: "Private villa managed with SaaSBeds",
 };
 
 export const features = {
-  title: "Why villas run on SaaSBeds",
+  title: "Why villas choose SaaSBeds",
 
   items: [
     {
-      title: "Direct bookings & free website",
-
-      description:
-        "Sell your villa commission-free on your own included website with seasonal rates set in the Rate Manager.",
+      title: "Direct bookings",
+      description: "Get commission-free bookings through your own website.",
     },
-
     {
-      title: "Airbnb & Booking.com on one calendar",
-
-      description:
-        "Sync availability and bookings across channels in real time so every stay lands on a single calendar.",
+      title: "OTA synchronisation",
+      description: "Sync Airbnb and Booking.com in real time.",
     },
-
     {
-      title: "Deposits, cleaning & mobile control",
-
-      description:
-        "Track deposits and balances per booking, schedule cleaning between stays and switch villas from your phone.",
+      title: "Simplified operations",
+      description: "Manage payments, cleaning and multiple villas easily.",
     },
   ],
 };
 
-/* Sample values that only fill the mock villa overview card. Edit freely. */
 export const dashboard = {
   metrics: [
     { label: "Check-ins", value: "04", unit: "today" },
@@ -110,24 +90,20 @@ export const dashboard = {
 
   occupancy: {
     label: "Portfolio occupancy",
-
     value: "88%",
-
     bars: 14,
-
     activeBars: 12,
   },
 
   alerts: [
     {
-      title: "Airbnb & Booking.com synced",
-      detail: "6 villas · one shared calendar",
+      title: "Channels synced",
+      detail: "6 villas · one calendar",
       time: "Just now",
     },
-
     {
-      title: "Oceanfront Villa marked ready",
-      detail: "Housekeeping · deposit verified",
+      title: "Villa ready",
+      detail: "Housekeeping completed",
       time: "4 min ago",
     },
   ],

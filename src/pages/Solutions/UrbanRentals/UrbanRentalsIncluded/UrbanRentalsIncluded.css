@@ -148,7 +148,7 @@
   height: 100%;
   object-fit: cover;
   user-select: none;
-  opacity: 0.88;
+  opacity: 1;
 }
 .urrw-scene__shade {
   position: absolute;
@@ -343,12 +343,6 @@
 .urrw--animated .is-visible .urrw-win {
   opacity: 1;
   transition: opacity 800ms var(--ease) 300ms;
-}
-.urrw-demo-note {
-  font-size: 12px;
-  color: var(--urrw-muted);
-  margin-top: 14px;
-  text-align: center;
 }
 
 @media (max-width: 1100px) {

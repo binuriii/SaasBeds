@@ -140,10 +140,6 @@ onBeforeUnmount(() => observer?.disconnect());
             </div>
           </article>
         </div>
-
-        <p class="sarw-demo-note">
-          Illustrative preview · Example serviced apartment data only
-        </p>
       </div>
     </div>
   </section>

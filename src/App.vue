@@ -3,6 +3,7 @@ import { RouterView } from 'vue-router'
 
 import AppHeader from './components/AppHeader/AppHeader.vue'
 import AppFooter from './components/AppFooter/AppFooter.vue'
+import CookieNotice from './components/CookieNotice/CookieNotice.vue'
 </script>
 
 <template>
@@ -17,6 +18,7 @@ import AppFooter from './components/AppFooter/AppFooter.vue'
     </main>
 
     <AppFooter />
+    <CookieNotice />
 
   </div>
 </template>

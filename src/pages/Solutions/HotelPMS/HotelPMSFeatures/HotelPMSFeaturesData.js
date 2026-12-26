@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  '../../../../assets/HotelPMS/*.{png,jpg,jpeg,webp,avif,svg}',
+  '../../../../assets/Solutions/HotelPMS/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true, query: '?url', import: 'default' }
 )
 
@@ -9,36 +9,36 @@ const resolveImage = (name) => {
   return key ? local[key] : ''
 }
 
-// Illustrative preview and fictional example data, not live hotel records.
+// Illustrative preview data, not live hotel records.
 export const pmsHeading = {
-  title: 'Every front desk tool in one screen',
+  title: 'Every front desk tool in one place',
   description:
-    'Tape chart calendar, bookings by source, group reservations, fast search, guest profiles and Room Manager setup in LKR and USD.'
+    'Manage bookings, rooms, guests and rates in LKR and USD.'
 }
 
 export const panels = [
   {
     id: 'tape-chart-sources',
     label: '01 · Calendar & sources',
-    title: 'Tape chart & bookings by source',
+    title: 'Calendar & Booking Sources',
     image: resolveImage('HotelPMS1'),
     steps: [
       {
         number: '01',
-        text: 'Front desk tape chart — a room-by-room calendar with week, month and range views. Hold rooms and add bookings straight from the grid.'
+        text: 'Tape chart — view rooms, manage bookings and hold rooms from one calendar.'
       },
       {
         number: '02',
-        text: 'Bookings by source — filter upcoming, past and cancelled bookings, or today’s check-ins and check-outs, with the source shown for each: front desk, OTA or tour operator.'
+        text: 'Booking sources — track direct, OTA and tour operator reservations.'
       },
       {
         number: '03',
-        text: 'How it works · Step 1 — set up rooms and rates in the Room Manager and Rate Manager.'
+        text: 'Step 1 — set up rooms and rates.'
       }
     ],
     windows: [
       {
-        title: 'Front desk tape chart',
+        title: 'Front desk calendar',
         tag: 'Example',
         fields: [
           { label: 'View', value: 'Week · Month · Range' },
@@ -52,7 +52,7 @@ export const panels = [
         title: 'Bookings by source',
         tag: 'Example',
         lines: [
-          { label: 'Front desk & website', value: 'On one calendar', tone: 'green' },
+          { label: 'Front desk & website', value: 'One calendar', tone: 'green' },
           { label: 'OTA & tour operator', value: 'Source labelled', tone: 'lime' }
         ]
       }
@@ -61,32 +61,32 @@ export const panels = [
   {
     id: 'groups-search',
     label: '02 · Groups & lookup',
-    title: 'Multi-room bookings & fast search',
+    title: 'Group Bookings & Quick Search',
     image: resolveImage('HotelPMS2'),
     steps: [
       {
         number: '01',
-        text: 'Multi-room bookings — handle families and groups in one booking with unified room assignments and balances.'
+        text: 'Group bookings — manage multiple rooms and shared balances together.'
       },
       {
         number: '02',
-        text: 'Fast search — find any booking by guest name, room or booking ID straight from the front desk calendar.'
+        text: 'Quick search — find bookings by guest, room or ID.'
       },
       {
         number: '03',
-        text: 'How it works · Step 2 — connect your website and OTAs so every booking arrives automatically.'
+        text: 'Step 2 — connect your website and OTAs.'
       }
     ],
     windows: [
       {
-        title: 'Multi-room group booking',
+        title: 'Group booking',
         tag: 'Example',
         fields: [
           { label: 'Rooms', value: 'Rooms 301 – 304' },
           { label: 'Currency', value: 'LKR & USD folio' }
         ],
         lines: [
-          { label: 'Search by guest, room or ID', value: 'Instant match', tone: 'green' }
+          { label: 'Guest, room or ID search', value: 'Instant match', tone: 'green' }
         ],
         stages: ['Held', 'Confirmed', 'Checked in'],
         active: 2
@@ -96,33 +96,33 @@ export const panels = [
   {
     id: 'guests-rooms',
     label: '03 · Guests & room setup',
-    title: 'Guest profiles & Room Manager',
+    title: 'Guest Profiles & Room Manager',
     image: resolveImage('HotelPMS3'),
     steps: [
       {
         number: '01',
-        text: 'Guest profiles — contacts and full booking history for every guest across repeat stays.'
+        text: 'Guest profiles — keep contact details and booking history.'
       },
       {
         number: '02',
-        text: 'Rooms, extras and amenities — set up room types and numbers, priced extras and amenities from the Room Manager.'
+        text: 'Room Manager — manage room types, extras and amenities.'
       },
       {
         number: '03',
-        text: 'How it works · Step 3 — run arrivals, stays and departures from one screen.'
+        text: 'Step 3 — manage arrivals, stays and departures.'
       }
     ],
     windows: [
       {
-        title: 'Guest profiles & Room Manager',
+        title: 'Guests & rooms',
         tag: 'Example',
         fields: [
           { label: 'Guest profile', value: 'Contacts & history' },
           { label: 'Room Manager', value: 'Types, extras & amenities' }
         ],
         lines: [
-          { label: 'Arrivals, stays & departures', value: 'One screen', tone: 'green' },
-          { label: 'Revenue, ADR & RevPAR', value: 'LKR & USD live', tone: 'lime' }
+          { label: 'Daily operations', value: 'One screen', tone: 'green' },
+          { label: 'Revenue & performance', value: 'LKR & USD live', tone: 'lime' }
         ],
         stages: ['Arrival', 'In-house', 'Departure'],
         active: 1

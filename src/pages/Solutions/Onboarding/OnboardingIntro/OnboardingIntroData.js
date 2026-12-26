@@ -1,5 +1,5 @@
 const local = import.meta.glob(
-  "../../../../assets/Onboarding/*.{png,jpg,jpeg,webp,avif,svg}",
+  "../../../../assets/Solutions/Onboarding/*.{png,jpg,jpeg,webp,avif,svg}",
   {
     eager: true,
     query: "?url",
@@ -20,7 +20,7 @@ const resolveImage = (name) => {
 
 export const onboardingIntro = {
   title:
-    "From first call to go-live and beyond, our Colombo team stays with you",
+    "Colombo-based support from setup to go-live",
   image: resolveImage("OnboardingIntroMain"),
   alt: "SaaSBeds onboarding specialist configuring property rooms and training hotel staff",
   primaryText: "Book a demo",

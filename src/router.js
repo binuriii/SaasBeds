@@ -1,5 +1,6 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
+import { applyRouteSeo } from './seo.js'
 import Home from './pages/Home/Home.vue'
 import PlatformOverview from './pages/Platform/PlatformOverview/PlatformOverview.vue'
 import PropertyManagementSystem from './pages/Platform/PropertyManagementSystem/PropertyManagementSystem.vue'
@@ -44,8 +45,11 @@ import OutdoorStays from './pages/Solutions/OutdoorStays/OutdoorStays.vue'
 import HomeRentals from './pages/Solutions/HomeRentals/HomeRentals.vue' 
 import RentalPropertyManagement from './pages/Solutions/RentalPropertyManagement/RentalPropertyManagement.vue'
 import RealEstatePropertyManagement from './pages/Solutions/RealEstatePropertyManagement/RealEstatePropertyManagement.vue'
+import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsiteDesign.vue";
+import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
 
 import Blog from './pages/Resources/Blog/Blog.vue'
+import BlogArticle from './pages/Resources/Blog/BlogArticle/BlogArticle.vue'
 import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
 import Guides from './pages/Resources/Guides/Guides.vue'
 import Integrations from './pages/Resources/Integrations/Integrations.vue'
@@ -62,8 +66,12 @@ import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
 import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 import Careers from './pages/Company/Careers/Careers.vue'
 import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
+import DemoThankYou from './pages/Company/BookDemo/DemoThankYou.vue'
+import Pricing from "./pages/Pricing/Pricing.vue";
+import PrivacyPolicy from './pages/Legal/PrivacyPolicy.vue'
+import CookiePolicy from './pages/Legal/CookiePolicy.vue'
 
-export default createRouter({
+const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
@@ -169,21 +177,21 @@ export default createRouter({
     },
 
     {
-      path: '/ai',
-      name: 'ai-agents-overview',
-      component: AIagentsOverview
+      path: "/ai",
+      name: "ai-agents-overview",
+      component: AIagentsOverview,
     },
 
     {
-      path: '/features/ai-receptionist',
-      name: 'ai-receptionist',
-      component: AiReceptionist
+      path: "/features/ai-receptionist",
+      name: "ai-receptionist",
+      component: AiReceptionist,
     },
 
     {
-      path: '/features/ai-front-desk-manager',
-      name: 'ai-front-desk-manager',
-      component: AiFrontDeskManager
+      path: "/features/ai-front-desk-manager",
+      name: "ai-front-desk-manager",
+      component: AiFrontDeskManager,
     },
 
     {
@@ -242,7 +250,7 @@ export default createRouter({
       component: SwitchHotelSoftware
     },
     {
-      path: '/solutions/onboarding',
+      path: '/onboarding',
       name: 'onboarding',
       component: Onboarding
     },
@@ -286,6 +294,11 @@ export default createRouter({
       path: '/blog/',
       name: 'blog',
       component: Blog,
+    },
+    {
+      path: '/blog/:slug',
+      name: 'blog-article',
+      component: BlogArticle,
     },
         {
       path: '/customers/',
@@ -338,8 +351,7 @@ export default createRouter({
     },
 
     {
-      path: '/about',
-      alias: '/about-us',
+      path: '/about-us',
       name: 'about',
       component: AboutUs
     },
@@ -352,13 +364,13 @@ export default createRouter({
     },
 
     {
-      path: '/contact',
+      path: '/contact-us',
       name: 'contact',
       component: ContactUs
     },
 
     {
-      path: '/press',
+      path: '/news',
       name: 'press',
       component: NewsPress
     },
@@ -371,10 +383,37 @@ export default createRouter({
     },
 
     {
-      path: '/demo',
+      path: '/book-a-demo',
       name: 'demo',
       component: BookDemo
     },
+    {
+      path: "/services/hotel-website-design/",
+      name: "hotel-website-design",
+      component: HotelWebsiteDesign,
+    },
+    {
+      path: "/services/hotel-digital-marketing/",
+      name: "hotel-digital-marketing",
+      component: HotelDigitalMarketing,
+    },
+    {
+      path: "/pricing",
+      alias: "/pricing",
+      name: "pricing",
+      component: Pricing,
+    },
+
+    { path: '/demo-thank-you', name: 'demo-thank-you', component: DemoThankYou },
+    { path: '/privacy-policy', name: 'privacy-policy', component: PrivacyPolicy },
+    { path: '/cookie-policy', name: 'cookie-policy', component: CookiePolicy },
+
+    // Old addresses. The server should also send a 301 for each of these.
+    { path: '/about', redirect: '/about-us/' },
+    { path: '/contact', redirect: '/contact-us/' },
+    { path: '/press', redirect: '/news/' },
+    { path: '/demo', redirect: '/book-a-demo/' },
+    { path: '/solutions/onboarding', redirect: '/onboarding/' },
 
     {
       path: '/:pathMatch(.*)*',
@@ -410,3 +449,9 @@ export default createRouter({
     }
   }
 })
+
+router.afterEach((to) => {
+  applyRouteSeo(to)
+})
+
+export default router

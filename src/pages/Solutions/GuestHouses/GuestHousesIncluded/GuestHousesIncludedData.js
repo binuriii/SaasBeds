@@ -5,41 +5,27 @@ const local = import.meta.glob(
 
 const resolveImage = (name) => {
   const stem = (v) =>
-    v
-      .split("/")
-      .pop()
-      .replace(/\.[^.]+$/, "")
-      .toLowerCase();
+    v.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase();
+
   const key = Object.keys(local).find((k) => stem(k) === stem(name));
   return key ? local[key] : "";
 };
 
-// Illustrative preview and fictional example data, not live guest house records.
 export const includedHeading = {
   title: "What's included",
-  description:
-    "Front desk calendar, channel manager, booking engine with a free website, mobile app, housekeeping and reports in one simple system.",
+  description: "Everything your guest house needs in one simple platform.",
 };
 
 export const panels = [
   {
     id: "calendar-channels",
-    label: "01 · Calendar & OTAs",
-    title: "Front desk calendar & channel manager",
+    label: "01 · Bookings",
+    title: "Calendar & channel manager",
     image: resolveImage("GuestHouseIncluded1"),
     steps: [
-      {
-        number: "01",
-        text: "Front desk calendar — put every booking from OTAs, your website and walk-ins on one calendar.",
-      },
-      {
-        number: "02",
-        text: "Channel manager — list your guest house on Booking.com and Agoda with automatic availability sync.",
-      },
-      {
-        number: "03",
-        text: "Bed & breakfast meal plans — set room-only and breakfast rates easily in the Rate Manager.",
-      },
+      { number: "01", text: "Manage all bookings in one calendar." },
+      { number: "02", text: "Sync Booking.com and Agoda automatically." },
+      { number: "03", text: "Manage room and breakfast rates." },
     ],
     windows: [
       {
@@ -50,90 +36,60 @@ export const panels = [
           { label: "Meal plan", value: "Bed & Breakfast" },
         ],
         lines: [
-          {
-            label: "Walk-in & website stays",
-            value: "On one grid",
-            tone: "green",
-          },
+          { label: "Bookings", value: "One calendar", tone: "green" },
         ],
       },
       {
-        title: "Channel manager sync",
+        title: "Channel manager",
         tag: "Example",
         lines: [
           { label: "Booking.com & Agoda", value: "Connected", tone: "green" },
-          { label: "Room availability", value: "Auto-updated", tone: "lime" },
+          { label: "Availability", value: "Auto-updated", tone: "lime" },
         ],
       },
     ],
   },
   {
     id: "booking-mobile",
-    label: "02 · Direct & mobile",
-    title: "Free website, booking engine & mobile app",
+    label: "02 · Direct bookings",
+    title: "Website & mobile app",
     image: resolveImage("GuestHouseIncluded2"),
     steps: [
-      {
-        number: "01",
-        text: "Booking engine and free website — get a website with the booking engine built in for direct bookings.",
-      },
-      {
-        number: "02",
-        text: "Mobile app — check bookings, arrivals and daily performance from your phone on iOS and Android.",
-      },
-      {
-        number: "03",
-        text: "Setup and training included — get started quickly with no technical skills required.",
-      },
+      { number: "01", text: "Get direct bookings through your free website." },
+      { number: "02", text: "Manage bookings from your phone." },
+      { number: "03", text: "Get setup and training support." },
     ],
     windows: [
       {
-        title: "Free website & booking engine",
+        title: "Website & booking engine",
         tag: "Example",
         fields: [
           { label: "Website", value: "Included free" },
           { label: "Direct bookings", value: "0% commission" },
         ],
         lines: [
-          {
-            label: "Online availability",
-            value: "Live from calendar",
-            tone: "green",
-          },
+          { label: "Availability", value: "Live sync", tone: "green" },
         ],
       },
       {
         title: "SaaSBeds mobile app",
         tag: "Example",
         lines: [
-          {
-            label: "Today's arrivals & stays",
-            value: "On your phone",
-            tone: "lime",
-          },
-          { label: "iOS & Android", value: "Synced live", tone: "green" },
+          { label: "Daily bookings", value: "On your phone", tone: "lime" },
+          { label: "iOS & Android", value: "Supported", tone: "green" },
         ],
       },
     ],
   },
   {
     id: "housekeeping-reports",
-    label: "03 · Daily operations",
+    label: "03 · Operations",
     title: "Housekeeping & reports",
     image: resolveImage("GuestHouseIncluded3"),
     steps: [
-      {
-        number: "01",
-        text: "Housekeeping — keep room cleaning on schedule between check-outs and arriving guests.",
-      },
-      {
-        number: "02",
-        text: "Reports — check occupancy, arrivals, payments and revenue in ready-made reports.",
-      },
-      {
-        number: "03",
-        text: "Room-based pricing — priced affordably for small properties with room to grow later.",
-      },
+      { number: "01", text: "Track room cleaning and readiness." },
+      { number: "02", text: "Monitor occupancy and revenue." },
+      { number: "03", text: "Choose pricing based on your rooms." },
     ],
     windows: [
       {
@@ -144,11 +100,7 @@ export const panels = [
           { label: "Pricing", value: "By number of rooms" },
         ],
         lines: [
-          {
-            label: "Occupancy & revenue reports",
-            value: "Ready-made",
-            tone: "green",
-          },
+          { label: "Occupancy & revenue", value: "Ready-made reports", tone: "green" },
           { label: "Export & filters", value: "Included", tone: "lime" },
         ],
         stages: ["Dirty", "Cleaning", "Ready"],

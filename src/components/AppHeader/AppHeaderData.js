@@ -36,7 +36,7 @@ export const logo = {
 // Header CTA.
 export const ctas = {
   primary: 'Book a Demo',
-  primaryHref: '/demo/'
+  primaryHref: '/book-a-demo/'
 }
 
 // Main navigation.
@@ -184,7 +184,7 @@ export const solutions = {
           items: [
             page("New to Hotel Software", "/solutions/first-hotel-pms/"),
             page("Switching to SaaSBeds", "/solutions/switch-hotel-software/"),
-            page("Onboarding & Training", "/solutions/onboarding/"),
+            page("Onboarding & Training", "/onboarding/"),
           ],
         },
       ],
@@ -287,7 +287,7 @@ export const company = {
       label: 'Company',
       items: [
         page('About Us', '/about-us/'),
-        page('News & Press', '/press/')
+        page('News & Press', '/news/')
       ]
     },
     {
@@ -300,8 +300,8 @@ export const company = {
     {
       label: "Get in Touch",
       items: [
-        page('Contact Us', '/contact/'),
-        page('Book a Demo', '/demo/')
+        page('Contact Us', '/contact-us/'),
+        page('Book a Demo', '/book-a-demo/')
       ]
     }
   ],

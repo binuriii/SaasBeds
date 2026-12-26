@@ -1,0 +1,122 @@
+/* Pricing plans. Tokens, radius, padding and font sizes follow the other sections;
+   section padding and curved edges come from <CurvedSection>; heading + lead use global h2 / .lead. */
+.pp {
+  --pp-gap: clamp(16px, 2vw, 32px);
+  --pp-radius: clamp(24px, 3vw, 38px);
+  --pp-pad: clamp(22px, 2.3vw, 34px);
+  --pp-ink: var(--color-black, #101010);
+  --pp-white: var(--color-white, #fff);
+  --pp-blue: var(--color-blue-dark, #153c94);
+  --pp-blue-deep: color-mix(in srgb, var(--pp-blue) 70%, #000);
+  --pp-muted: var(--color-text-muted, #666b75);
+  --pp-line: #e3e6e5;
+  --pp-green: #2fa56f;
+  --pp-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  width: 100%;
+  color: var(--pp-ink);
+  font-family: var(--font-primary, inherit);
+}
+.pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
+
+/* Heading: left aligned */
+.pp__heading { padding-top: 5vh; margin-bottom: clamp(24px, 3.8vw, 44px); text-align: left; }
+.pp__heading h2 { margin: 0; max-width: 18ch; text-align: left; text-wrap: balance; }
+.pp__heading .lead { max-width: 52ch; margin: var(--space-2, 16px) 0 0; color: var(--pp-muted); text-align: left; }
+
+/* Room picker */
+.pp__rooms { display: flex; flex-direction: column; align-items: center; margin-bottom: clamp(24px, 3vw, 40px); text-align: center; }
+.pp__rooms-box {
+  display: inline-flex; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 12px 14px 12px 22px;
+  border: 1px solid var(--pp-line); border-radius: 24px; background: #fff;
+  box-shadow: 0 8px 30px rgba(23, 44, 61, 0.06);
+}
+.pp__rooms-label { display: inline-flex; align-items: center; gap: 12px; color: var(--pp-blue); font-size: clamp(14px, 1.15=vw, 17px); font-weight: 500; }
+.pp__rooms-label svg { width: 24px; height: 24px; }
+.pp__stepper { display: flex; align-items: center; border: 1px solid var(--pp-line); border-radius: 16px; background: #f5f7fb; }
+.pp__stepper button {
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: transparent;
+  color: var(--pp-blue); font: inherit; font-size: 24px; cursor: pointer; transition: background 0.25s, opacity 0.25s;
+}
+.pp__stepper button:hover:not(:disabled) { background: rgba(21, 60, 148, 0.08); }
+.pp__stepper button:disabled { opacity: 0.35; cursor: default; }
+.pp__stepper input {
+  width: 64px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--pp-blue);
+  font: inherit; font-size: clamp(16px, 1.45vw, 20px); font-weight: 600; text-align: center; -moz-appearance: textfield; appearance: textfield;
+}
+.pp__stepper input::-webkit-outer-spin-button, .pp__stepper input::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+.pp__stepper input:focus-visible, .pp__stepper button:focus-visible, .pp-btn:focus-visible, .pp__foot a:focus-visible { outline: 2px solid var(--pp-blue); outline-offset: 3px; border-radius: 8px; }
+.pp .pp__rooms-note { width: 100%; margin: 14px auto 0; color: var(--pp-muted); font-size: 14px; text-align: center; }
+
+/* Cards */
+.pp__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pp-gap); align-items: stretch; }
+.pp-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--pp-pad);
+  border: 1px solid var(--pp-line); border-radius: var(--pp-radius); background: #fff; text-align: left;
+}
+.pp-card--featured {
+  border-color: transparent; color: #fff;
+  background: linear-gradient(160deg, var(--pp-blue), var(--pp-blue-deep));
+  box-shadow: 0 24px 60px rgba(21, 60, 148, 0.28);
+}
+.pp-card__badge {
+  position: absolute; top: -16px; right: 24px; padding: 9px 16px; border-radius: 999px;
+  background: #4cbf8b; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.pp-card__name { margin: 0; color: inherit; font-size: clamp(15px, 1vw, 20px); font-weight: 700; letter-spacing: 0.08em; text-align: left; text-transform: uppercase; }
+.pp-card:not(.pp-card--featured) .pp-card__name { color: var(--pp-blue); }
+.pp-card__price { display: flex; align-items: baseline; gap: 6px; min-height: clamp(64px, 6vw, 88px); margin-top: clamp(18px, 2vw, 28px); }
+.pp-card__currency { align-self: flex-start; margin-top: 0.5em; font-size: clamp(18px, 1.85vw, 26px); font-weight: 600; }
+.pp-card__amount { font-size: clamp(44px, 4.5vw, 72px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; animation: pp-pop 450ms var(--pp-ease); }
+.pp-card__per { color: var(--pp-muted); font-size: clamp(14px, 1.15vw, 16px); }
+.pp-card--featured .pp-card__per, .pp-card--featured .pp-card__sub { color: rgba(255, 255, 255, 0.72); }
+.pp-card__request, .pp-card__custom { margin: 0; font-size: clamp(26px, 4.5vw, 40px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
+.pp-card:not(.pp-card--featured) .pp-card__request, .pp-card:not(.pp-card--featured) .pp-card__custom { color: var(--pp-blue); }
+.pp-card__custom { margin-top: clamp(18px, 2vw, 28px); min-height: clamp(64px, 6vw, 88px); display: flex; align-items: center; }
+.pp-card__sub { margin: 8px 0 clamp(20px, 2.4vw, 32px); color: var(--pp-muted); font-size: 14px; }
+
+.pp-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 22px;
+  border-radius: 999px; background: var(--pp-blue-deep); color: #fff; font-size: clamp(14px, 1.15vw, 17px); font-weight: 600;
+  text-decoration: none; transition: transform 0.25s var(--pp-ease), background 0.25s, color 0.25s;
+}
+.pp-btn:hover { background: #0a0a0a; transform: translateY(-2px); }
+.pp-card--featured .pp-btn { background: #fff; color: var(--pp-blue); }
+.pp-card--featured .pp-btn:hover { background: #eef3ff; }
+
+.pp-card__list-title {
+  margin: clamp(22px, 2.6vw, 34px) 0 0; padding-top: clamp(20px, 2.2vw, 28px); border-top: 1px solid var(--pp-line);
+  color: var(--pp-blue); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-align: left;
+}
+.pp-card--featured .pp-card__list-title { border-color: rgba(255, 255, 255, 0.25); color: #fff; }
+.pp-card__list { display: grid; gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+.pp-card__list li { display: flex; align-items: flex-start; gap: 12px; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.4; }
+.pp-card__list svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; color: var(--pp-green); }
+.pp-card--featured .pp-card__list svg { color: #7fe3b0; }
+.pp-card__list--detail strong { display: block; color: var(--pp-blue); font-weight: 600; }
+.pp-card__list--detail small { display: block; margin-top: 6px; color: var(--pp-muted); font-size: 14px; line-height: 1.5; }
+.pp-card__note { margin: auto 0 0; padding-top: 24px; border-top: 1px solid var(--pp-line); color: var(--pp-muted); font-size: 14px; line-height: 1.6; }
+.pp-card__list--detail + .pp-card__note { margin-top: 24px; }
+.pp .pp__foot { width: 100%; max-width: none; margin: clamp(20px, 2.4vw, 32px) auto 0; color: var(--pp-muted); font-size: 14px; text-align: center; }
+.pp__foot a { color: var(--pp-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+@keyframes pp-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Reveal */
+.pp__reveal { opacity: 1; transform: none; }
+.pp--js .pp__reveal { opacity: 0; transform: translateY(28px); transition: opacity 800ms var(--pp-ease), transform 900ms var(--pp-ease); transition-delay: calc(var(--i, 0) * 110ms); }
+.pp--js.pp--visible .pp__reveal { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  .pp__grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .pp-card--featured { margin-top: 12px; }
+}
+@media (max-width: 900px) { .pp__heading { padding-top: 0; } }
+@media (max-width: 520px) {
+  .pp__rooms-box { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; }
+  .pp__stepper { justify-content: space-between; }
+  .pp__stepper input { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp *, .pp *::before, .pp *::after { animation: none !important; transition: none !important; }
+  .pp__reveal, .pp--js .pp__reveal { opacity: 1; transform: none; }
+}

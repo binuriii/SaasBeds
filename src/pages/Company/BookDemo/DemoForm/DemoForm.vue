@@ -12,7 +12,7 @@ const router = useRouter()
 const sending = ref(false)
 const error = ref('')
 const form = reactive({
-  name: '', property: '', type: '', rooms: '', city: '', phone: '', email: '', interests: [], agree: false
+  name: '', property: '', type: '', rooms: '', city: '', phone: '', email: '', interests: [], agree: false, extra: ''
 })
 
 const fields = [
@@ -43,7 +43,7 @@ const submit = async () => {
     sessionStorage.setItem('demoSubmitted', '1')
     router.push(demoThankYouPath)
   } catch {
-    error.value = 'Sorry, your request was not sent. Please try again.'
+    error.value = 'Sorry, your request was not sent. Please try again or call 0112 000 562.'
   } finally {
     sending.value = false
   }
@@ -69,6 +69,8 @@ const submit = async () => {
             <input v-else :id="`df-${f.key}`" v-model="form[f.key]" :type="f.type || 'text'" :autocomplete="f.auto" :min="f.type === 'number' ? 1 : undefined" required />
           </div>
 
+          <!-- Hidden from people. Bots fill it in and are ignored. -->
+          <input v-model="form.extra" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none" />
           <fieldset class="df__full df__checks">
             <legend>Interested in</legend>
             <label v-for="item in interests" :key="item">

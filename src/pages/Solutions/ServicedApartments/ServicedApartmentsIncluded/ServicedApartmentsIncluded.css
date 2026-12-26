@@ -145,7 +145,6 @@
   min-height: 338px;
   overflow: hidden;
   padding: clamp(20px, 2.5vw, 38px);
-  background: linear-gradient(145deg, #c9d7cf, #dce9fa);
   border-radius: calc(var(--sarw-radius) * 0.7);
   margin: 10px;
 }
@@ -158,10 +157,11 @@
   height: 100%;
   object-fit: cover;
   user-select: none;
-  opacity: 0.88;
+  opacity: 1;
 }
 
 .sarw-scene__shade {
+  display: none;
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -381,13 +381,6 @@
 .sarw--animated .is-visible .sarw-win {
   opacity: 1;
   transition: opacity 800ms var(--ease) 300ms;
-}
-
-.sarw-demo-note {
-  font-size: 12px;
-  color: var(--sarw-muted);
-  margin-top: 14px;
-  text-align: center;
 }
 
 @media (max-width: 1100px) {

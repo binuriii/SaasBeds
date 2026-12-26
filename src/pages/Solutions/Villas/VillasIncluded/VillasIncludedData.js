@@ -4,41 +4,32 @@ const local = import.meta.glob(
 );
 
 const resolveImage = (name) => {
-  const stem = (v) => v.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase();
+  const stem = (v) =>
+    v.split("/").pop().replace(/\.[^.]+$/, "").toLowerCase();
+
   const key = Object.keys(local).find((k) => stem(k) === stem(name));
   return key ? local[key] : "";
 };
 
-// Illustrative preview and fictional example data, not live villa records.
 export const includedHeading = {
   title: "What's included",
-  description:
-    "Direct bookings on a free website, channel sync, payments, housekeeping and mobile portfolio control in one login.",
+  description: "Bookings, payments and villa operations in one platform.",
 };
 
 export const panels = [
   {
     id: "booking-channels",
-    label: "01 · Bookings & sync",
+    label: "01 · Bookings",
     title: "Website & channel manager",
     image: resolveImage("VillaIncluded1"),
     steps: [
-      {
-        number: "01",
-        text: "Booking engine and free website — take direct bookings on your own villa website with seasonal rates.",
-      },
-      {
-        number: "02",
-        text: "Channel manager — sync Airbnb and Booking.com on one shared calendar without double bookings.",
-      },
-      {
-        number: "03",
-        text: "Seasonal Rate Manager — adjust peak and off-peak villa pricing in one rate table.",
-      },
+      { number: "01", text: "Accept direct bookings through your free website." },
+      { number: "02", text: "Sync Airbnb and Booking.com automatically." },
+      { number: "03", text: "Manage seasonal villa rates." },
     ],
     windows: [
       {
-        title: "Free website & booking engine",
+        title: "Website & booking engine",
         tag: "Example",
         fields: [
           { label: "Website", value: "Included free" },
@@ -49,10 +40,10 @@ export const panels = [
         ],
       },
       {
-        title: "Channel manager sync",
+        title: "Channel manager",
         tag: "Example",
         lines: [
-          { label: "Airbnb & Booking.com", value: "One shared calendar", tone: "green" },
+          { label: "Airbnb & Booking.com", value: "Connected", tone: "green" },
           { label: "Availability", value: "Auto-updated", tone: "lime" },
         ],
       },
@@ -60,22 +51,13 @@ export const panels = [
   },
   {
     id: "payments-housekeeping",
-    label: "02 · Stays & turnaround",
+    label: "02 · Operations",
     title: "Payments & housekeeping",
     image: resolveImage("VillaIncluded2"),
     steps: [
-      {
-        number: "01",
-        text: "Payments and balances — track deposits and outstanding guest balances per booking.",
-      },
-      {
-        number: "02",
-        text: "Housekeeping board — schedule cleaning between stays so every villa is ready before check-in.",
-      },
-      {
-        number: "03",
-        text: "Arrival readiness — keep check-in and check-out schedules clear across every stay.",
-      },
+      { number: "01", text: "Track guest deposits and balances." },
+      { number: "02", text: "Schedule cleaning between stays." },
+      { number: "03", text: "Keep villas ready for check-in." },
     ],
     windows: [
       {
@@ -83,7 +65,7 @@ export const panels = [
         tag: "Example",
         fields: [
           { label: "Deposit", value: "Recorded" },
-          { label: "Balance", value: "Tracked per booking" },
+          { label: "Balance", value: "Tracked" },
         ],
         lines: [
           { label: "Payment status", value: "Up to date", tone: "green" },
@@ -93,8 +75,8 @@ export const panels = [
         title: "Housekeeping board",
         tag: "Example",
         lines: [
-          { label: "Between-stay clean", value: "Scheduled", tone: "lime" },
-          { label: "Villa readiness", value: "Clean & verified", tone: "green" },
+          { label: "Cleaning", value: "Scheduled", tone: "lime" },
+          { label: "Villa readiness", value: "Ready", tone: "green" },
         ],
         stages: ["Check-out", "Cleaning", "Ready"],
         active: 2,
@@ -103,22 +85,13 @@ export const panels = [
   },
   {
     id: "mobile-switcher",
-    label: "03 · Mobile & portfolio",
+    label: "03 · Portfolio",
     title: "Mobile app & switcher",
     image: resolveImage("VillaIncluded3"),
     steps: [
-      {
-        number: "01",
-        text: "Mobile app — manage your villa bookings, stays and daily schedule straight from your phone.",
-      },
-      {
-        number: "02",
-        text: "Property switcher — move between one villa or a whole portfolio from a single login.",
-      },
-      {
-        number: "03",
-        text: "Unified overview — monitor occupancy, arrivals and balances across every property.",
-      },
+      { number: "01", text: "Manage bookings from your phone." },
+      { number: "02", text: "Switch between multiple villas easily." },
+      { number: "03", text: "Monitor your entire portfolio." },
     ],
     windows: [
       {
