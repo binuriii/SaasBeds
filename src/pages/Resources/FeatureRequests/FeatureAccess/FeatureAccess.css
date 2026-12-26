@@ -16,6 +16,7 @@
 }
 
 .fr-access__intro .lead {
+  padding-bottom: 5vh;
   max-width: 46ch;
   margin: var(--space-2) 0 0;
 }

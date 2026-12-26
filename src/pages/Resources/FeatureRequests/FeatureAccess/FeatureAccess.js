@@ -8,28 +8,16 @@ export const accessHeading = {
 
 export const accessPoints = [
   {
-    title: 'Open it from the Help menu',
-    text: 'The Feature requests item in the console Help menu opens the portal already signed in, using your SaaSBeds login.'
-  },
-  {
-    title: 'Anyone can browse',
-    text: 'Signed-in customers can submit, vote and comment.'
-  },
-  {
     title: 'You choose who sees it',
-    text: 'Your Super Admin chooses which staff roles see the menu item.'
-  },
-  {
-    title: 'Moderated by our team',
-    text: 'SaaSBeds staff moderate, merge duplicates and set statuses.'
-  },
-  {
-    title: 'Told when things change',
-    text: 'Status changes send an email and a console notification to everyone who voted.'
+    text: 'Your Super Admin picks which staff roles get the menu item.'
   },
   {
     title: 'Suggest in context',
-    text: 'A Suggest an improvement button on each console module opens the form with the category already chosen.'
+    text: 'Send an idea from any console module, with the category already chosen.'
+  },
+  {
+    title: 'Told when things change',
+    text: 'Voters get an email and console alert when the status changes.'
   }
 ]
 
