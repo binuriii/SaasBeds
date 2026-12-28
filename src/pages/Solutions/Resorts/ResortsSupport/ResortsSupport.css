@@ -266,3 +266,37 @@
     transform: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .hsp-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .hsp-section .hsp { max-width: none; margin-inline: 0; padding-inline: 0; }
+  /* photo on top, text below */
+  .hsp .hsp__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* no scroll reveal */
+  .hsp.hsp [data-hsp-reveal] { opacity: 1; transform: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .hsp .hsp__photo { min-height: 420px; }
+  .hsp .hsp__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .hsp .hsp__heading .lead { font-size: 19px; line-height: 29px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .hsp .hsp__photo { min-height: 360px; }
+  .hsp .hsp__heading h2 { max-width: none; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .hsp .hsp__heading .lead { max-width: none; font-size: 17px; line-height: 26px; }
+  .hsp .hsp__cta { width: 100%; justify-content: center; min-height: 50px; font-size: 15px; }
+  .hsp .hsp__cards { grid-template-columns: minmax(0, 1fr); }
+  .hsp .hsp-card h3 { font-size: 18px; }
+  .hsp .hsp-card p { font-size: 15px; line-height: 23px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .hsp .hsp__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .hsp .hsp__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+}
