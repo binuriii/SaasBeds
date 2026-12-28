@@ -310,4 +310,58 @@ onBeforeUnmount(() => window.removeEventListener('resize', onScroll))
     clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: one card per view ---------- */
+@media (max-width: 1024px) {
+  .t-card { flex-basis: 100%; min-width: 0; height: auto; }
+  .t-card__body { min-width: 0; gap: 24px; }
+  .t-card__quote { max-width: none; }
+}
+
+/* ---------- tablets: bigger text, less padding ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .testimonials.section { padding-block: 48px; }
+  .testimonials__head { margin-bottom: 28px; }
+  .testimonials .testimonials__title { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+
+  .t-card { grid-template-columns: minmax(0, 1fr) 46%; grid-template-rows: auto; min-height: 360px; }
+  .t-card__body { padding: 28px; }
+  .t-card__quote { font-size: 20px; line-height: 1.45; }
+  .t-card__role { font-size: 22px; }
+  .t-card__org { font-size: 16px; }
+}
+
+/* ---------- phones: text on top, photo below ---------- */
+@media (max-width: 599px) {
+  .testimonials { --t-btn-size: 44px; }
+  .testimonials.section { padding-block: 36px; }
+  .testimonials__head { gap: 16px; margin-bottom: 20px; }
+  .testimonials__nav { width: 100%; justify-content: flex-end; }
+  .testimonials .testimonials__title { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+
+  .t-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .t-card__body { gap: 20px; padding: 22px 20px; }
+  .t-card__quote { font-size: 18px; line-height: 1.5; }
+  .t-card__role { font-size: 20px; }
+  .t-card__org { font-size: 15px; }
+  .t-card__media { height: clamp(190px, 56vw, 300px); margin: 0; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .testimonials { --t-card-h: 480px; --t-btn-size: 60px; }
+  .testimonials .testimonials__title { font-size: 68px; }
+  .t-card__quote { font-size: 21px; line-height: 1.45; }
+  .t-card__role { font-size: 26px; }
+  .t-card__org { font-size: 18px; }
+}
+
+/* ---------- touch screens: no hover zoom ---------- */
+@media (hover: none) {
+  .testimonials__btn:hover:not(:disabled) { background: var(--t-btn-active); border-color: var(--t-btn-active); transform: none; }
+}
 </style>
