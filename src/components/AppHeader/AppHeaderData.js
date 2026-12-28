@@ -36,7 +36,7 @@ export const logo = {
 // Header CTA.
 export const ctas = {
   primary: 'Book a Demo',
-  primaryHref: '/demo/'
+  primaryHref: '/book-a-demo/'
 }
 
 // Main navigation.
@@ -184,7 +184,7 @@ export const solutions = {
           items: [
             page("New to Hotel Software", "/solutions/first-hotel-pms/"),
             page("Switching to SaaSBeds", "/solutions/switch-hotel-software/"),
-            page("Onboarding & Training", "/solutions/onboarding/"),
+            page("Onboarding & Training", "/onboarding/"),
           ],
         },
       ],
@@ -250,7 +250,6 @@ export const resources = {
       items: [
         page("Blog", "/blog/"),
         page("Guides & eBooks", "/guides/"),
-        page("Glossary", "/glossary/"),
       ],
     },
     {
@@ -263,10 +262,10 @@ export const resources = {
     {
       label: "Support",
       items: [
-        page("Help Centre", "https://help.saasbeds.com"),
+        page("Help Center", "/help/"),
         page("FAQs", "/faq/"),
         page("Product Updates", "/product-updates/"),
-        page("Feature Requests", "https://requests.saasbeds.com"),
+        page("Feature Requests", "/feature-requests/"),
         page("App Download", "/app/"),
       ],
     },
@@ -288,7 +287,7 @@ export const company = {
       label: 'Company',
       items: [
         page('About Us', '/about-us/'),
-        page('News & Press', '/press/')
+        page('News & Press', '/news/')
       ]
     },
     {
@@ -301,8 +300,8 @@ export const company = {
     {
       label: "Get in Touch",
       items: [
-        page('Contact Us', '/contact/'),
-        page('Book a Demo', '/demo/')
+        page('Contact Us', '/contact-us/'),
+        page('Book a Demo', '/book-a-demo/')
       ]
     }
   ],

@@ -36,7 +36,7 @@ export const contactFaq = {
       id: 'contact-2',
       question: 'What is the SaaSBeds email?',
       answer:
-        'Our official contact email address is pending confirmation.'
+        'You can reach our general team at info@sepova.com or our support team at support@sepova.com.'
     },
     {
       id: 'contact-3',
@@ -48,7 +48,7 @@ export const contactFaq = {
       id: 'contact-4',
       question: 'Can I email SaaSBeds support?',
       answer:
-        'The dedicated support email address is pending confirmation. Existing customers can contact support by phone or through the help centre.'
+        'Yes. Existing customers can email support@sepova.com, call our local support lines, or use the help centre for assistance.'
     },
     {
       id: 'contact-5',

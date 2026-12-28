@@ -11,8 +11,8 @@ export const demoIntro = {
 }
 export const demoPrivacyHref = '/privacy-policy'
 export const demoThankYouPath = '/demo-thank-you'
-// TODO: the URL that receives the form (your backend or form service).
-export const demoEndpoint = ''
+// public/demo-request.php emails the form to the team.
+export const demoEndpoint = '/demo-request.php'
 
 export const propertyTypes = ['Hotel', 'Boutique hotel', 'Resort', 'Guesthouse', 'Villa', 'Hostel', 'Other']
 // TODO [confirm]: match these to your real products.
@@ -33,7 +33,7 @@ export const sideImage = { src: img('DemoSide.jpg'), alt: 'Hotel team using SaaS
 // Use the customer's own words, rating, photo and date. Set text to '' to hide the card.
 // Photo goes in the same Customers folder.
 export const customerQuote = {
-  text: 'Add a real customer quote here.',
+  text: '',
   author: 'Customer name',
   property: 'Property name',
   avatar: img('Avatar.jpg'),

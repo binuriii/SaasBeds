@@ -16,7 +16,7 @@ export const hero = {
   primaryText: "Book a demo",
   primaryHref: "https://saasbeds.com/book-a-demo/",
   secondaryText: "Contact us",
-  secondaryHref: "https://saasbeds.com/contact/",
+  secondaryHref: "https://saasbeds.com/contact-us/",
 };
 
 export const closingCta = {

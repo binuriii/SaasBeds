@@ -1,5 +1,6 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
+import { applyRouteSeo } from './seo.js'
 import Home from './pages/Home/Home.vue'
 import PlatformOverview from './pages/Platform/PlatformOverview/PlatformOverview.vue'
 import PropertyManagementSystem from './pages/Platform/PropertyManagementSystem/PropertyManagementSystem.vue'
@@ -48,13 +49,16 @@ import HotelWebsiteDesign from "./pages/Solutions/HotelWebsiteDesign/HotelWebsit
 import HotelDigitalMarketing from "./pages/Solutions/HotelDigitalMarketing/HotelDigitalMarketing.vue";
 
 import Blog from './pages/Resources/Blog/Blog.vue'
+import BlogArticle from './pages/Resources/Blog/BlogArticle/BlogArticle.vue'
 import CustomerStories from './pages/Resources/CustomerStories/CustomerStories.vue'
-import CustomerStoryDetails from './pages/Resources/CustomerStories/CustomerStoryDetails/CustomerStoryDetails.vue'
-import Glossary from './pages/Resources/Glossary/Glossary.vue'
 import Guides from './pages/Resources/Guides/Guides.vue'
 import Integrations from './pages/Resources/Integrations/Integrations.vue'
+import HelpCenter from './pages/Resources/HelpCenter/HelpCenter.vue'
+import FAQ from "./pages/Resources/FAQ/FAQ.vue";
 import ProductUpdates from './pages/Resources/ProductUpdates/ProductUpdates.vue'
 import ResourcesOverview from './pages/Resources/ResourcesOverview/ResourcesOverview.vue'
+import FeatureRequests from './pages/Resources/FeatureRequests/FeatureRequests.vue'
+import AppDownload from './pages/Resources/AppDownload/AppDownload.vue'
 
 import AboutUs from './pages/Company/AboutUs/AboutUs.vue'
 import PartnersResellers from './pages/Company/PartnersResellers/PartnersResellers.vue'
@@ -62,9 +66,12 @@ import ContactUs from './pages/Company/ContactUs/ContactUs.vue'
 import NewsPress from './pages/Company/NewsPress/NewsPress.vue'
 import Careers from './pages/Company/Careers/Careers.vue'
 import BookDemo from './pages/Company/BookDemo/BookDemo.vue'
+import DemoThankYou from './pages/Company/BookDemo/DemoThankYou.vue'
 import Pricing from "./pages/Pricing/Pricing.vue";
+import PrivacyPolicy from './pages/Legal/PrivacyPolicy.vue'
+import CookiePolicy from './pages/Legal/CookiePolicy.vue'
 
-export default createRouter({
+const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
@@ -243,7 +250,7 @@ export default createRouter({
       component: SwitchHotelSoftware
     },
     {
-      path: '/solutions/onboarding',
+      path: '/onboarding',
       name: 'onboarding',
       component: Onboarding
     },
@@ -288,21 +295,17 @@ export default createRouter({
       name: 'blog',
       component: Blog,
     },
+    {
+      path: '/blog/:slug',
+      name: 'blog-article',
+      component: BlogArticle,
+    },
         {
       path: '/customers/',
       name: 'customer-stories',
       component: CustomerStories,
     },
-    {
-      path: '/customers/:hotel',
-      name: 'customer-story-detail',
-      component: CustomerStoryDetails
-    },
-    {
-      path: '/glossary/',
-      name: 'glossary',
-      component: Glossary,
-    },
+
     {
       path: '/guides/',
       name: 'guides',
@@ -313,11 +316,34 @@ export default createRouter({
       name: 'integrations',
       component: Integrations,
     },
+
     {
+      path: '/help',
+      name: 'help-centre',
+      component: HelpCenter,
+    },
+
+    {
+      path: "/faq/",
+      name: "faq",
+      component: FAQ,
+    },
+   {
       path: '/product-updates/',
       name: 'product-updates',
       component: ProductUpdates,
     },
+     {
+      path: '/feature-requests/',
+      name: 'feature-requests',
+      component: FeatureRequests
+    },
+    {
+      path: '/app/',
+      name: 'app-download',
+      component: AppDownload
+    },
+
     {
       path: '/resources/',
       name: 'resources-overview',
@@ -325,8 +351,7 @@ export default createRouter({
     },
 
     {
-      path: '/about',
-      alias: '/about-us',
+      path: '/about-us',
       name: 'about',
       component: AboutUs
     },
@@ -339,13 +364,13 @@ export default createRouter({
     },
 
     {
-      path: '/contact',
+      path: '/contact-us',
       name: 'contact',
       component: ContactUs
     },
 
     {
-      path: '/press',
+      path: '/news',
       name: 'press',
       component: NewsPress
     },
@@ -358,7 +383,7 @@ export default createRouter({
     },
 
     {
-      path: '/demo',
+      path: '/book-a-demo',
       name: 'demo',
       component: BookDemo
     },
@@ -378,6 +403,17 @@ export default createRouter({
       name: "pricing",
       component: Pricing,
     },
+
+    { path: '/demo-thank-you', name: 'demo-thank-you', component: DemoThankYou },
+    { path: '/privacy-policy', name: 'privacy-policy', component: PrivacyPolicy },
+    { path: '/cookie-policy', name: 'cookie-policy', component: CookiePolicy },
+
+    // Old addresses. The server should also send a 301 for each of these.
+    { path: '/about', redirect: '/about-us/' },
+    { path: '/contact', redirect: '/contact-us/' },
+    { path: '/press', redirect: '/news/' },
+    { path: '/demo', redirect: '/book-a-demo/' },
+    { path: '/solutions/onboarding', redirect: '/onboarding/' },
 
     {
       path: '/:pathMatch(.*)*',
@@ -413,3 +449,9 @@ export default createRouter({
     }
   }
 })
+
+router.afterEach((to) => {
+  applyRouteSeo(to)
+})
+
+export default router

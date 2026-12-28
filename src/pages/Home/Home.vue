@@ -15,7 +15,11 @@ import MeeetAITeam from './MeetAITeam/MeetAITeam.vue'
 import BookingEngine from './BookingEngine/BookingEngine.vue'
 import AppShowcase from '../../components/AppShowcase/AppShowcase.vue'
 
-onMounted(() => { document.title = homeMeta.title })
+onMounted(() => {
+  document.title = homeMeta.title
+  const metaDesc = document.querySelector('meta[name="description"]')
+  if (metaDesc) metaDesc.setAttribute('content', homeMeta.description)
+})
 </script>
 
 <template>

@@ -1,0 +1,144 @@
+/* Feature Requests: shared tokens and helpers.
+   Section padding, container, h2, .lead, .btn and inputs come from the global CSS. */
+
+.fr {
+  --fr-gap: clamp(12px, 1.6vw, 24px);
+  --fr-radius: clamp(24px, 3vw, 42px);
+  --fr-pad: clamp(20px, 2.5vw, 36px);
+  --fr-blue: var(--color-blue-dark, #153c94);
+  --fr-line: #eef0f3;
+  --fr-frame: #e9edf1;
+
+  --st-gathering: #4f86c6;
+  --st-review: #9b6fb0;
+  --st-planned: #153c94;
+  --st-progress: #b07d00;
+  --st-completed: #2f8f55;
+  --st-possible: #1b8fa6;
+  --st-notplanned: #7b838f;
+
+  width: 100%;
+  min-width: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-primary);
+}
+
+.fr *,
+.fr *::before,
+.fr *::after {
+  box-sizing: border-box;
+}
+
+.fr__head {
+  margin-bottom: clamp(24px, 4vw, 56px);
+  text-align: center;
+}
+
+.fr__head > * {
+  margin-inline: auto;
+}
+
+.fr__head h2 {
+  margin: 0 auto var(--space-2);
+}
+
+.fr__head .lead {
+  max-width: 56ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.fr-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--fr-pad);
+  background: var(--color-white);
+  border-radius: var(--fr-radius);
+}
+
+/* Status labels */
+
+.fr-status {
+  --c: var(--st-gathering);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 12%, #fff);
+  color: var(--c);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.fr-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fr-status--gathering { --c: var(--st-gathering); }
+.fr-status--review { --c: var(--st-review); }
+.fr-status--planned { --c: var(--st-planned); }
+.fr-status--progress { --c: var(--st-progress); }
+.fr-status--completed { --c: var(--st-completed); }
+.fr-status--possible { --c: var(--st-possible); }
+.fr-status--notplanned { --c: var(--st-notplanned); }
+
+.fr-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #f2f4f7;
+  color: rgba(0, 0, 0, 0.72);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Scroll reveal */
+
+.fr--animated [data-fr-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms var(--ease), transform 900ms var(--ease);
+}
+
+.fr--animated [data-fr-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--delay, 0ms);
+}
+
+.fr--animated [data-fr-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+.fr a:focus-visible,
+.fr button:focus-visible {
+  outline: 2px solid var(--fr-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr *,
+  .fr *::before,
+  .fr *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fr--animated [data-fr-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

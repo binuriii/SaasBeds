@@ -2,14 +2,37 @@
 import { computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { posts, categories, articlePath } from '../BlogArticle/BlogArticleData.js'
-import { libraryHeading, pageSize, blogImages, categoryHeadings, shortTitles } from './BlogLibraryData.js'
+import { libraryHeading, blogImages, shortTitles } from './BlogLibraryData.js'
+// Loads the Media Coverage styles from wherever that file sits inside src/
+import.meta.glob('/src/**/MediaCoverage.css', { eager: true })
 import './BlogLibrary.css'
+
+// One photo per article, named by post id (AI-01.jpg, HR-02.webp ...)
+const photos = import.meta.glob('../../../../assets/Resources/Blog/*.{png,jpg,jpeg,webp,avif}',
+  { eager: true, query: '?url', import: 'default' })
+const photoById = Object.fromEntries(
+  Object.entries(photos).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]))
+
+// Media Coverage photos (MediaCoverage1.jpg ...) plus the two resource photos
+const coverage = import.meta.glob(
+  '../../../../assets/Company/{PressReleases,MediaCoverage}/MediaCoverage*.{png,jpg,jpeg,webp,avif,svg}',
+  { eager: true, query: '?url', import: 'default' })
+const pool = [...new Set([
+  ...Object.keys(coverage).sort().map(path => coverage[path]),
+  ...Object.values(blogImages)
+])]
+// Own photo first, otherwise take the next one from the pool (stays the same when filtering)
+const photoFor = post => photoById[post.id] || pool[posts.indexOf(post) % pool.length]
 
 const route = useRoute()
 const router = useRouter()
 const root = ref(null)
+const track = ref(null)
 const query = ref('')
-const page = ref(1)
+const canPrev = ref(false)
+const canNext = ref(false)
+const tones = ['blue', 'lime', 'pink']
+
 const selected = computed(() => categories.includes(route.query.category) ? route.query.category : 'All')
 const filtered = computed(() => {
   const term = query.value.trim().toLowerCase()
@@ -18,27 +41,6 @@ const filtered = computed(() => {
     `${post.title} ${post.description} ${post.keyword} ${shortTitles[post.id] || ''}`.toLowerCase().includes(term)
   )
 })
-const totalPages = computed(() => Math.max(1, Math.ceil(filtered.value.length / pageSize)))
-const panels = computed(() => {
-  const offset = (page.value - 1) * pageSize
-  const items = filtered.value.slice(offset, offset + pageSize)
-  return Array.from({ length: Math.ceil(items.length / 2) }, (_, i) => {
-    const pair = items.slice(i * 2, i * 2 + 2)
-    const category = pair[0].category
-    const sameCategory = pair.every(post => post.category === category)
-    return {
-      id: pair[0].id,
-      category: sameCategory ? category : 'Hotel insights',
-      title: sameCategory ? categoryHeadings[category] : 'More ideas for your hotel',
-      image: blogImages[category],
-      articles: pair.map((post, j) => ({
-        ...post,
-        number: String(offset + i * 2 + j + 1).padStart(2, '0'),
-        shortTitle: shortTitles[post.id] || post.title
-      }))
-    }
-  })
-})
 
 function choose(category) {
   const next = { ...route.query }
@@ -46,105 +48,124 @@ function choose(category) {
   else next.category = category
   router.replace({ query: next, hash: route.hash })
 }
-
-function go(n) {
-  page.value = Math.min(totalPages.value, Math.max(1, n))
-  nextTick(() => root.value?.querySelector('.bll__tools')?.scrollIntoView({
-    block: 'start',
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  }))
-}
-
 function clearFilters() {
   query.value = ''
   choose('All')
 }
 
-watch([selected, query], () => { page.value = 1 })
+function updateEdges() {
+  const el = track.value
+  if (!el) return
+  canPrev.value = el.scrollLeft > 4
+  canNext.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+}
+function scrollByCard(dir) {
+  const el = track.value
+  const card = el?.querySelector('.mc__card')
+  if (!card) return
+  const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(el).columnGap) || 0)
+  el.scrollBy({ left: dir * step, behavior: 'smooth' })
+}
+
+// New filter or search: go back to the first card
+watch([selected, query], () => nextTick(() => {
+  if (track.value) track.value.scrollLeft = 0
+  updateEdges()
+}))
 
 let observer
-function observe() {
-  observer?.disconnect()
-  if (!root.value || !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  root.value.classList.add('bll--animated')
+onMounted(() => {
+  updateEdges()
+  window.addEventListener('resize', updateEdges)
+  if (!root.value || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  root.value.classList.add('mc--animated')
   observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting))
-  }, { threshold: 0.08 })
-  root.value.querySelectorAll('[data-bll-reveal]').forEach(el => observer.observe(el))
-}
-onMounted(observe)
-watch(panels, observe, { flush: 'post' })
-onBeforeUnmount(() => observer?.disconnect())
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible') })
+  }, { threshold: 0.12 })
+  root.value.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el))
+})
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  window.removeEventListener('resize', updateEdges)
+})
 </script>
 
 <template>
-  <section id="blog-library" class="bll-section section" aria-labelledby="bll-title">
+  <section id="blog-library" ref="root" class="mc section" aria-labelledby="bll-title">
     <div class="container">
-      <div ref="root" class="bll">
-        <header class="bll__heading" data-bll-reveal>
-          <h2 id="bll-title">{{ libraryHeading.title }}</h2>
-          <p class="lead">{{ libraryHeading.description }}</p>
-        </header>
+      <header class="mc__head" data-reveal>
+        <h2 id="bll-title">{{ libraryHeading.title }}</h2>
+        <p class="lead">{{ libraryHeading.description }}</p>
+      </header>
 
-        <div class="bll__tools">
-          <div class="bll__filters" role="group" aria-label="Filter articles">
-            <button v-for="category in categories" :key="category" type="button"
-              :class="{ 'is-active': selected === category }" :aria-pressed="selected === category"
-              @click="choose(category)">{{ category }}</button>
+      <div class="bll__tools" data-reveal>
+        <div class="bll__filters" role="group" aria-label="Filter articles">
+          <button v-for="category in categories" :key="category" type="button"
+            :class="{ 'is-active': selected === category }" :aria-pressed="selected === category"
+            @click="choose(category)">{{ category }}</button>
+        </div>
+        <label class="bll__search">
+          <span class="mc__sr">Search articles</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input v-model="query" type="search" placeholder="Search articles" />
+        </label>
+      </div>
+      <p class="bll__count" aria-live="polite">{{ filtered.length }} articles</p>
+
+      <div v-show="filtered.length" class="mc__controls" data-reveal>
+        <div class="mc__buttons">
+          <button type="button" class="mc__nav mc__nav--prev" aria-label="Previous articles" :disabled="!canPrev" @click="scrollByCard(-1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" class="mc__nav mc__nav--next" aria-label="Next articles" :disabled="!canNext" @click="scrollByCard(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div v-show="filtered.length" ref="track" class="mc__track" data-reveal style="--i:1" @scroll.passive="updateEdges">
+        <article v-for="(post, index) in filtered" :key="post.id" class="mc__card">
+          <RouterLink class="mc__media" :class="`mc__tone--${tones[index % 3]}`" :to="articlePath(post)" tabindex="-1" aria-hidden="true">
+            <img v-if="photoFor(post)" class="mc__photo" :src="photoFor(post)" alt="" loading="lazy" decoding="async" />
+            <span class="mc__ui">
+              <span class="mc__ui-head">
+                <span class="mc__ui-logo">{{ post.category.charAt(0) }}</span>
+                <span class="mc__ui-who">
+                  <strong>{{ post.category }}</strong>
+                  <small>{{ post.readingTime }} min read</small>
+                </span>
+              </span>
+              <span class="mc__ui-box">
+                <span class="mc__bar mc__bar--head"></span>
+                <span class="mc__bar mc__bar--head mc__bar--short"></span>
+                <span class="mc__bar"></span>
+                <span class="mc__bar mc__bar--mid"></span>
+                <span class="mc__bar mc__bar--short"></span>
+              </span>
+              <span class="mc__ui-row">
+                <span class="mc__ui-chip mc__ui-chip--dark">Read article</span>
+                <span class="mc__ui-chip">{{ post.category }}</span>
+              </span>
+            </span>
+          </RouterLink>
+
+          <div class="mc__copy">
+            <p class="mc__meta">
+              <span>{{ post.category }}</span>
+              <span aria-hidden="true">·</span>
+              <time v-if="post.date" :datetime="post.date">{{ post.date }}</time>
+              <span v-else>{{ post.readingTime }} min read</span>
+            </p>
+            <h3 class="mc__title">{{ post.title }}</h3>
+            <RouterLink class="mc__link" :to="articlePath(post)" :aria-label="`Read ${post.title}`">Read article</RouterLink>
           </div>
-          <label class="bll__search">
-            <span class="bll__sr">Search articles</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-            <input v-model="query" type="search" placeholder="Search articles" />
-          </label>
-        </div>
-        <p class="bll__count" aria-live="polite">{{ filtered.length }} articles</p>
+        </article>
+      </div>
 
-        <div v-if="panels.length" class="bll__frame">
-          <article v-for="panel in panels" :key="panel.id" class="bll-panel" data-bll-reveal>
-            <div class="bll-copy">
-              <div class="bll-copy__top"><span class="bll-pill">{{ panel.category }}</span></div>
-              <h3>{{ panel.title }}</h3>
-              <ol class="bll-steps">
-                <li v-for="(post, index) in panel.articles" :key="post.id" class="bll-step" :style="{ '--index': index }">
-                  <RouterLink :to="articlePath(post)" :aria-label="post.title">
-                    <span class="bll-step__num" aria-hidden="true">{{ post.number }}</span>
-                    <span class="bll-step__text">{{ post.shortTitle }}</span>
-                  </RouterLink>
-                </li>
-              </ol>
-            </div>
-
-            <div class="bll-scene">
-              <img v-if="panel.image" :src="panel.image" class="bll-scene__image" alt="" loading="lazy" decoding="async" />
-              <div class="bll-scene__shade" aria-hidden="true"></div>
-              <div class="bll-stack">
-                <RouterLink v-for="(post, index) in panel.articles" :key="post.id" :to="articlePath(post)"
-                  class="bll-win" :style="{ '--index': index }" :aria-label="`Read ${post.title}`">
-                  <div class="bll-win__head">
-                    <span class="bll-win__brand"><i class="bll-dot" aria-hidden="true"></i>{{ post.category }}</span>
-                    <span class="bll-tag">{{ post.readingTime }} min read</span>
-                  </div>
-                  <div class="bll-win__body">
-                    <h4>{{ post.title }}</h4>
-                  </div>
-                  <time v-if="post.date" class="bll-win__date" :datetime="post.date">{{ post.date }}</time>
-                </RouterLink>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div v-else class="bll__empty">
-          <h3>No articles found</h3>
-          <p>Try another keyword or category.</p>
-          <button type="button" @click="clearFilters">Clear filters</button>
-        </div>
-        <nav v-if="totalPages > 1" class="bll__pagination" aria-label="Blog pagination">
-          <button type="button" :disabled="page === 1" @click="go(page - 1)">Previous</button>
-          <span>Page {{ page }} of {{ totalPages }}</span>
-          <button type="button" :disabled="page === totalPages" @click="go(page + 1)">Next</button>
-        </nav>
+      <div v-if="!filtered.length" class="bll__empty">
+        <h3>No articles found</h3>
+        <p>Try another keyword or category.</p>
+        <button type="button" @click="clearFilters">Clear filters</button>
       </div>
     </div>
   </section>
