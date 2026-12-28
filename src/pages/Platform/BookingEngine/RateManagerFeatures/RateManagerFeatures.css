@@ -832,3 +832,74 @@
   }
 
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* side padding on the outer section only */
+  .rmf-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .rmf-section .rmf { max-width: none; margin-inline: 0; padding-inline: 0; }
+
+  .rmf .rmf__heading { margin-bottom: 32px; }
+  .rmf .rmf-card__head { flex-wrap: wrap; }
+  .rmf .rmf-chips { justify-content: flex-start; }
+
+  /* no scroll reveal */
+  .rmf.rmf [data-rmf-reveal],
+  .rmf.rmf .rmf-stagger { opacity: 1; transform: none; translate: none; transition: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .rmf .rmf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "pricing pricing"
+      "packages extras"
+      "website website"
+      "builtin builtin";
+  }
+  .rmf .rmf-builtin__status { display: inline-flex; }
+
+  .rmf .rmf__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .rmf .rmf__heading .lead { font-size: 19px; line-height: 29px; }
+  .rmf .rmf-card h3 { font-size: 26px; line-height: 1.2; }
+  .rmf .rmf-card p { font-size: 16px; line-height: 25px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .rmf .rmf__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "pricing" "packages" "extras" "website" "builtin";
+    gap: 10px;
+    padding: 8px;
+  }
+  .rmf .rmf-card { padding: 18px; }
+
+  .rmf .rmf__heading h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .rmf .rmf__heading .lead { font-size: 17px; line-height: 26px; }
+  .rmf .rmf-card h3 { font-size: 24px; line-height: 1.2; }
+  .rmf .rmf-card p { max-width: none; font-size: 15px; line-height: 23px; }
+
+  /* rate table */
+  .rmf .rmf-rates { padding-inline: 10px; }
+  .rmf .rmf-rates__row { gap: 4px; }
+  .rmf .rmf-rates__row strong,
+  .rmf .rmf-rates__row span { font-size: 13px; }
+  .rmf .rmf-rates__row--head span { font-size: 10px; letter-spacing: 0.02em; }
+
+  .rmf .rmf-extras__row strong,
+  .rmf .rmf-website__item strong { white-space: normal; text-align: right; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .rmf .rmf__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .rmf .rmf__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .rmf .rmf-card h3 { font-size: clamp(24px, 1.8vw, 32px); line-height: 1.2; }
+  .rmf .rmf-card p { font-size: clamp(15px, 1.05vw, 18px); line-height: 1.55; }
+}
