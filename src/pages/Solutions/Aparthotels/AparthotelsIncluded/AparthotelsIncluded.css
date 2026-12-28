@@ -647,3 +647,58 @@
     translate: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .ahinc-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .ahinc-section .ahinc { max-width: none; margin-inline: 0; padding-inline: 0; }
+  .ahinc .ahinc__heading { margin-bottom: 32px; }
+  /* no scroll reveal */
+  .ahinc.ahinc [data-ahinc-reveal],
+  .ahinc.ahinc .ahinc-stagger { opacity: 1; transform: none; translate: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .ahinc .ahinc__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "units units"
+      "hk hk"
+      "audit guests"
+      "summary summary";
+  }
+  .ahinc .ahinc-summary__status { display: inline-flex; }
+  .ahinc .ahinc__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .ahinc .ahinc__heading .lead { font-size: 19px; line-height: 29px; }
+  .ahinc .ahinc-card h3 { font-size: 26px; line-height: 1.2; }
+  .ahinc .ahinc-card__head p { font-size: 16px; line-height: 25px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .ahinc .ahinc__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "units" "hk" "audit" "guests" "summary";
+    gap: 10px;
+    padding: 8px;
+  }
+  .ahinc .ahinc-card { min-height: 0; padding: 18px; }
+  .ahinc .ahinc__heading h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .ahinc .ahinc__heading .lead { font-size: 17px; line-height: 26px; }
+  .ahinc .ahinc-card h3 { font-size: 24px; line-height: 1.2; }
+  .ahinc .ahinc-card__head p { font-size: 15px; line-height: 23px; }
+  .ahinc .ahinc-rates { padding-inline: 12px; }
+  .ahinc .ahinc-rates__row { gap: 6px; }
+  .ahinc .ahinc-audit__row,
+  .ahinc .ahinc-guests__item { flex-wrap: wrap; }
+  .ahinc .ahinc-summary__name { font-size: 15px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .ahinc .ahinc__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .ahinc .ahinc__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .ahinc .ahinc-card h3 { font-size: clamp(24px, 1.8vw, 32px); line-height: 1.2; }
+  .ahinc .ahinc-card__head p { font-size: clamp(15px, 1.05vw, 18px); line-height: 1.55; }
+}
