@@ -141,3 +141,62 @@
   .feat__panel, .feat__minicard, .feat__text, .feat__body .feat__points li { opacity: 1; transform: none; }
   .feat__bg { transition: none; }
 }
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: one column, text under each card ---------- */
+@media (max-width: 1024px) {
+  .feat__grid { grid-template-columns: minmax(0, 1fr); }
+  .feat__list { display: none; }
+  .feat__cards { gap: var(--space-5); }
+  .feat__cap { display: grid; gap: var(--space-1); margin-top: var(--space-2); }
+  .feat__cap h3 span { margin-right: var(--space-1); font-weight: 400; }
+  .feat__cap .feat__points { margin-top: var(--space-1); }
+
+  /* card grows with its panel, so nothing is cut off */
+  .feat__card { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 320px; padding: var(--space-3); }
+  .feat__panel, .feat__minicard { opacity: 1; transform: none; }
+  .feat__mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feat__bg { transform: none; filter: blur(3px) saturate(1.05); }
+}
+
+/* ---------- tablets: bigger text, less padding ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  section.feat, div.feat { padding-block: 48px; }
+  .feat__card { min-height: 460px; }
+
+  .feat .feat__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .feat .feat__head .lead { font-size: 20px; line-height: 30px; }
+  .feat .feat__cap h3 { font-size: 30px; line-height: 1.2; }
+  .feat .feat__cap p,
+  .feat .feat__cap .feat__points li { font-size: 19px; line-height: 29px; }
+
+  .feat__minicard strong, .feat__foot strong { font-size: 15px; line-height: 22px; }
+  .feat__minicard small, .feat__foot small { font-size: 14px; line-height: 20px; }
+}
+
+/* ---------- phones: bigger text, less padding ---------- */
+@media (max-width: 599px) {
+  section.feat, div.feat { padding-block: 36px; }
+  .feat__card { min-height: 280px; padding: 14px; }
+  .feat__panel { gap: 8px; padding: 12px; }
+  .feat__minicard { padding: 8px; }
+  .feat__foot { flex-wrap: wrap; gap: 8px; padding: 10px; }
+
+  .feat .feat__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .feat .feat__head .lead { font-size: 18px; line-height: 28px; }
+  .feat .feat__cap h3 { font-size: 26px; line-height: 1.2; }
+  .feat .feat__cap p,
+  .feat .feat__cap .feat__points li { font-size: 17px; line-height: 26px; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .feat__card { height: 760px; }
+  .feat__panel { width: min(100%, 640px); }
+  .feat__head .lead, .feat__points li { font-size: 20px; line-height: 30px; }
+  .feat__minicard strong, .feat__foot strong { font-size: 16px; line-height: 24px; }
+  .feat__minicard small, .feat__foot small { font-size: 14px; line-height: 20px; }
+  .feat__title { font-size: 48px; }
+}
