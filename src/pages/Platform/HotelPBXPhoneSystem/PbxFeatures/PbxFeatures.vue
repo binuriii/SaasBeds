@@ -22,7 +22,7 @@ const reduced = usePbxMotion(root, paused, {
 <template>
 <section class="section pbxf-section" aria-labelledby="pbxf-title"><div class="container"><div ref="root" class="pbxf" :class="{'pbx--paused':paused || reduced}">
   <header class="pbxf-heading" data-pbx-reveal><h2 id="pbxf-title">{{ heading.title }}</h2><p class="lead">{{ heading.description }}</p></header>
-  <div class="pbxf-toolbar"><button v-if="!reduced" type="button" class="pbxf-pause" :aria-pressed="paused" @click="paused=!paused">{{ paused ? 'Resume motion' : 'Pause motion' }}</button></div>
+  <div class="pbxf-toolbar"></div>
   <div class="pbxf-grid">
     <article class="pbxf-card pbxf-profiles" data-pbx-reveal data-pbx-motion="profiles">
       <div class="pbxf-head"><h3>{{ profiles.title }}</h3><p>{{ profiles.description }}</p></div>
@@ -53,6 +53,5 @@ const reduced = usePbxMotion(root, paused, {
       <div class="pbxf-head"><h3>{{ offers.title }}</h3><p>{{ offers.description }}</p></div>
       <div class="pbxf-body"><div class="pbxf-offer-image"><div v-for="(item,i) in offers.items" :key="item.name" class="pbxf-offer-slide" :class="{'is-active':offer===i}" :aria-hidden="offer!==i"><img :src="item.image.src" :alt="item.image.alt" @error="fallbackPhoto($event,item.image.fallback)" loading="lazy" decoding="async" /></div><span class="pbxf-offer-badge">3CX</span></div><div class="pbxf-offer-progress" aria-hidden="true"><i :key="offer"></i></div><div class="pbxf-panel pbxf-offer-copy"><Transition name="pbxf-swap" mode="out-in"><div :key="offer"><small>{{ offers.items[offer].label }}</small><strong>{{ offers.items[offer].name }}</strong></div></Transition><div class="pbxf-dots"><button v-for="(item,i) in offers.items" :key="item.name" type="button" :aria-label="item.name" :aria-pressed="offer===i" :class="{'is-active':offer===i}" @click="offer=i"></button></div></div></div><span class="pbxf-note">Confirm integration with SaaSBeds</span>
     </article>
-  </div><p class="pbxf-demo">Illustrative PBX previews · Sample extension numbers, call records and statuses only</p>
-</div></div></section>
+  </div></div></div></section>
 </template>
