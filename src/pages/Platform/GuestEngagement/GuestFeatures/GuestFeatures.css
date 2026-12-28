@@ -500,12 +500,7 @@
   width: 22px;
   background: #153c94;
 }
-.gef-demo {
-  font-size: 11px;
-  text-align: center;
-  color: #62666e;
-  margin: 14px auto 0;
-}
+
 .gef-swap-enter-active,.gef-swap-leave-active {
   transition: opacity .3s var(--ge-ease),transform .3s var(--ge-ease);
 }
@@ -808,6 +803,214 @@
 @media (prefers-reduced-motion:reduce) {
   .gef .gef-offer-slide,.gef .gef-mini-flow span,.gef .gef-mail-dot {
     transition: none !important;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+
+  /* side padding on the outer section only */
+  .gef-section {
+    box-sizing: border-box;
+    padding-inline: var(--section-padding-x, 5vw);
+  }
+
+  .gef {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .gef .gef-heading {
+    margin-bottom: 32px;
+  }
+
+  /* no scroll reveal */
+  .gef.ge--animated [data-ge-reveal],
+  .gef [data-ge-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+
+  .gef .gef-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gef .gef-grid > .gef-card {
+    grid-column: span 1;
+    min-height: 420px;
+  }
+
+  .gef .gef-grid > .gef-profiles,
+  .gef .gef-grid > .gef-repeat {
+    grid-column: span 1;
+    min-height: 440px;
+  }
+
+  .gef .gef-grid > .gef-history,
+  .gef .gef-grid > .gef-email,
+  .gef .gef-grid > .gef-offers {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .gef .gef-heading h2 {
+    font-size: clamp(42px, 6vw, 56px);
+    line-height: 1.12;
+  }
+
+  .gef .gef-heading .lead {
+    font-size: 19px;
+    line-height: 29px;
+  }
+
+  .gef .gef-head h3 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .gef .gef-head p {
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .gef .gef-offers .gef-body {
+    width: min(100%, 500px);
+    align-self: center;
+  }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+
+  .gef .gef-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .gef .gef-grid > .gef-card,
+  .gef .gef-grid > .gef-profiles,
+  .gef .gef-grid > .gef-repeat,
+  .gef .gef-grid > .gef-history,
+  .gef .gef-grid > .gef-email,
+  .gef .gef-grid > .gef-offers {
+    grid-column: 1;
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .gef .gef-heading h2 {
+    font-size: clamp(34px, 9.5vw, 42px);
+    line-height: 1.12;
+  }
+
+  .gef .gef-heading .lead {
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  .gef .gef-head h3 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .gef .gef-head p {
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .gef .gef-profile-top strong {
+    font-size: 14px;
+  }
+
+  .gef .gef-profile-stats strong {
+    font-size: 19px;
+  }
+
+  .gef .gef-profile-stats small {
+    font-size: 11px;
+  }
+
+  .gef .gef-ranking button,
+  .gef .gef-timeline button {
+    padding: 9px 7px;
+  }
+
+  .gef .gef-rank-body strong,
+  .gef .gef-ranking b {
+    font-size: 11px;
+  }
+
+  .gef .gef-timeline button strong {
+    font-size: 12px;
+  }
+
+  .gef .gef-timeline button small {
+    font-size: 10px;
+  }
+
+  .gef .gef-tabs button {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+
+  .gef .gef-summary strong {
+    font-size: 13px;
+  }
+
+  .gef .gef-panel {
+    padding: 13px;
+  }
+
+  .gef .gef-mail-panel strong {
+    font-size: 13px;
+  }
+
+  .gef .gef-offer-copy strong {
+    font-size: 13px;
+  }
+
+  .gef .gef-offers .gef-body {
+    width: 100%;
+  }
+
+  .gef .gef-note {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+
+  .gef .gef-heading h2 {
+    font-size: clamp(52px, 3.8vw, 68px);
+    line-height: 1.12;
+  }
+
+  .gef .gef-heading .lead {
+    font-size: clamp(18px, 1.3vw, 22px);
+    line-height: 1.55;
+  }
+
+  .gef .gef-head h3 {
+    font-size: clamp(24px, 1.8vw, 32px);
+    line-height: 1.2;
+  }
+
+  .gef .gef-head p {
+    font-size: clamp(15px, 1.05vw, 18px);
+    line-height: 1.55;
   }
 }
 
