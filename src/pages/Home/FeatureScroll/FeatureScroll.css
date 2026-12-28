@@ -191,12 +191,25 @@
   .feat .feat__cap .feat__points li { font-size: 17px; line-height: 26px; }
 }
 
-/* ---------- big monitors ---------- */
+/* ---------- laptops and desktop monitors ---------- */
+@media (min-width: 1280px) {
+  .feat .feat__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .feat .feat__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .feat .feat__title { font-size: clamp(32px, 2.6vw, 48px); }
+  .feat .feat__text,
+  .feat .feat__points li { font-size: clamp(16px, 1.15vw, 20px); line-height: 1.55; }
+  .feat .feat__panel { width: min(100%, clamp(500px, 36vw, 640px)); }
+  .feat .feat__minicard strong,
+  .feat .feat__foot strong { font-size: 15px; line-height: 22px; }
+  .feat .feat__minicard small,
+  .feat .feat__foot small { font-size: 13px; line-height: 18px; }
+}
+
+/* ---------- large monitors ---------- */
 @media (min-width: 1800px) {
-  .feat__card { height: 760px; }
-  .feat__panel { width: min(100%, 640px); }
-  .feat__head .lead, .feat__points li { font-size: 20px; line-height: 30px; }
-  .feat__minicard strong, .feat__foot strong { font-size: 16px; line-height: 24px; }
-  .feat__minicard small, .feat__foot small { font-size: 14px; line-height: 20px; }
-  .feat__title { font-size: 48px; }
+  .feat .feat__card { height: clamp(640px, 72vh, 760px); }
+  .feat .feat__minicard strong,
+  .feat .feat__foot strong { font-size: 16px; line-height: 24px; }
+  .feat .feat__minicard small,
+  .feat .feat__foot small { font-size: 14px; line-height: 20px; }
 }

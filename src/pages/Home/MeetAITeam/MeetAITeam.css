@@ -188,12 +188,17 @@
   .meet-ai-team__row { gap: 8px; }
 }
 
-/* ---------- big monitors ---------- */
-@media (min-width: 1800px) {
-  .meet-ai-team .meet-ai-team__title { font-size: 68px; }
-  .meet-ai-team__tab-title { font-size: 24px; }
-  .meet-ai-team__tab-text { font-size: 20px; line-height: 30px; }
-  .meet-ai-team__sheet { max-width: 560px; min-height: 680px; font-size: 17px; }
+/* ---------- laptops and desktop monitors ---------- */
+@media (min-width: 1280px) {
+  .meet-ai-team .meet-ai-team__title { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .meet-ai-team .meet-ai-team__tab-title { font-size: clamp(21px, 1.45vw, 26px); line-height: 1.3; }
+  .meet-ai-team .meet-ai-team__tab-text { font-size: clamp(17px, 1.15vw, 20px); line-height: 1.5; }
+  .meet-ai-team .meet-ai-team__sheet { max-width: clamp(500px, 36vw, 600px); font-size: clamp(15px, 1vw, 17px); }
+}
+
+/* ---------- large, tall monitors ---------- */
+@media (min-width: 1800px) and (min-height: 900px) {
+  .meet-ai-team .meet-ai-team__sheet { min-height: 680px; }
 }
 
 /* phones and iPads: no step-by-step wait, no empty space */

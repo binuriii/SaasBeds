@@ -183,11 +183,13 @@
   .imp__media { width: 46%; }
   .imp__item.is-active .imp__big { font-size: clamp(2.6rem, 5vw, 4rem); }
 }
-
-/* ---------- big monitors ---------- */
-@media (min-width: 1800px) {
-  .imp__stage { height: 780px; }
-  .imp__head .lead { font-size: 22px; line-height: 1.5; }
-  .imp__big { font-size: 4rem; }
-  .imp__item.is-active .imp__big { font-size: 7rem; }
+/* ---------- laptops and desktop monitors ---------- */
+@media (min-width: 1281px) {
+  .imp .imp__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .imp .imp__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .imp .imp__stage { height: clamp(560px, 70vh, 780px); }
+  .imp .imp__detail h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .imp .imp__detail p { font-size: clamp(16px, 1.15vw, 20px); line-height: 1.55; }
+  .imp .imp__big { font-size: clamp(3rem, 3vw, 4rem); }
+  .imp .imp__item.is-active .imp__big { font-size: clamp(4.5rem, 5.5vw, 7rem); }
 }

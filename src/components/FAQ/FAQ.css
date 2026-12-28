@@ -278,13 +278,14 @@
   .faq__a-inner p { padding: 0 16px 16px; font-size: 16px; line-height: 1.6; }
 }
 
-/* ---------- big monitors ---------- */
-@media (min-width: 1800px) {
-  .faq .faq__head h2 { font-size: 68px; }
-  .faq .faq__head .lead { font-size: 20px; line-height: 30px; }
-  .faq__btn { min-height: 100px; }
-  .faq__question { font-size: 23px; }
-  .faq__a-inner p { font-size: 19px; }
+/* ---------- laptops and desktop monitors ---------- */
+@media (min-width: 1280px) {
+  .faq .faq__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .faq .faq__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+
+  .faq .faq__btn { min-height: clamp(88px, 6vw, 100px); }
+  .faq .faq__question { font-size: clamp(19px, 1.3vw, 23px); line-height: 1.45; }
+  .faq .faq__a-inner p { font-size: clamp(16px, 1.1vw, 19px); line-height: 1.7; }
 }
 
 /* ---------- touch screens: no stuck hover border ---------- */
