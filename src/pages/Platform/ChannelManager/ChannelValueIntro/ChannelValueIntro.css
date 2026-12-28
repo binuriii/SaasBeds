@@ -448,3 +448,59 @@
     clip-path: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .channel-value-intro { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+
+  .channel-value-intro .channel-value-intro__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .channel-value-intro .channel-value-intro__left { gap: 24px; }
+  .channel-value-intro .channel-value-intro__heading { padding-top: 0; }
+  .channel-value-intro .channel-value-intro__right { gap: 24px; }
+  .channel-value-intro .channel-value-intro__actions { margin-top: 0; }
+  .channel-value-intro .channel-value-intro__note { align-self: flex-start; max-width: 52ch; padding-bottom: 0; text-align: left; }
+
+  /* no scroll reveal */
+  .channel-value-intro.channel-value-intro .channel-value-intro__reveal,
+  .channel-value-intro.channel-value-intro .channel-value-intro__item { opacity: 1; transform: none; transition: none; }
+  .channel-value-intro.channel-value-intro .channel-value-intro__main-media { clip-path: none; transition: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .channel-value-intro .channel-value-intro__heading h2 { max-width: 20ch; font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .channel-value-intro .channel-value-intro__heading .lead { max-width: 56ch; font-size: 19px; line-height: 29px; }
+  .channel-value-intro .channel-value-intro__main-media { aspect-ratio: 16 / 9; }
+  .channel-value-intro .channel-value-intro__item-title { font-size: 26px; }
+  .channel-value-intro .channel-value-intro__detail { grid-template-columns: minmax(0, 1fr) 200px; gap: 24px; }
+  .channel-value-intro .channel-value-intro__detail-content p { max-width: 48ch; font-size: 17px; line-height: 26px; }
+  .channel-value-intro .channel-value-intro__detail-media { max-width: 200px; }
+  .channel-value-intro .channel-value-intro__note { font-size: 17px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .channel-value-intro .channel-value-intro__heading h2 { max-width: none; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .channel-value-intro .channel-value-intro__heading .lead { max-width: none; font-size: 17px; line-height: 26px; }
+  .channel-value-intro .channel-value-intro__main-media { aspect-ratio: 4 / 3; }
+  .channel-value-intro .channel-value-intro__item-title { font-size: clamp(19px, 5.4vw, 23px); }
+
+  /* text on top, photo below */
+  .channel-value-intro .channel-value-intro__detail { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-left: 34px; }
+  .channel-value-intro .channel-value-intro__detail-content p { max-width: none; font-size: 16px; line-height: 25px; }
+  .channel-value-intro .channel-value-intro__detail-media { justify-self: stretch; max-width: none; aspect-ratio: 16 / 10; }
+  .channel-value-intro .channel-value-intro__note { max-width: none; font-size: 15px; }
+  .channel-value-intro .channel-value-intro__actions { flex-direction: column; align-items: stretch; gap: 14px; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .channel-value-intro .channel-value-intro__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .channel-value-intro .channel-value-intro__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .channel-value-intro .channel-value-intro__item-title { font-size: clamp(24px, 1.8vw, 32px); }
+  .channel-value-intro .channel-value-intro__detail-content p { font-size: clamp(16px, 1.1vw, 19px); line-height: 1.55; }
+}
