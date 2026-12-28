@@ -155,10 +155,22 @@
 }
 
 /* ---------- big monitors ---------- */
+/* ---------- laptops and desktop monitors ---------- */
+@media (min-width: 1280px) {
+  .pc .pc__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .pc .pc__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .pc .pc__card h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .pc .pc__card > p { font-size: clamp(16px, 1.15vw, 20px); line-height: 1.55; }
+  .pc .pc__row { font-size: 14px; line-height: 20px; }
+  .pc .pc__phone p,
+  .pc .pc__phone small { font-size: 14px; line-height: 20px; }
+}
+
+/* ---------- large monitors ---------- */
 @media (min-width: 1800px) {
-  .pc__card { min-height: 780px; }
-  .pc__head .lead { font-size: 22px; line-height: 1.5; }
-  .pc__row { font-size: 15px; line-height: 22px; }
-  .pc__phone { width: min(70%, 420px); }
-  .pc__phone p, .pc__phone small { font-size: 15px; line-height: 22px; }
+  .pc .pc__card { min-height: 780px; }
+  .pc .pc__row { font-size: 15px; line-height: 22px; }
+  .pc .pc__phone { width: min(70%, 420px); }
+  .pc .pc__phone p,
+  .pc .pc__phone small { font-size: 15px; line-height: 22px; }
 }

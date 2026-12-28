@@ -89,12 +89,16 @@ a.store:hover { background: #080808; }
   .stage { padding: 12px; }
 }
 
-/* ---------- big monitors ---------- */
-@media (min-width: 1800px) {
-  .hero { min-height: 760px; }
-  .banner .copy h2 { font-size: 68px; }
-  .description { font-size: 20px; line-height: 30px; }
-  .store { min-width: 180px; }
-  .store strong { font-size: 20px; }
-  .stage .phone-motion { width: min(94%, 640px); }
+/* ---------- laptops and desktop monitors ---------- */
+@media (min-width: 1280px) {
+  .banner .hero { min-height: clamp(590px, 46vw, 760px); }
+  .banner .copy h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .banner .description { max-width: 42ch; font-size: clamp(18px, 1.2vw, 21px); line-height: 1.55; }
+
+  .banner .store { min-width: clamp(164px, 11vw, 184px); }
+  .banner .store small,
+  .banner .downloads figcaption { font-size: clamp(12px, 0.8vw, 13px); }
+  .banner .store strong { font-size: clamp(18px, 1.2vw, 20px); }
+
+  .banner .stage .phone-motion { width: min(94%, clamp(480px, 38vw, 640px)); }
 }
