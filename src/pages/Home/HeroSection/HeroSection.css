@@ -164,3 +164,95 @@
 
 @media (max-width: 480px) { .channels { flex-direction: column; gap: var(--space-1); } }
 @media (prefers-reduced-motion: reduce) { .channels__logo { animation: none; } }
+
+
+/* =========================================
+   RESPONSIVE (keep at the end)
+========================================= */
+
+.hero .hero__actions { flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 10px; }
+.hero .hero__actions > * { width: auto; margin: 0; white-space: nowrap; }
+
+/* ---------- phones, iPads, small laptops (shared) ---------- */
+@media (max-width: 1280px) {
+  .hero .showcase { display: block; height: auto; overflow: hidden;
+    -webkit-mask-image: none; mask-image: none; }
+  .hero .showcase::after { display: none; }
+
+  .hero .dash { display: flex; width: 100%; -webkit-mask-image: none; mask-image: none; }
+  .hero .dash__main { flex: 1; min-width: 0; height: auto; }
+  .hero .panel { min-width: 0; }
+  .hero .cursor { display: none; }
+
+  .dnav { gap: 8px; }
+  .dnav__brand { display: none; }
+  .dnav__search { flex: 1; min-width: 0; max-width: none; overflow: hidden; }
+
+  .cal__toolbar { white-space: nowrap; }
+  .cal__toolbar .fake-field:last-child { display: none; }
+  .cal__grid { min-width: 0; }
+  .res { margin-inline: 2px; font-size: 11px; }
+  .res__icons { display: none; }
+
+  .panel__body { grid-template-columns: minmax(0, 1fr); }
+  .panel__dates, .panel__head { flex-wrap: wrap; }
+  .panel__head h4 { font-size: 14px; }
+}
+
+/* ---------- iPads and small laptops ---------- */
+@media (min-width: 600px) and (max-width: 1280px) {
+  .hero .showcase { padding: 0 16px 12px; }
+  .hero .dash { flex-direction: row; height: 500px; margin: var(--space-4) 0 0; }
+  .hero .panel { width: 34%; border-top: 0; border-left: 1px solid var(--color-border); }
+
+  .dnav { padding: 10px; }
+
+  .cal { padding-inline: 8px; }
+  .cal__toolbar { gap: 8px; }
+  .cal__grid { grid-template-columns: 24px 56px repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto repeat(var(--rows), 36px); }
+  .cal__date { padding-inline: 6px; font-size: 12px; }
+  .cal__room { gap: 6px; padding-left: 6px; }
+  .res { padding-inline: 6px; }
+
+  .panel__head { padding: 10px; gap: 6px; }
+  .panel__tabs { gap: 16px; padding-inline: 10px; }
+  .panel__body { padding: 8px; gap: 8px; }
+  .hero .dash .card { padding: 10px; }
+}
+
+/* ---------- tablets: aligned video, bigger text ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .hero .showcase { margin-inline: calc(50% - 50vw + 38px); padding-inline: 12px; }
+
+  .hero .hero__title { max-width: 16ch; font-size: clamp(48px, 7.6vw, 72px); line-height: 1.08; }
+  .hero .lead { max-width: 32ch; margin-inline: auto; font-size: clamp(19px, 2.7vw, 24px); line-height: 1.5; }
+  .hero .channels__text { font-size: 18px; line-height: 28px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 599px) {
+  .hero .hero__actions > * { min-height: 0; padding: 11px 18px; font-size: 13px; }
+
+  .hero .showcase { padding: 0 8px 12px; }
+  .hero .dash { flex-direction: column; height: 320px; margin: var(--space-3) 0 0; }
+  .hero .panel { display: none; }
+
+  .dnav { padding: 6px 10px; }
+
+  .cal { padding-inline: 6px; }
+  .cal__toolbar { gap: 6px; padding-block: 6px; }
+  .cal__toolbar .fake-field { min-height: 32px; }
+  .cal__grid { grid-template-columns: 24px 50px repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto repeat(var(--rows), 28px); }
+  .cal__date { padding-inline: 4px; font-size: 12px; }
+  .cal__room { gap: 4px; padding-left: 4px; }
+  .res { padding-inline: 4px; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) { .dash { zoom: 1.15; } }
+@media (min-width: 2400px) {
+  .hero .container { max-width: 1900px; }
+  .dash { zoom: 1.45; }
+}

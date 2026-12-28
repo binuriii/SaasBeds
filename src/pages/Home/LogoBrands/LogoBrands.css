@@ -101,3 +101,63 @@ a.brands__link:hover img, a.brands__link:focus-visible img { opacity: 0.7; }
   .brands__track { animation: none; }
   .brands__item[aria-hidden="true"] { display: none; }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- phones, iPads, small laptops: shorter mist ---------- */
+@media (max-width: 1280px) {
+  .brands { --fade: 80px; padding-top: calc(var(--fade) + 24px); }
+
+  /* turns solid white in time to hide the hero's bottom edge */
+  .brands::before {
+    height: calc(var(--fade) + 4px);
+    background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      #fff 80%);
+  }
+}
+
+/* ---------- small tablets and phones ---------- */
+@media (max-width: 768px) {
+  .brands__item { padding-inline: 24px; }
+}
+
+/* ---------- tablets: bigger text ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .brands .brands__text { max-width: 30ch; font-size: clamp(22px, 3.2vw, 28px); line-height: 1.4; }
+  .brands .brands__facts { flex-wrap: wrap; row-gap: 8px; }
+  .brands .brands__facts li { font-size: 17px; line-height: 26px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .brands { --k: 0.85; }
+  .brands__inner { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 599px) {
+  .brands { --fade: 48px; --k: 0.65; padding-bottom: 32px; }
+  .brands__text { margin-inline: auto; font-size: 17px; text-align: center; }
+  .brands__item { padding-inline: 18px; }
+
+  /* facts: 2 x 2 grid, no dots */
+  .brands__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; text-align: center; }
+  .brands__facts li { font-size: 13px; white-space: normal; }
+  .brands__facts li + li::before { content: none; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .brands { --k: 1.2; }
+  .brands__facts li { font-size: 16px; line-height: 24px; }
+}
+
+@media (min-width: 2400px) {
+  .brands { --k: 1.45; }
+  .brands .container { max-width: 1900px; }
+  .brands__text { font-size: 28px; }
+  .brands__facts li { font-size: 20px; line-height: 28px; }
+}
