@@ -39,3 +39,62 @@ a.store:hover { background: #080808; }
   .stage { height: auto; }
   .stage .phone-motion { width: min(100%, 460px); }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: one column, text on top ---------- */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .stage { height: auto; min-width: 0; }
+  .stage .phone-motion { position: relative; inset: auto; height: auto; }
+}
+
+/* ---------- tablets: bigger text, less padding ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .copy { padding: 48px 40px 8px; }
+  .banner .copy h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .description { max-width: 46ch; font-size: 19px; line-height: 29px; }
+  .downloads { margin-top: 28px; }
+  .stage { padding: 12px 24px 32px; }
+  .stage .phone-motion { width: min(100%, 540px); }
+}
+
+/* ---------- phones: bigger text, less padding ---------- */
+@media (max-width: 599px) {
+  .banner { border-radius: 24px; }
+  .copy { padding: 32px 20px 4px; }
+  .banner .copy h2 { margin: 10px 0 16px; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .description { font-size: 17px; line-height: 26px; }
+
+  /* full-width store buttons; QR hidden, since people can't scan their own screen */
+  .downloads { display: block; margin-top: 24px; }
+  .downloads figure { display: none; }
+  .stores { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .store { justify-content: center; min-width: 0; padding: 11px 16px; border-radius: 10px; }
+  .store small { font-size: 12px; }
+  .store strong { font-size: 19px; }
+
+  .stage { padding: 8px 12px 24px; }
+  .stage .phone-motion { width: 100%; }
+}
+
+/* ---------- phones in landscape: keep two columns ---------- */
+@media (min-width: 600px) and (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .copy { padding: 28px 12px 28px 28px; }
+  .banner .copy h2 { font-size: 32px; }
+  .description { font-size: 15px; line-height: 23px; }
+  .stage { padding: 12px; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .hero { min-height: 760px; }
+  .banner .copy h2 { font-size: 68px; }
+  .description { font-size: 20px; line-height: 30px; }
+  .store { min-width: 180px; }
+  .store strong { font-size: 20px; }
+  .stage .phone-motion { width: min(94%, 640px); }
+}

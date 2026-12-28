@@ -348,3 +348,81 @@
     transition: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: no scroll reveal, no empty space ---------- */
+@media (max-width: 1024px) {
+  .cs .cs__card,
+  .cs.is-in .cs__card { opacity: 1; transform: none; transition: none; }
+  .cs__grid { grid-auto-rows: auto; grid-auto-flow: row dense; }
+}
+
+/* ---------- tablets: two columns, bigger text, less padding ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .cs { padding-block: 48px; }
+  .cs__head { margin-bottom: 32px; }
+  .cs .cs__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .cs .cs__head .lead { font-size: 19px; line-height: 29px; }
+
+  .cs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cs__card--quote { min-height: 0; padding: 24px; }
+  .cs__card--metric { min-height: 280px; padding: 24px; }
+  .cs__card--photo { min-height: 380px; }
+
+  .cs__text { margin-bottom: 24px; font-size: 18px; line-height: 1.55; }
+  .cs__person b { font-size: 16px; }
+  .cs__person small,
+  .cs__rating em { font-size: 14px; }
+  .cs__card--metric .cs__copy p { font-size: 17px; line-height: 1.55; }
+  .cs__card--photo .cs__copy h3 { font-size: 24px; }
+  .cs__card--photo .cs__copy p { font-size: 16px; line-height: 1.6; }
+}
+
+/* ---------- phones: one column, bigger text, less padding ---------- */
+@media (max-width: 599px) {
+  .cs { padding-block: 36px; }
+  .cs__head { margin-bottom: 24px; }
+  .cs .cs__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .cs .cs__head .lead { font-size: 17px; line-height: 26px; }
+
+  .cs__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cs__card--span { grid-column: auto; }
+  .cs__card { border-radius: 22px; }
+  .cs__card--quote { min-height: 0; padding: 20px; }
+  .cs__card--metric { min-height: 240px; padding: 20px; }
+  .cs__card--photo { min-height: 360px; }
+  .cs__card--photo .cs__copy { padding: 20px; }
+
+  .cs__mark { height: 36px; font-size: 68px; }
+  .cs__text { margin: 8px 0 20px; font-size: 17px; line-height: 1.55; }
+  .cs__person b { font-size: 15px; }
+  .cs__person small,
+  .cs__rating em { font-size: 13px; }
+  .cs__num { font-size: 46px; }
+  .cs__card--metric .cs__copy p { font-size: 16px; line-height: 1.55; }
+  .cs__card--photo .cs__copy h3 { font-size: 21px; }
+  .cs__card--photo .cs__copy p { font-size: 15px; line-height: 1.6; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .cs .cs__head h2 { font-size: 68px; }
+  .cs .cs__head .lead { font-size: 20px; line-height: 30px; }
+  .cs__grid { grid-auto-rows: minmax(320px, auto); }
+  .cs__text { font-size: 21px; }
+  .cs__person b { font-size: 16px; }
+  .cs__person small,
+  .cs__rating em { font-size: 14px; }
+  .cs__num { font-size: 68px; }
+  .cs__card--metric .cs__copy p { font-size: 18px; }
+  .cs__card--photo .cs__copy h3 { font-size: 30px; }
+  .cs__card--photo .cs__copy p { font-size: 17px; }
+}
+
+/* ---------- touch screens: no hover zoom ---------- */
+@media (hover: none) {
+  .cs__card:hover .cs__bg { transform: scale(1.002); }
+}

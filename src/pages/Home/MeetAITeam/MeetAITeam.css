@@ -29,7 +29,7 @@
 .meet-ai-team__tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .meet-ai-team__tab--staff.is-on { background: var(--lilac); }
 .meet-ai-team__tab--guest.is-on { background: var(--mint); }
-.meet-ai-team__tab-title { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+.meet-ai-team__tab-title { display: block; font-size: 1.15rem; font-weight: 500; line-height: 1.25; }
 .meet-ai-team__tab-text { display: block; margin-top: 6px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 
 /* stage */
@@ -143,4 +143,82 @@
 
 @media (prefers-reduced-motion: reduce) {
   .meet-ai-team *, .meet-ai-team *::before, .meet-ai-team *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: one column, no pinning ---------- */
+@media (max-width: 1024px) {
+  .meet-ai-team__track { min-height: 0; }
+  .meet-ai-team__pin { position: static; }
+  .meet-ai-team__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .meet-ai-team__tabs { margin-left: 0; }
+  .meet-ai-team__tab { width: 100%; }
+  .meet-ai-team__sheet { min-height: 640px; }
+  .meet-ai-team__stage.meet-ai-team__enter { translate: 0 40px; }
+  .meet-ai-team.is-in .meet-ai-team__stage.meet-ai-team__enter { translate: 0 0; }
+}
+
+/* ---------- tablets: bigger text, less padding ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .meet-ai-team { padding-block: 48px; }
+  .meet-ai-team .meet-ai-team__title { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .meet-ai-team__tab-title { font-size: 24px; }
+  .meet-ai-team__tab-text { font-size: 19px; line-height: 29px; }
+  .meet-ai-team__sheet { max-width: 540px; font-size: 16px; }
+}
+
+/* ---------- phones: bigger text, less padding ---------- */
+@media (max-width: 599px) {
+  .meet-ai-team { padding-block: 36px; }
+  .meet-ai-team__grid { gap: 24px; }
+  .meet-ai-team .meet-ai-team__title { margin-bottom: 24px; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .meet-ai-team__tab { padding: 16px; }
+  .meet-ai-team__tab-title { font-size: 20px; }
+  .meet-ai-team__tab-text { font-size: 17px; line-height: 26px; }
+
+  /* more room for the chat preview */
+  .meet-ai-team__stage { padding: 12px; border-radius: 24px; }
+  .meet-ai-team__sheet { min-height: 660px; border-radius: 18px; font-size: 14px; }
+  .meet-ai-team__bar { gap: 8px; padding: 0 12px; }
+  .meet-ai-team__thread { gap: 10px; padding: 12px; }
+  .meet-ai-team__msg { max-width: 94%; }
+  .meet-ai-team__row { gap: 8px; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .meet-ai-team .meet-ai-team__title { font-size: 68px; }
+  .meet-ai-team__tab-title { font-size: 24px; }
+  .meet-ai-team__tab-text { font-size: 20px; line-height: 30px; }
+  .meet-ai-team__sheet { max-width: 560px; min-height: 680px; font-size: 17px; }
+}
+
+/* phones and iPads: no step-by-step wait, no empty space */
+@media (max-width: 1024px) {
+  .meet-ai-team .meet-ai-team__reveal,
+  .meet-ai-team .meet-ai-team__reveal.is-on { opacity: 1; translate: 0 0; transition: none; }
+
+  /* card height follows the chat */
+  .meet-ai-team .meet-ai-team__sheet { display: grid; min-height: 0; }
+  .meet-ai-team .meet-ai-team__scene { position: relative; grid-area: 1 / 1; min-width: 0; }
+}
+
+/* phones and iPads: card height follows the chat */
+@media (max-width: 1024px) {
+  .meet-ai-team__sheet { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .meet-ai-team__scene { position: relative; inset: auto; grid-area: 1 / 1; }
+}
+
+/* phones: tighter chat so the card is shorter */
+@media (max-width: 599px) {
+  .meet-ai-team__bar { height: 50px; }
+  .meet-ai-team__thread { gap: 8px; padding: 10px; }
+  .meet-ai-team__msg { padding: 8px 12px; }
+  .meet-ai-team__row { margin-top: 4px; padding: 6px 8px; }
+  .meet-ai-team__folio,
+  .meet-ai-team__offer { padding: 10px 12px; }
+  .meet-ai-team__perf { margin: 8px -12px; }
 }

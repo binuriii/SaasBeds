@@ -238,3 +238,56 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: one column, no scroll reveal ---------- */
+@media (max-width: 1024px) {
+  .faq__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .faq .faq__item,
+  .faq.is-in .faq__item { opacity: 1; transform: none; transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease); transition-delay: 0s; }
+  .faq__a-inner p { max-width: none; }
+}
+
+/* ---------- tablets: bigger text, less padding ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .faq { padding-block: 48px; }
+  .faq__head { margin-bottom: 32px; }
+  .faq .faq__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .faq .faq__head .lead { font-size: 19px; line-height: 29px; }
+
+  .faq__btn { min-height: 76px; padding: 16px 20px; }
+  .faq__question { font-size: 20px; line-height: 1.4; }
+  .faq__a-inner p { padding: 0 20px 20px; font-size: 18px; line-height: 1.65; }
+}
+
+/* ---------- phones: bigger text, less padding ---------- */
+@media (max-width: 599px) {
+  .faq { padding-block: 36px; }
+  .faq__head { margin-bottom: 24px; }
+  .faq .faq__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .faq .faq__head .lead { font-size: 17px; line-height: 26px; }
+
+  .faq__list,
+  .faq__column { gap: 10px; }
+  .faq__btn { min-height: 64px; gap: 12px; padding: 14px 16px; }
+  .faq__question { font-size: 18px; line-height: 1.4; }
+  .faq__icon { width: 36px; height: 36px; }
+  .faq__a-inner p { padding: 0 16px 16px; font-size: 16px; line-height: 1.6; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .faq .faq__head h2 { font-size: 68px; }
+  .faq .faq__head .lead { font-size: 20px; line-height: 30px; }
+  .faq__btn { min-height: 100px; }
+  .faq__question { font-size: 23px; }
+  .faq__a-inner p { font-size: 19px; }
+}
+
+/* ---------- touch screens: no stuck hover border ---------- */
+@media (hover: none) {
+  .faq__item:not(.is-open):hover { border-color: var(--color-border); }
+}
