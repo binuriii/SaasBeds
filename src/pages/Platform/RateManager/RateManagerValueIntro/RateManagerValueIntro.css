@@ -1055,3 +1055,91 @@
   }
 
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .fsh { padding-inline: var(--section-padding-x, 5vw); }
+
+  .fsh .fsh__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .fsh .fsh__heading { padding-top: 0; }
+  .fsh .fsh__tags { padding-bottom: 0; }
+  .fsh .fsh__bottom { margin-top: 0; padding-top: 24px; }
+
+  /* no scroll reveal */
+  .fsh.fsh .fsh-reveal,
+  .fsh.fsh .fsh__tag { opacity: 1; transform: none; transition: none; }
+
+  /* centred rates card, no slide animation */
+  .fsh .fsh__visual { display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .fsh.fsh .fsh__dashboard {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 560px;
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .fsh.fsh .fsh__rate,
+  .fsh.fsh .fsh__rates-log { opacity: 1; transform: none; animation: none; }
+  .fsh.fsh .fsh__rate-bar span { transform: none; animation: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .fsh .fsh__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .fsh .fsh__heading .lead { font-size: 19px; line-height: 29px; }
+  .fsh .fsh__tag { font-size: 15px; }
+  .fsh .fsh__bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .fsh .fsh__portrait { min-height: 340px; }
+  .fsh .fsh__info h3 { font-size: 30px; line-height: 1.2; }
+  .fsh .fsh__subtitle,
+  .fsh .fsh__info-description { font-size: 17px; line-height: 26px; }
+  .fsh .fsh__visual { min-height: 520px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .fsh .fsh__heading-row { flex-direction: column; }
+  .fsh .fsh__heading h2 { max-width: none; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .fsh .fsh__heading .lead { font-size: 17px; line-height: 26px; }
+  .fsh .fsh__tag { font-size: 14px; }
+
+  /* photo on top, text below */
+  .fsh .fsh__bottom { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .fsh .fsh__portrait { min-height: 360px; }
+  .fsh .fsh__portrait-label { font-size: 17px; }
+  .fsh .fsh__portrait-caption { font-size: 14px; }
+  .fsh .fsh__info h3 { max-width: none; font-size: 28px; line-height: 1.2; }
+  .fsh .fsh__subtitle,
+  .fsh .fsh__info-description { max-width: none; font-size: 16px; line-height: 25px; }
+  .fsh .fsh__highlight { font-size: 15px; }
+
+  .fsh .fsh__actions { align-items: stretch; }
+  .fsh .fsh__book { min-height: 50px; padding-left: 17px; font-size: 15px; }
+  .fsh .fsh__pricing { align-self: center; font-size: 15px; }
+
+  /* rates card: name and price only, so names aren't cut off */
+  .fsh .fsh__visual { min-height: 480px; padding: 12px; }
+  .fsh .fsh__dashboard { padding: 14px; }
+  .fsh .fsh__rate { grid-template-columns: minmax(0, 1fr) auto; }
+  .fsh .fsh__rate-bar { display: none; }
+  .fsh .fsh__rate-info strong { font-size: 14px; white-space: normal; }
+  .fsh .fsh__rate-info small,
+  .fsh .fsh__rates-log,
+  .fsh .fsh__currency-btn { font-size: 12px; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .fsh .fsh__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .fsh .fsh__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .fsh .fsh__info h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .fsh .fsh__subtitle,
+  .fsh .fsh__info-description { font-size: clamp(16px, 1.1vw, 19px); line-height: 1.55; }
+}
