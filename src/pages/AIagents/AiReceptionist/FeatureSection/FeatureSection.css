@@ -1394,3 +1394,77 @@
     transform: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* side padding on the outer section only */
+  .arf-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .arf-section .arf { max-width: none; margin-inline: 0; padding-inline: 0; }
+
+  .arf .arf__heading { margin-bottom: 32px; }
+
+  /* no scroll reveal */
+  .arf.arf [data-arf-reveal],
+  .arf.arf .arf-stagger { opacity: 1; transform: none; translate: none; transition: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .arf .arf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "board board"
+      "drafts drafts"
+      "ops access"
+      "pages pages";
+  }
+
+  .arf .arf__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .arf .arf__heading .lead { font-size: 19px; line-height: 29px; }
+  .arf .arf-card__head h3 { font-size: 26px; line-height: 1.2; }
+  .arf .arf-card__head p { max-width: none; font-size: 17px; line-height: 26px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .arf .arf__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "board" "drafts" "ops" "access" "pages";
+    gap: 10px;
+    padding: 8px;
+  }
+  .arf .arf-card { min-height: 0; padding: 18px; }
+
+  .arf .arf__heading h2 { max-width: none; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .arf .arf__heading .lead { font-size: 17px; line-height: 26px; }
+  .arf .arf-card__head h3 { font-size: 24px; line-height: 1.2; }
+  .arf .arf-card__head p { max-width: none; font-size: 16px; line-height: 25px; }
+
+  .arf .arf-draft-row__name strong,
+  .arf .arf-ops-item__info strong,
+  .arf .arf-access__step { font-size: 14px; }
+  .arf .arf-draft-row__name small,
+  .arf .arf-ops-item__info small,
+  .arf .arf-ops-item__badge,
+  .arf .arf-metric > span,
+  .arf .arf-board__legend span,
+  .arf .arf-pages__legend span,
+  .arf .arf-access__core small { font-size: 12px; }
+  .arf .arf-room small { font-size: 11px; }
+
+  .arf .arf-board__filter { min-height: 44px; font-size: 14px; }
+  .arf .arf-draft-row__top,
+  .arf .arf-ops-item { flex-wrap: wrap; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .arf .arf__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .arf .arf__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .arf .arf-card__head h3 { font-size: clamp(25px, 1.8vw, 34px); line-height: 1.2; }
+  .arf .arf-card__head p { font-size: clamp(15px, 1.05vw, 18px); line-height: 1.55; }
+}
