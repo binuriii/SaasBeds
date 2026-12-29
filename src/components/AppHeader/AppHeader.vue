@@ -158,10 +158,7 @@ function mobileGroups(menu) {
     })))
   ]
   if (menu === 'ai-agents') return [{ label: '', items: aiAgents.items }]
-  if (menu === 'solutions') return [
-    ...solutions.cols.flatMap(column => column.sections),
-    { label: '', items: [{ label: 'Solutions Overview', href: solutions.article.href }] }
-  ]
+  if (menu === 'solutions') return solutions.cols.flatMap(column => column.sections)
   if (menu === 'resources') return resources.cols
   if (menu === 'company') return company.cols
   return []

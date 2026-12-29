@@ -421,3 +421,23 @@
   }
 }
 
+/* ---------- tablet: larger header text ---------- */
+@media (min-width: 631px) and (max-width: 1199px) {
+  .sb-site-header .sb-announcement-label,
+  .sb-site-header .sb-announcement-message { font-size: 15px; }
+  .sb-site-header .sb-announcement-logo { width: 26px; height: 26px; flex-basis: 26px; font-size: 14px; }
+
+  .sb-site-header .sb-nav { min-height: 84px; }
+  .sb-site-header .sb-brand img { width: 180px; max-height: 46px; }
+  .sb-site-header .sb-actions .sb-btn { min-height: 48px; padding: 0 24px; font-size: 15px; }
+  .sb-site-header .sb-menu-toggle { flex-basis: 48px; width: 48px; height: 48px; }
+  .sb-site-header .sb-menu-toggle svg { width: 30px; height: 30px; }
+
+  .sb-site-header .sb-mobile-row { min-height: 64px; font-size: 20px; }
+  .sb-site-header .sb-mobile-row span { font-size: 24px; }
+  .sb-site-header .sb-mobile-group .sb-eyebrow { font-size: 14px; }
+  .sb-site-header .sb-mobile-sub a { min-height: 48px; font-size: 18px; }
+  .sb-site-header .sb-mobile-utility { min-height: 52px; font-size: 17px; }
+  .sb-site-header .sb-mobile-actions .sb-btn { min-height: 52px; font-size: 17px; }
+  .sb-site-header .sb-search-inner input { font-size: 19px; }
+}
