@@ -314,3 +314,23 @@
   .ad-why__cards strong { font-size: clamp(18px, 1.3vw, 22px); }
   .ad-why__cards small { font-size: clamp(15px, 1.05vw, 17px); }
 }
+
+/* side padding for mobile and tablet */
+.ad-why {
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .ad-why {
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 599px) {
+  .ad-why {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
