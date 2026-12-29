@@ -167,7 +167,6 @@ onBeforeUnmount(() => {
             <div class="hrf-report__legend"><span><i></i>On duty</span><span><i></i>Away</span></div>
           </article>
         </div>
-        <div class="hrf__footer"><p class="hrf-demo-note">Illustrative dashboard · Sample names, figures and statuses</p><button v-if="ready && !reduced" type="button" class="hrf-motion-toggle" :aria-pressed="paused" @click="paused = !paused">{{ paused ? 'Resume motion' : 'Pause motion' }}</button></div>
       </div>
     </div>
   </section>

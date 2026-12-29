@@ -596,3 +596,66 @@
     translate: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* side padding on the outer section only */
+  .chw-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .chw-section .chw { max-width: none; margin-inline: 0; padding-inline: 0; }
+
+  .chw .chw__heading { margin-bottom: 32px; }
+  .chw .chw-panel { grid-template-columns: minmax(0, 1fr); }
+  .chw .chw-panel .chw-copy { order: 0; min-height: 0; }
+  .chw .chw-steps { margin-top: 0; padding-top: 18px; }
+
+  /* no scroll reveal */
+  .chw.chw [data-chw-reveal],
+  .chw.chw .chw-step,
+  .chw.chw .chw-win { opacity: 1; transform: none; translate: none; transition: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .chw .chw__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .chw .chw__heading .lead { font-size: 19px; line-height: 29px; }
+  .chw .chw-copy h3 { max-width: none; font-size: 28px; line-height: 1.2; }
+  .chw .chw-step__text { font-size: 16px; }
+  .chw .chw-scene { min-height: 420px; }
+  .chw .chw-stack,
+  .chw .chw-win { max-width: 460px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .chw .chw__heading h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .chw .chw__heading .lead { font-size: 17px; line-height: 26px; }
+
+  .chw .chw__frame { gap: 10px; padding: 8px; }
+  .chw .chw-copy { padding: 18px; }
+  .chw .chw-copy h3 { max-width: none; font-size: 24px; line-height: 1.2; }
+  .chw .chw-step__text { font-size: 15px; }
+
+  .chw .chw-scene { min-height: 320px; margin: 6px; padding: 12px; }
+  .chw .chw-win { padding: 12px; }
+  .chw .chw-win__head { flex-wrap: wrap; }
+  .chw .chw-table__row--head { letter-spacing: 0.04em; font-size: 11px; }
+
+  /* rate grid and calendar */
+  .chw .chw-rates { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chw .chw-cal { font-size: 11px; }
+  .chw .chw-cal__row { grid-template-columns: 30px repeat(5, minmax(0, 1fr)); gap: 2px; }
+  .chw .chw-cal__row--head { letter-spacing: 0; }
+  .chw .chw-cal__bar { padding-inline: 6px; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .chw .chw__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .chw .chw__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .chw .chw-copy h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .chw .chw-step__text { font-size: clamp(15px, 1.05vw, 18px); }
+}

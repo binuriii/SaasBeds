@@ -144,34 +144,57 @@
   font-size: clamp(13px, 0.95vw, 14px);
   line-height: 1.45;
 }
+/* ==================================================
+   MOBILE AND TABLET
+================================================== */
 
 @media (max-width: 900px) {
-  .fr-how {
-    padding-top: 0;
-  }
+  .fr-how__list { grid-template-columns: minmax(0, 1fr); }
 
-  .fr-how__list {
-    grid-template-columns: 1fr;
-  }
-
+  /* card grows with its text, so nothing is cut off */
   .fr-how__card,
-  .fr-how__card:nth-child(2) {
-    height: 320px;
-  }
+  .fr-how__card:nth-child(2) { height: auto; min-height: 340px; }
+  .fr-how__glass { margin-top: 120px; }
 }
 
-@media (max-width: 900px) {
-  .fr-how {
-    padding-top: 0;
-  }
+/* ==================================================
+   TABLET
+================================================== */
 
-  .fr-how__list {
-    grid-template-columns: 1fr;
-  }
-
-  .fr-how__card,
-  .fr-how__card:nth-child(2) {
-    min-height: 340px;
-  }
+@media (min-width: 600px) and (max-width: 1024px) {
+  .fr-how .fr-how__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .fr-how .fr-how__head .lead { font-size: 19px; line-height: 29px; }
+  .fr-how .fr-how__glass h3 { font-size: 22px; }
+  .fr-how .fr-how__glass p { font-size: 17px; line-height: 1.5; }
 }
 
+@media (min-width: 600px) and (max-width: 900px) {
+  .fr-how__card,
+  .fr-how__card:nth-child(2) { min-height: 420px; }
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 599px) {
+  .fr-how .fr-how__head { margin-bottom: 24px; }
+  .fr-how .fr-how__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .fr-how .fr-how__head .lead { font-size: 17px; line-height: 26px; }
+
+  .fr-how__glass { gap: 12px; padding: 14px; }
+  .fr-how__num { font-size: 56px; }
+  .fr-how .fr-how__glass h3 { font-size: 20px; }
+  .fr-how .fr-how__glass p { font-size: 16px; line-height: 1.5; }
+}
+
+/* ==================================================
+   LAPTOP AND MONITOR (text sizes only)
+================================================== */
+
+@media (min-width: 1280px) {
+  .fr-how .fr-how__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .fr-how .fr-how__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .fr-how .fr-how__glass h3 { font-size: clamp(19px, 1.4vw, 24px); }
+  .fr-how .fr-how__glass p { font-size: clamp(14px, 1vw, 17px); }
+}

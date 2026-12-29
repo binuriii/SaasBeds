@@ -961,3 +961,119 @@
   }
 
 }
+
+/* ==================================================
+   SMALL LAPTOP AND BELOW
+================================================== */
+
+@media (max-width: 1050px) {
+  .vi { --vi-height: 500px; }
+  .vi__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .vi__left { grid-column: 1 / -1; padding-bottom: 0; }
+  .vi__heading h2 { max-width: 20ch; }
+  .vi .vi__tags { flex-direction: row; flex-wrap: wrap; padding-bottom: 0; }
+  .vi__card { min-height: 460px; }
+}
+
+/* ==================================================
+   MOBILE AND TABLET
+================================================== */
+
+@media (max-width: 1024px) {
+  /* left/right space */
+  .vi { padding-inline: var(--section-padding-x); }
+
+  /* no scroll reveal */
+  .vi.vi--js .vi-reveal,
+  .vi.vi--js .vi__tag { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 768px) {
+  .vi__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .vi__heading { padding-top: 0; }
+  .vi__heading .lead { max-width: 100%; }
+  .vi__portrait { min-height: clamp(460px, 90vw, 600px); }
+  .vi__card { min-height: 400px; }
+  .vi__card .vi__pills { justify-content: flex-start; }
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .vi .vi__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .vi .vi__heading .lead { font-size: 19px; line-height: 29px; }
+  .vi .vi__portrait-top h3,
+  .vi .vi__card-heading h3 { font-size: 30px; line-height: 1.2; }
+  .vi .vi__portrait-top p,
+  .vi .vi__card-heading p { font-size: 17px; line-height: 26px; }
+
+  .vi__tag,
+  .vi__card .vi__pills li { font-size: 15px; }
+  .vi__pills--glass li { font-size: 14px; }
+  .vi__cta { font-size: 15px; }
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 599px) {
+  .vi__grid { gap: 24px; }
+  .vi .vi__heading h2 { max-width: 100%; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .vi .vi__heading .lead { font-size: 17px; line-height: 26px; }
+  .vi .vi__portrait-top h3,
+  .vi .vi__card-heading h3 { font-size: 26px; line-height: 1.2; }
+  .vi .vi__portrait-top p,
+  .vi .vi__card-heading p { font-size: 16px; line-height: 24px; }
+
+  .vi .vi__tags { gap: 6px; }
+  .vi__tag { min-height: 34px; padding: 7px 10px; font-size: 14px; }
+
+  .vi__card { min-height: 0; padding: 18px; }
+  .vi__badge { top: 16px; left: 16px; }
+  .vi__portrait-top { left: 16px; right: 16px; }
+  .vi__pills--glass { left: 16px; right: 16px; bottom: 16px; }
+  .vi__pills li { padding: 8px 11px; }
+  .vi__card .vi__pills li { font-size: 14px; }
+  .vi__pills--glass li { font-size: 13px; }
+
+  .vi__actions { align-items: stretch; flex-direction: column; }
+  .vi__cta { min-height: 50px; font-size: 15px; }
+}
+
+/* ==================================================
+   LAPTOP AND MONITOR (text sizes only)
+================================================== */
+
+@media (min-width: 1280px) {
+  .vi .vi__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .vi .vi__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .vi .vi__portrait-top h3,
+  .vi .vi__card-heading h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .vi .vi__portrait-top p,
+  .vi .vi__card-heading p { font-size: clamp(16px, 1.1vw, 19px); }
+}
+
+/* ==================================================
+   TOUCH DEVICES
+================================================== */
+
+@media (hover: none) {
+  .vi__portrait:hover .vi__portrait-image,
+  .vi__card-media:hover img { scale: 1; }
+}
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .vi *,
+  .vi *::before,
+  .vi *::after { animation: none !important; transition: none !important; }
+
+  .vi--js:not(.vi--visible) .vi-reveal,
+  .vi--js:not(.vi--visible) .vi__tag { opacity: 1; transform: none; }
+}

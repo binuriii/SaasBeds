@@ -71,3 +71,68 @@
 @media(prefers-reduced-motion:reduce){
   .co *, .co *::before, .co *::after {transition:none!important}
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .co .co__head { margin-bottom: 28px; }
+  .co .co__group { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 36px; }
+  .co .co__group:first-child { margin-top: 0; }
+
+  /* no scroll reveal, so there are no blank gaps */
+  .co.co--animated [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .co .co__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .co .co__head .lead { font-size: 19px; line-height: 29px; }
+
+  .co .co__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .co .co__filters input { grid-column: 1 / -1; }
+  .co .co__filters select:first-of-type { grid-column: auto; }
+  .co .co__field { height: 52px; font-size: 16px; }
+
+  .co .co__grid { gap: 16px; }
+  .co .co__department,
+  .co .co__title { font-size: 23px; }
+  .co .co__text { font-size: 16px; }
+  .co .co__meta li { font-size: 15px; }
+  .co .co__btn { min-height: 50px; font-size: 16px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .co .co__head { flex-direction: column; align-items: stretch; gap: 20px; }
+  .co .co__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .co .co__head .lead { max-width: none; font-size: 17px; line-height: 26px; }
+  .co .co__actions { flex-direction: column; }
+  .co .co__btn { min-height: 50px; font-size: 15px; }
+
+  .co .co__filters { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 28px; }
+  .co .co__filters input,
+  .co .co__filters select:first-of-type { grid-column: auto; }
+  .co .co__field { height: 52px; font-size: 16px; }
+
+  .co .co__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .co .co__card { padding: 20px; border-radius: 24px; }
+  .co .co__department { font-size: 22px; }
+  .co .co__title { font-size: 21px; }
+  .co .co__text { font-size: 16px; }
+  .co .co__meta { gap: 10px 16px; padding-top: 18px; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .co .co__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .co .co__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .co .co__department,
+  .co .co__title { font-size: clamp(26px, 1.9vw, 34px); }
+  .co .co__text,
+  .co .co__btn,
+  .co .co__field { font-size: clamp(16px, 1.1vw, 19px); }
+  .co .co__meta li { font-size: clamp(14px, 0.95vw, 16px); }
+}

@@ -279,3 +279,59 @@
   }
 
 }
+
+/* ==================================================
+   MOBILE AND TABLET
+================================================== */
+
+@media (max-width: 700px) {
+  .integration-directory .igd-ota .pms-bento__hero-copy { max-width: 85%; }
+  .integration-directory .igd-logo img { height: 30px; }
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .integration-directory .pms-bento__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .integration-directory .pms-bento__head .lead { font-size: 19px; line-height: 29px; }
+  .integration-directory .pms-bento__cta { font-size: 16px; }
+  .integration-directory .igd-sync small { font-size: 13px; }
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 599px) {
+  .integration-directory .pms-bento__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .integration-directory .pms-bento__head .lead { font-size: 17px; line-height: 26px; }
+  .integration-directory .igd-ota .pms-bento__hero-copy { max-width: 100%; }
+  .integration-directory .pms-bento__cta { min-height: 48px; font-size: 15px; }
+  .integration-directory .igd-sync small { font-size: 12px; }
+  .integration-directory .igd-food-brand { flex-basis: 100%; }
+}
+
+/* ==================================================
+   LAPTOP AND MONITOR (text sizes only)
+================================================== */
+
+@media (min-width: 1280px) {
+  .integration-directory .pms-bento__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .integration-directory .pms-bento__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .integration-directory .igd-sync small { font-size: 13px; }
+}
+
+/* ==================================================
+   TOUCH DEVICES AND REDUCED MOTION
+================================================== */
+
+@media (hover: none) {
+  .integration-directory .igd-logo:hover img { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .integration-directory .igd-change-enter-active,
+  .integration-directory .igd-change-leave-active { transition: none; }
+}

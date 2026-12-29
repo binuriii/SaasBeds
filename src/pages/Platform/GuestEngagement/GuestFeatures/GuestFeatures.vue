@@ -53,6 +53,5 @@ const reduced = useGuestMotion(root, paused, {
       <div class="gef-head"><h3>{{ offers.title }}</h3><p>{{ offers.description }}</p></div>
       <div class="gef-body"><div class="gef-offer-image"><div v-for="(item,i) in offers.items" :key="item.name" class="gef-offer-slide" :class="{'is-active':offer===i}" :aria-hidden="offer!==i"><img :src="item.image.src" :alt="item.image.alt" @error="fallbackPhoto($event,item.image.fallback)" loading="lazy" decoding="async" /></div><span class="gef-offer-badge">Book direct</span></div><div class="gef-offer-progress" aria-hidden="true"><i :key="offer"></i></div><div class="gef-panel gef-offer-copy"><Transition name="gef-swap" mode="out-in"><div :key="offer"><small>{{ offers.items[offer].label }}</small><strong>{{ offers.items[offer].name }}</strong></div></Transition><div class="gef-dots"><button v-for="(item,i) in offers.items" :key="item.name" type="button" :aria-label="item.name" :aria-pressed="offer===i" :class="{'is-active':offer===i}" @click="offer=i"></button></div></div></div><span class="gef-note">Illustrative offers · No campaign is sent</span>
     </article>
-  </div><p class="gef-demo">Illustrative previews · Sample guest names, records, reports and offers only</p>
-</div></div></section>
+  </div></div></div></section>
 </template>

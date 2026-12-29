@@ -799,3 +799,63 @@
     transition: none !important;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* side padding on the outer section only */
+  .tof-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .tof-section .tof { max-width: none; margin-inline: 0; padding-inline: 0; }
+
+  .tof .tof__head { margin-bottom: 32px; }
+
+  .tof .tof__grid > .tof__card { grid-column: 1 / -1; }
+  .tof .tof__card--status,
+  .tof .tof__card--report,
+  .tof .tof__card--source { min-height: 0; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .tof .tof__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .tof .tof__head .lead { font-size: 19px; line-height: 29px; }
+  .tof .tof__card h3 { font-size: 26px; line-height: 1.2; }
+  .tof .tof__card p { font-size: 16px; line-height: 25px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .tof .tof__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .tof .tof__head .lead { font-size: 17px; line-height: 26px; }
+
+  .tof .tof__grid { gap: 14px; }
+  .tof .tof__card { padding: 20px; }
+  .tof .tof__card h3 { font-size: 24px; line-height: 1.2; }
+  .tof .tof__card p { max-width: none; font-size: 15px; line-height: 23px; }
+
+  /* hero: photo on top, text below */
+  .tof .tof__card--hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 20px; background: #e7f1ef; }
+  .tof .tof__hero-image {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    order: -1;
+    aspect-ratio: 4.9 / 3;
+    margin: -20px -20px 0;
+  }
+  .tof .tof__hero-image img { position: absolute; inset: 0; }
+  .tof .tof__hero-overlay { display: none; }
+  .tof .tof__hero-content h3 { max-width: none; }
+  .tof .tof-profile { max-width: none; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .tof .tof__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .tof .tof__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .tof .tof__card h3 { font-size: clamp(24px, 1.8vw, 32px); line-height: 1.2; }
+  .tof .tof__card p { font-size: clamp(15px, 1.05vw, 18px); line-height: 1.55; }
+}

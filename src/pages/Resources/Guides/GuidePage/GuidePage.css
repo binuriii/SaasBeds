@@ -99,3 +99,109 @@
 .gd__button:disabled { opacity:.6; cursor:wait; }
 .gd__form :focus-visible { outline:2px solid var(--gl-white); outline-offset:3px; }
 @media (max-width:900px) { .gd { grid-template-columns:1fr; } }
+
+/* ==================================================
+   SMALL LAPTOP AND BELOW
+================================================== */
+
+@media (max-width: 1050px) {
+  .gl { --gl-height: clamp(420px, 56vw, 540px); --gl-card: 62%; }
+  .gl__layout { grid-template-columns: minmax(0, 1fr); }
+  .gl__side { flex-direction: row; align-items: flex-end; min-height: 0; padding: 0; }
+  .gl__summary { max-width: 40ch; }
+}
+
+/* ==================================================
+   MOBILE AND TABLET
+================================================== */
+
+@media (max-width: 1024px) {
+  .gl__track .gl-card { height: auto; min-height: var(--gl-height); padding-top: 90px; }
+  .gd { grid-template-columns: minmax(0, 1fr); }
+
+  /* no scroll reveal */
+  .gl.gl--js .gl__reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .gl .gl__heading :is(h1, h2) { max-width: 20ch; font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .gl .gl__heading .lead { font-size: 19px; line-height: 29px; }
+  .gl__summary { font-size: 17px; }
+  .gl-card__title { font-size: 32px; }
+  .gl-card__text { font-size: 17px; }
+  .gl-card__cta { font-size: 16px; }
+  .gd__box ul { font-size: 18px; }
+  .gd__form label { font-size: 15px; }
+}
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 599px) {
+  .gl { --gl-card: 88%; --gl-height: 480px; --gl-radius: 16px; }
+  .gl .gl__heading :is(h1, h2) { max-width: 100%; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .gl .gl__heading .lead { font-size: 17px; line-height: 26px; }
+
+  .gl__side { flex-direction: column; align-items: stretch; gap: 18px; }
+  .gl__summary { font-size: 16px; }
+
+  .gl__track .gl-card { padding: 90px 20px 20px; }
+  .gl-card__top { top: 18px; left: 18px; right: 18px; }
+  .gl-card__title { font-size: clamp(26px, 7vw, 32px); }
+  .gl-card__text { font-size: 16px; }
+  .gl-card__cta { font-size: 15px; }
+
+  .gd__box { padding: 20px; }
+  .gd__box ul { font-size: 16px; }
+  .gd__form label { font-size: 15px; }
+  .gd__button { align-self: stretch; text-align: center; }
+}
+
+/* ==================================================
+   LAPTOP AND MONITOR (text sizes only)
+================================================== */
+
+@media (min-width: 1280px) {
+  .gl .gl__heading :is(h1, h2) { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .gl .gl__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .gl__summary,
+  .gl-card__text,
+  .gd__box ul { font-size: clamp(16px, 1.1vw, 19px); }
+}
+
+/* ==================================================
+   TOUCH DEVICES
+================================================== */
+
+@media (hover: none) {
+  .gl__btn:hover,
+  .gl-card:hover .gl-card__image { transform: none; }
+  .gl-card--active .gl-card__image { transform: scale(1.025); }
+}
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gl *,
+  .gl *::before,
+  .gl *::after { animation: none !important; transition: none !important; }
+
+  .gl--js .gl__reveal { opacity: 1; transform: none; }
+}
+
+
+
+/* ---------- same left/right space as resources: mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .gl {
+    box-sizing: border-box;
+    padding-inline: var(--section-padding-x);
+  }
+}
