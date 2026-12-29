@@ -178,13 +178,32 @@
   .ci-section .ci-map-overlay p { font-size: clamp(15px, 1.05vw, 18px); }
 }
 
-/* equal width with the offices section */
+/* =========================================
+   RESPONSIVE SIDE PADDING
+   Match the offices section width
+========================================= */
+
 @media (max-width: 1024px) {
+  .ci-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: var(--section-padding-x, 5vw);
+    padding-right: var(--section-padding-x, 5vw);
+  }
+
   .ci-section .ci-header,
   .ci-section .ci-grid {
     box-sizing: border-box;
-    width: 90vw !important;
-    max-width: none !important;
-    margin-inline: calc(50% - 45vw) !important;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .ci-section {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }

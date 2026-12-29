@@ -347,17 +347,32 @@
   .co-section .co-office-line,
   .co-section .co-office-email { font-size: clamp(15px, 1.05vw, 18px); }
 }
+/* =========================================
+   FIXED RESPONSIVE SIDE PADDING
+========================================= */
 
-/* same side spacing as the form section */
-/* equal width with the form section */
 @media (max-width: 1024px) {
+  .co-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: var(--section-padding-x, 5vw);
+    padding-right: var(--section-padding-x, 5vw);
+  }
+
   .co-section .co-heading,
   .co-section .co-offices,
   .co-section .co-countries,
   .co-section .co-countries-toggle {
-    box-sizing: border-box;
-    width: 90vw !important;
-    max-width: none !important;
-    margin-inline: calc(50% - 45vw) !important;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .co-section {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
