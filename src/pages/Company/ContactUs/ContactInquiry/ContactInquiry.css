@@ -124,3 +124,67 @@
   .ci-section *, .ci-section *::before, .ci-section *::after {animation:none!important;transition:none!important}
   .ci-section--animated [data-reveal] {opacity:1;transform:none}
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* form on top, map below */
+  .ci-section .ci-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  /* no scroll reveal */
+  .ci-section.ci-section [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .ci-section .ci-header h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .ci-section .ci-header .lead { font-size: 19px; line-height: 29px; }
+  .ci-section .ci-field label { font-size: 15px; }
+  .ci-section .ci-field input:not([type="file"]),
+  .ci-section .ci-field select,
+  .ci-section .ci-field textarea,
+  .ci-section .ci-status { font-size: 16px; }
+  .ci-section .ci-map-card { min-height: 460px; }
+  .ci-section .ci-map-overlay { right: auto; max-width: 420px; }
+  .ci-section .ci-map-overlay h3 { font-size: 26px; }
+  .ci-section .ci-map-overlay p { font-size: 17px; line-height: 26px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .ci-section .ci-header h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .ci-section .ci-header .lead { font-size: 17px; line-height: 26px; }
+  .ci-section .ci-form { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .ci-section .ci-field--full { grid-column: auto; }
+  /* 16px stops iOS zooming into a focused field */
+  .ci-section .ci-field input:not([type="file"]),
+  .ci-section .ci-field select,
+  .ci-section .ci-field textarea { font-size: 16px; }
+  .ci-section .ci-field .ci-file { font-size: 14px; }
+  .ci-section .ci-captcha { max-width: none; }
+  .ci-section .ci-actions { align-items: stretch; }
+  .ci-section .ci-actions .ci-cta { width: 100%; justify-content: space-between; min-height: 50px; font-size: 16px; }
+  .ci-section .ci-map-card { min-height: 480px; }
+  .ci-section .ci-map-overlay { right: 12px; bottom: 12px; left: 12px; padding: 16px; }
+  .ci-section .ci-map-overlay h3 { font-size: 23px; }
+  .ci-section .ci-map-overlay p { margin: 6px 0 12px; font-size: 15px; line-height: 23px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .ci-section .ci-header h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .ci-section .ci-header .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .ci-section .ci-field input:not([type="file"]),
+  .ci-section .ci-field select,
+  .ci-section .ci-field textarea,
+  .ci-section .ci-map-overlay p { font-size: clamp(15px, 1.05vw, 18px); }
+}
+
+/* equal width with the offices section */
+@media (max-width: 1024px) {
+  .ci-section .ci-header,
+  .ci-section .ci-grid {
+    box-sizing: border-box;
+    width: 90vw !important;
+    max-width: none !important;
+    margin-inline: calc(50% - 45vw) !important;
+  }
+}

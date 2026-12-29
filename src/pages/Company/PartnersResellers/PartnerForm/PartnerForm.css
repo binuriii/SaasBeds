@@ -113,3 +113,45 @@
   .pms-form *, .pms-form *::before, .pms-form *::after {animation:none!important;transition:none!important}
   .pms-form--animated [data-reveal] {opacity:1;transform:none}
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* photo on top, form below */
+  .pms-form .pms-form__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pms-form .pms-form__media { order: -1; }
+  /* no scroll reveal */
+  .pms-form.pms-form [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .pms-form .pms-form__media { min-height: 360px; }
+  .pms-form .pms-form__field label { font-size: 15px; }
+  .pms-form .pms-form__field input,
+  .pms-form .pms-form__field select,
+  .pms-form .pms-form__field textarea,
+  .pms-form .pms-form__agree { font-size: 16px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .pms-form .pms-form__card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .pms-form .pms-form__media { min-height: 280px; }
+  /* 16px stops iOS zooming into a focused field */
+  .pms-form .pms-form__field input,
+  .pms-form .pms-form__field select,
+  .pms-form .pms-form__field textarea { font-size: 16px; }
+  .pms-form .pms-form__agree { align-items: flex-start; font-size: 15px; }
+  .pms-form .pms-form__actions,
+  .pms-form .pms-form__submit { width: 100%; }
+  .pms-form .pms-form__submit { justify-content: space-between; min-height: 50px; font-size: 16px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .pms-form .pms-form__field label { font-size: clamp(14px, 1vw, 16px); }
+  .pms-form .pms-form__field input,
+  .pms-form .pms-form__field select,
+  .pms-form .pms-form__field textarea,
+  .pms-form .pms-form__agree { font-size: clamp(15px, 1.05vw, 18px); }
+}
