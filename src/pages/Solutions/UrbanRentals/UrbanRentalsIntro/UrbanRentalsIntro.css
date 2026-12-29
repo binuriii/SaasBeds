@@ -569,3 +569,60 @@
     transform: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .maur { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .maur .maur__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .maur .maur__heading { padding-top: 0; }
+  .maur .maur__tags { padding-bottom: 0; }
+  .maur .maur__bottom { margin-top: 0; padding-top: 24px; }
+  /* no scroll reveal */
+  .maur.maur .maur-reveal,
+  .maur.maur .maur__tag,
+  .maur.maur .maur__item { opacity: 1; transform: none; transition: none; }
+  /* dashboard and alerts shown at once */
+  .maur.maur .maur__dashboard { opacity: 1; transform: translate(-50%, 0); animation: none; }
+  .maur.maur .maur__alert { opacity: 1; animation: none; }
+  .maur .maur__dashboard,
+  .maur .maur__alerts { width: 88%; max-width: 560px; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .maur .maur__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .maur .maur__heading .lead { font-size: 19px; line-height: 29px; }
+  .maur .maur__tag { font-size: 15px; }
+  .maur .maur__portrait { min-height: 340px; }
+  .maur .maur__info h3 { font-size: 30px; line-height: 1.2; }
+  .maur .maur__item-text strong { font-size: 17px; }
+  .maur .maur__item-text p { font-size: 16px; }
+  .maur .maur__visual { min-height: 600px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .maur .maur__heading h2 { max-width: none; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .maur .maur__heading .lead { font-size: 17px; line-height: 26px; }
+  .maur .maur__tag { font-size: 14px; }
+  /* photo on top, text below */
+  .maur .maur__bottom { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .maur .maur__portrait { min-height: 360px; }
+  .maur .maur__info h3 { max-width: none; font-size: 28px; line-height: 1.2; }
+  .maur .maur__item-text strong { font-size: 16px; }
+  .maur .maur__item-text p { max-width: none; font-size: 15px; }
+  .maur .maur__visual { min-height: 540px; }
+  .maur .maur__metric-label,
+  .maur .maur__metric-unit,
+  .maur .maur__chart-header { font-size: 12px; }
+  .maur .maur__bars { gap: 3px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .maur .maur__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .maur .maur__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .maur .maur__info h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .maur .maur__item-text strong { font-size: clamp(15px, 1.05vw, 18px); }
+  .maur .maur__item-text p { font-size: clamp(14px, 0.95vw, 16px); }
+}

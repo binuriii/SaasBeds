@@ -20,13 +20,6 @@ export const hero = {
   secondaryHref: "/services/hotel-website-design",
 };
 
-export const closingCta = {
-  title: "Ready to shift more bookings from high-fee OTAs to your own website?",
-  description:
-    "Book a strategy call with our Colombo hospitality marketing team to review your current channel mix, SEO opportunities and direct booking targets.",
-  ctaText: "Book a demo",
-  ctaHref: "https://saasbeds.com/book-a-demo/",
-};
 
 export const hotelDigitalMarketingFaq = {
   title: "Frequently Asked Questions",

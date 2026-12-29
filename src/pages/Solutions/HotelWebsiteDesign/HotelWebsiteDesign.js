@@ -20,13 +20,6 @@ export const hero = {
   secondaryHref: '/features/hotel-website-builder'
 }
 
-export const closingCta = {
-  title: 'Ready for a custom hotel website that drives 0% commission bookings?',
-  description:
-    'Book a call with our Colombo design and engineering team to review sample hotel sites, timelines and package options.',
-  ctaText: 'Book a demo',
-  ctaHref: 'https://saasbeds.com/book-a-demo/'
-}
 
 export const hotelWebsiteDesignFaq = {
   title: 'Frequently Asked Questions',

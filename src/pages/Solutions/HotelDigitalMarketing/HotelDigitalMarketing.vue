@@ -11,7 +11,7 @@ import {
   hero,
   hotelDigitalMarketingFaq,
   seo,
-  closingCta,
+
 } from "./HotelDigitalMarketing.js";
 
 let previousTitle, previousDescription, meta, faqSchemaScript;
@@ -69,39 +69,7 @@ onBeforeUnmount(() => {
     <AppShowcase />
     <FAQ v-bind="hotelDigitalMarketingFaq" />
 
-    <section class="hrf section">
-      <div class="container">
-        <aside
-          class="hrf-related"
-          aria-label="Book a demo and explore hotel marketing and direct booking tools"
-        >
-          <div>
-            <h3>{{ closingCta.title }}</h3>
-            <p class="lead" style="margin: 0 0 14px">
-              {{ closingCta.description }}
-            </p>
-            <div class="hrf-related-links">
-              <RouterLink to="/services/hotel-website-design"
-                >Hotel Website Design</RouterLink
-              >
-              <RouterLink to="/features/hotel-booking-engine"
-                >Booking Engine</RouterLink
-              >
-              <RouterLink to="/features/guest-engagement"
-                >Guest Engagement</RouterLink
-              >
-              <RouterLink to="/features/hotel-reports-analytics"
-                >Source & Revenue Reports</RouterLink
-              >
-              <a href="https://saasbeds.com/pricing/">See pricing</a>
-            </div>
-          </div>
-          <a class="hrf-related-cta" :href="closingCta.ctaHref">
-            {{ closingCta.ctaText }}<span aria-hidden="true">↗</span>
-          </a>
-        </aside>
-      </div>
-    </section>
+    
   </div>
 </template>
 
