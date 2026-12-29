@@ -402,4 +402,95 @@ onBeforeUnmount(() => {
   .sb-inner-hero__description { max-width: 34ch; margin-top: 20px; font-size: 16px; line-height: 26px; }
   .sb-inner-hero__button { width: auto; min-width: 200px; min-height: 50px; padding: 13px 32px; font-size: 14px; }
 }
+/* =========================================
+   RESPONSIVE HEADING SIZE ADJUSTMENTS
+========================================= */
+
+/* ---------- Tablets ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .sb-inner-hero {
+    padding: 85px 32px 115px;
+  }
+
+  .sb-inner-hero__title {
+    font-size: clamp(62px, 8.5vw, 86px);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    gap: 8px;
+  }
+
+  .sb-inner-hero__soft {
+    min-height: 1.15em;
+  }
+
+  .sb-inner-hero__description {
+    max-width: 650px;
+    margin-top: 26px;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  .sb-inner-hero__actions {
+    margin-top: 32px;
+  }
+
+  .sb-inner-hero__button {
+    min-height: 54px;
+    padding: 15px 30px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 599px) {
+  .sb-inner-hero {
+    padding: 65px 24px 85px;
+  }
+
+  .sb-inner-hero__title {
+    font-size: clamp(48px, 12.5vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    gap: 8px;
+  }
+
+  .sb-inner-hero__soft {
+    min-height: 1.12em;
+  }
+
+  .sb-inner-hero__description {
+    max-width: 34ch;
+    margin-top: 24px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .sb-inner-hero__actions {
+    margin-top: 28px;
+  }
+
+  .sb-inner-hero__button {
+    width: auto;
+    min-width: 210px;
+    min-height: 52px;
+    padding: 14px 32px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+  .sb-inner-hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .sb-inner-hero__title {
+    font-size: 46px;
+  }
+
+  .sb-inner-hero__description {
+    font-size: 16px;
+  }
+}
 </style>
