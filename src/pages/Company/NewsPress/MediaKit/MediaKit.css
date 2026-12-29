@@ -82,3 +82,51 @@
   .mk *, .mk *::before, .mk *::after {animation:none!important;transition:none!important}
   .mk--animated [data-reveal] {opacity:1;transform:none}
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet: side padding ---------- */
+@media (max-width: 1024px) {
+  .mk { box-sizing: border-box; width: 100%; padding-inline: var(--section-padding-x, 5vw); }
+
+  .mk .mk__head { max-width: none; margin-bottom: 28px; }
+
+  /* no scroll reveal, so there are no blank gaps */
+  .mk.mk--animated [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- tablet: two equal columns ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .mk .mk__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .mk .mk__head .lead { font-size: 19px; line-height: 29px; }
+
+  .mk .mk__grid { gap: 16px; }
+  .mk .mk__card:nth-child(n) { grid-column: span 6; min-height: 320px; }
+  .mk .mk__card h3 { font-size: 24px; }
+  .mk .mk__card p { font-size: 17px; line-height: 26px; }
+  .mk .mk__cta { font-size: 16px; }
+}
+
+/* ---------- mobile: one column ---------- */
+@media (max-width: 599px) {
+  .mk .mk__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .mk .mk__head .lead { max-width: none; font-size: 17px; line-height: 26px; }
+
+  .mk .mk__grid { gap: 14px; }
+  .mk .mk__card:nth-child(n) { grid-column: span 12; min-height: 0; gap: 28px; padding: 20px; }
+  .mk .mk__body { align-items: stretch; }
+  .mk .mk__card h3 { font-size: 22px; }
+  .mk .mk__card p { max-width: none; font-size: 16px; line-height: 25px; }
+  .mk .mk__cta { justify-content: space-between; width: 100%; min-height: 50px; font-size: 15px; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .mk .mk__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .mk .mk__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .mk .mk__card h3 { font-size: clamp(26px, 1.9vw, 34px); }
+  .mk .mk__card p { font-size: clamp(16px, 1.1vw, 19px); }
+  .mk .mk__cta { font-size: clamp(15px, 1.05vw, 18px); }
+}
