@@ -53,3 +53,50 @@
   .mt__list[aria-hidden="true"],.mt__pause {display:none}
   .mt *, .mt *::before, .mt *::after {transition:none!important}
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .mt .mt__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .mt .mt__head .lead { font-size: 19px; line-height: 29px; }
+  .mt .mt__btn { min-height: 50px; font-size: 16px; }
+
+  .mt .mt__card { width: clamp(260px, 40vw, 340px); margin-right: 16px; }
+  .mt .mt__tag strong { font-size: 20px; }
+  .mt .mt__tag span { font-size: 15px; }
+  .mt .mt__quote blockquote { font-size: 24px; }
+  .mt .mt__quote figcaption { font-size: 15px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .mt .mt__head { max-width: none; margin-bottom: 28px; }
+  .mt .mt__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .mt .mt__head .lead { max-width: none; font-size: 17px; line-height: 26px; }
+
+  .mt .mt__actions { flex-direction: column; align-items: stretch; margin-top: 20px; }
+  .mt .mt__btn { justify-content: center; min-height: 50px; font-size: 15px; }
+
+  .mt .mt__card { width: min(74vw, 320px); margin-right: 14px; border-radius: 20px; }
+  .mt .mt__tag { right: 12px; bottom: 12px; left: 12px; padding: 14px; }
+  .mt .mt__tag strong { font-size: 18px; }
+  .mt .mt__pause { min-height: 44px; padding: 0 22px; }
+
+  .mt .mt__quote { margin-top: 32px; }
+  .mt .mt__quote blockquote { font-size: 20px; line-height: 1.4; }
+  .mt .mt__quote figcaption { margin-top: 18px; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .mt .mt__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .mt .mt__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .mt .mt__btn { font-size: clamp(16px, 1.05vw, 18px); }
+  .mt .mt__tag strong { font-size: clamp(20px, 1.45vw, 26px); }
+  .mt .mt__tag span { font-size: clamp(14px, 0.95vw, 16px); }
+  .mt .mt__quote blockquote { font-size: clamp(26px, 1.9vw, 34px); }
+  .mt .mt__quote figcaption strong { font-size: 18px; }
+}
