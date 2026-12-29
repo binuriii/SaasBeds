@@ -118,3 +118,78 @@
   .imp__item.is-active { height: 100%; }
   .imp__detail, .imp__media { transition: none; }
 }
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: stacked rows ---------- */
+@media (max-width: 1024px) {
+  section.imp, div.imp { padding-block: 48px; }
+  .imp__head { margin-bottom: 32px; }
+
+  .imp__stage { flex-direction: column; align-items: stretch; height: auto; gap: var(--space-1); }
+
+  .imp__item,
+  .imp.is-in .imp__item,
+  .imp.is-in .imp__item.is-active {
+    flex: none; height: auto; min-height: 0; justify-content: flex-start;
+    border-radius: var(--radius-md); transition: none;
+  }
+
+  .imp__sum,
+  .imp__item.is-active .imp__sum {
+    max-width: none; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2);
+  }
+  .imp__big { font-size: 2rem; }
+
+  .imp__detail,
+  .imp__media { position: static; width: 100%; padding: 0; display: none; }
+
+  .imp__item.is-active { padding: var(--space-3) var(--space-2); }
+  .imp__item.is-active .imp__detail { display: flex; margin-bottom: var(--space-2); }
+  .imp__item.is-active .imp__media { display: block; height: 220px; margin-bottom: var(--space-2); }
+  .imp__item.is-active .imp__sum { order: 3; }
+  .imp__item.is-active .imp__big { font-size: 3rem; }
+}
+
+/* ---------- tablets: bigger text, image and numbers ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .imp .imp__head h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .imp .imp__head .lead { font-size: 20px; line-height: 30px; }
+  .imp .imp__detail h3 { max-width: 28ch; font-size: 30px; line-height: 1.2; }
+  .imp .imp__detail p { font-size: 19px; line-height: 29px; }
+
+  .imp__big { font-size: 2.5rem; }
+  .imp__item.is-active { padding: var(--space-4); }
+  .imp__item.is-active .imp__media { height: clamp(300px, 45vw, 440px); }
+  .imp__item.is-active .imp__big { font-size: 4rem; }
+}
+
+/* ---------- phones: less padding, bigger text ---------- */
+@media (max-width: 599px) {
+  section.imp, div.imp { padding-block: 36px; }
+  .imp__head { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
+  .imp__arrow { width: 44px; height: 44px; }
+
+  .imp .imp__head h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .imp .imp__head .lead { font-size: 18px; line-height: 28px; }
+  .imp .imp__detail h3 { font-size: 26px; line-height: 1.2; }
+  .imp .imp__detail p { font-size: 17px; line-height: 26px; }
+}
+
+/* ---------- small laptops ---------- */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .imp__detail { width: 48%; }
+  .imp__media { width: 46%; }
+  .imp__item.is-active .imp__big { font-size: clamp(2.6rem, 5vw, 4rem); }
+}
+/* ---------- laptops and desktop monitors ---------- */
+@media (min-width: 1281px) {
+  .imp .imp__head h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .imp .imp__head .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .imp .imp__stage { height: clamp(560px, 70vh, 780px); }
+  .imp .imp__detail h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .imp .imp__detail p { font-size: clamp(16px, 1.15vw, 20px); line-height: 1.55; }
+  .imp .imp__big { font-size: clamp(3rem, 3vw, 4rem); }
+  .imp .imp__item.is-active .imp__big { font-size: clamp(4.5rem, 5.5vw, 7rem); }
+}

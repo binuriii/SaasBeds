@@ -271,3 +271,44 @@
     transform: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .hpt-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .hpt-section .hpt { max-width: none; margin-inline: 0; padding-inline: 0; }
+  .hpt .hpt__banner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  /* no scroll reveal */
+  .hpt.hpt [data-hpt-reveal],
+  .hpt.hpt .hpt__check { opacity: 1; transform: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .hpt .hpt__copy h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .hpt .hpt__copy .lead { font-size: 19px; line-height: 29px; }
+  .hpt .hpt__check { font-size: 16px; }
+  .hpt .hpt__card h3 { font-size: 28px; line-height: 1.2; }
+  .hpt .hpt__card p { font-size: 16px; line-height: 25px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .hpt .hpt__banner { padding: 20px; }
+  .hpt .hpt__copy h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .hpt .hpt__copy .lead { font-size: 17px; line-height: 26px; }
+  .hpt .hpt__check { font-size: 15px; }
+  .hpt .hpt__card { padding: 20px; }
+  .hpt .hpt__card h3 { font-size: 26px; line-height: 1.2; }
+  .hpt .hpt__card p { font-size: 15px; line-height: 23px; }
+  .hpt .hpt__actions { flex-direction: column; align-self: stretch; }
+  .hpt .hpt__btn { width: 100%; min-height: 50px; font-size: 15px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .hpt .hpt__copy h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .hpt .hpt__copy .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .hpt .hpt__check { font-size: clamp(15px, 1.05vw, 18px); }
+  .hpt .hpt__card h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .hpt .hpt__card p { font-size: clamp(15px, 1.05vw, 18px); }
+}

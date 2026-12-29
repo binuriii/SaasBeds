@@ -639,3 +639,59 @@
 .hrw-scene__image {opacity:.52;}
 .hrw-demo-note {font-size:12px;color:var(--hrw-muted);margin-top:14px;text-align:center;}
 .hrw-win__head {flex-wrap:wrap;}
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* side padding on the outer section only */
+  .hrw-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .hrw-section .hrw { max-width: none; margin-inline: 0; padding-inline: 0; }
+
+  .hrw .hrw__heading { margin-bottom: 32px; }
+  .hrw .hrw-panel { grid-template-columns: minmax(0, 1fr); }
+  .hrw .hrw-panel .hrw-copy { order: 0; min-height: 0; }
+  .hrw .hrw-steps { margin-top: 0; padding-top: 18px; }
+
+  /* no scroll reveal */
+  .hrw.hrw [data-hrw-reveal],
+  .hrw.hrw .hrw-step,
+  .hrw.hrw .hrw-win { opacity: 1; transform: none; translate: none; transition: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .hrw .hrw__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .hrw .hrw__heading .lead { font-size: 19px; line-height: 29px; }
+  .hrw .hrw-copy h3 { max-width: none; font-size: 28px; line-height: 1.2; }
+  .hrw .hrw-step__text { font-size: 16px; }
+  .hrw .hrw-scene { min-height: 420px; }
+  .hrw .hrw-stack,
+  .hrw .hrw-win { max-width: 460px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .hrw .hrw__heading h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .hrw .hrw__heading .lead { font-size: 17px; line-height: 26px; }
+
+  .hrw .hrw__frame { gap: 10px; padding: 8px; }
+  .hrw .hrw-copy { padding: 18px; }
+  .hrw .hrw-copy h3 { max-width: none; font-size: 24px; line-height: 1.2; }
+  .hrw .hrw-step__text { font-size: 15px; }
+
+  .hrw .hrw-scene { min-height: 320px; margin: 6px; padding: 14px; }
+  .hrw .hrw-win { padding: 14px; }
+  .hrw .hrw-table__row--head { letter-spacing: 0.04em; font-size: 11px; }
+  .hrw .hrw-demo-note { padding-inline: 8px; }
+}
+
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .hrw .hrw__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .hrw .hrw__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .hrw .hrw-copy h3 { font-size: clamp(28px, 2.1vw, 38px); line-height: 1.2; }
+  .hrw .hrw-step__text { font-size: clamp(15px, 1.05vw, 18px); }
+}

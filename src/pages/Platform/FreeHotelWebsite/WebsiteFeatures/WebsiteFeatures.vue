@@ -154,12 +154,6 @@ onBeforeUnmount(() => {
           <span class="fhwf-note">Illustrative settings preview</span>
         </article>
       </div>
-      <div class="fhwf-foot">
-        <p class="fhwf-demo">Illustrative website previews · Example room rates, extras and theme names only</p>
-        <button class="fhwf-motion-control" type="button" @click="toggleMotion" :aria-pressed="motionPaused">
-          {{ motionPaused ? 'Resume motion' : 'Pause motion' }}
-        </button>
-      </div>
     </div></div>
   </section>
 </template>

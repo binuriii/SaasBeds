@@ -1,6 +1,6 @@
 <script setup>
 import CurvedSection from '../../../../components/InnerPages/CurvedSection.vue'
-import { image, todayLabel, arrivals, sides, heading, login, moreLink, downloadText, stores } from './AppFeatureShowcase.js'
+import { image, arrivals, icons, nav, sides, heading, login, moreLink, downloadText, stores } from './AppFeatureShowcase.js'
 import './AppFeatureShowcase.css'
 </script>
 
@@ -29,26 +29,58 @@ import './AppFeatureShowcase.css'
       </ul>
 
       <div class="ad-why__phone">
-        <div class="ad-why-phone">
-          <img v-if="image" :src="image" alt="SaaSBeds app home screen" class="ad-why-phone__image" loading="lazy" />
+        <div class="ps">
+          <div class="ps__screen" role="img" aria-label="SaaSBeds app front desk screen">
+            <div class="ps__island"></div>
+            <img v-if="image" :src="image" alt="" class="ps__shot" loading="lazy" />
 
-          <div v-else class="ad-why-ui" role="img" aria-label="SaaSBeds app front desk screen">
-            <div class="ad-why-ui__status"><span>9:41</span><i class="ad-why-ui__battery"></i></div>
-            <p class="ad-why-ui__eyebrow">{{ todayLabel }}</p>
-            <h4 class="ad-why-ui__title">Front desk</h4>
+            <template v-else>
+              <div class="ps__status">
+                <span>9:41</span>
+                <svg viewBox="0 0 52 12">
+                  <path d="M0 8h2v4H0zM4 6h2v6H4zM8 3h2v9H8zM12 0h2v12h-2z" />
+                  <path d="M18 4q7-6 14 0l-2 2q-5-4-10 0zM21 7q4-3 8 0l-4 5z" />
+                  <rect x="36" y="1" width="14" height="10" rx="3" />
+                  <rect x="50.5" y="4" width="1.5" height="4" />
+                </svg>
+              </div>
 
-            <div v-for="guest in arrivals" :key="guest.name" class="ad-why-guest">
-              <span class="ad-why-guest__info">
-                <strong>{{ guest.name }}</strong>
-                <small>Room {{ guest.room }}</small>
-              </span>
-              <span class="ad-why-guest__side"><strong>{{ guest.time }}</strong></span>
-            </div>
+              <div class="ps__top">
+                <span class="ps__round"><svg viewBox="0 0 24 24"><path :d="icons.menu" /></svg></span>
+                <span class="ps__round ps__bell"><svg viewBox="0 0 24 24"><path :d="icons.bell" /></svg></span>
+                <span class="ps__round ps__avatar">AK</span>
+              </div>
 
-            <span class="ad-why-ui__cta">+ New booking</span>
-            <div class="ad-why-ui__nav">
-              <span class="is-on">Today</span><span>Rooms</span><span>Bookings</span><span>Reports</span>
-            </div>
+              <div class="ps__head">
+                <div class="ps__title">Your day<br>Front desk</div>
+                <span class="ps__round"><svg viewBox="0 0 24 24"><path :d="icons.plus" /></svg></span>
+              </div>
+
+              <div class="ps__chips">
+                <span class="is-on">All</span><span>Arrivals</span><span>Departures</span>
+              </div>
+
+              <div class="ps__section">Arriving today</div>
+
+              <div v-for="guest in arrivals" :key="guest.name" class="ps__card">
+                <div class="ps__photo" :style="guest.photo ? { backgroundImage: `url(${guest.photo})` } : null">
+                  <svg v-if="!guest.photo" viewBox="0 0 24 24"><path :d="icons.bed" /></svg>
+                  <span class="ps__badge">Confirmed</span>
+                </div>
+                <div class="ps__row">
+                  <span class="ps__name">{{ guest.name }}</span>
+                  <span class="ps__time">{{ guest.time }}</span>
+                </div>
+                <div class="ps__tags"><span v-for="tag in guest.tags" :key="tag">{{ tag }}</span></div>
+              </div>
+
+              <div class="ps__nav">
+                <span v-for="(item, i) in nav" :key="item" :class="{ 'is-on': i === 0 }">
+                  <svg viewBox="0 0 24 24"><path :d="icons[item]" /></svg>
+                </span>
+              </div>
+              <div class="ps__bar"></div>
+            </template>
           </div>
         </div>
       </div>

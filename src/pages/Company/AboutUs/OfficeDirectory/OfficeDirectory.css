@@ -232,3 +232,40 @@
     transform: none;
   }
 }
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  /* no scroll reveal or entrance animation */
+  .od.od [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .od.od .od__flag,
+  .od.od .od__name,
+  .od.od .od__address,
+  .od.od .od__line,
+  .od.od .od__email { animation: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .od .od__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .od .od__name { font-size: 24px; }
+  .od .od__address,
+  .od .od__line,
+  .od .od__email { font-size: 16px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .od .od__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .od .od__card { padding: 20px; }
+  .od .od__name { font-size: 22px; }
+  .od .od__address,
+  .od .od__line,
+  .od .od__email { font-size: 16px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .od .od__name { font-size: clamp(24px, 1.8vw, 32px); }
+  .od .od__address,
+  .od .od__line,
+  .od .od__email { font-size: clamp(15px, 1.05vw, 18px); }
+}

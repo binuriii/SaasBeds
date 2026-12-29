@@ -73,12 +73,22 @@ onBeforeUnmount(() => { observer?.disconnect(); stop() })
               @click="select(i)"
               @keydown="onKey($event, i)"
             >{{ step.title }}.</button>
-            <div class="pms-steps__more" :aria-hidden="active !== i">
+
+            <div class="pms-steps__more">
               <p>{{ step.description }}</p>
+            </div>
+
+            <!-- tablet and mobile only: image after each paragraph -->
+            <div class="pms-steps__card pms-steps__inline" :class="`pms-steps__card--${step.tone}`">
+              <img v-if="step.image" class="pms-steps__image" :src="step.image" :alt="step.alt" loading="lazy" decoding="async" />
+              <span class="pms-steps__dot" aria-hidden="true"></span>
+              <span class="pms-steps__label">{{ step.label }}</span>
+              <span class="pms-steps__number">{{ step.number }}</span>
             </div>
           </div>
         </div>
 
+        <!-- desktop only -->
         <div id="pms-step-panel" class="pms-steps__panel" role="tabpanel" :aria-labelledby="`pms-step-tab-${active}`" aria-live="polite">
           <div class="pms-steps__card" :class="`pms-steps__card--${steps[active].tone}`">
             <img v-if="steps[active].image" :key="`img-${active}`" class="pms-steps__image" :src="steps[active].image" :alt="steps[active].alt" loading="lazy" decoding="async" />
@@ -86,7 +96,6 @@ onBeforeUnmount(() => { observer?.disconnect(); stop() })
             <span class="pms-steps__label">{{ steps[active].label }}</span>
             <span :key="`num-${active}`" class="pms-steps__number">{{ steps[active].number }}</span>
           </div>
-
         </div>
       </div>
     </div>

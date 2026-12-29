@@ -759,3 +759,58 @@
     translate: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .rsi-section { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .rsi-section .rsi { max-width: none; margin-inline: 0; padding-inline: 0; }
+  .rsi .rsi__heading { margin-bottom: 32px; }
+  /* no scroll reveal */
+  .rsi.rsi [data-rsi-reveal],
+  .rsi.rsi .rsi-stagger { opacity: 1; transform: none; translate: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .rsi .rsi__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "packages packages"
+      "fnb fnb"
+      "ops b2b"
+      "summary summary";
+  }
+  .rsi .rsi-summary__status { display: inline-flex; }
+  .rsi .rsi__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .rsi .rsi__heading .lead { font-size: 19px; line-height: 29px; }
+  .rsi .rsi-card h3 { font-size: 26px; line-height: 1.2; }
+  .rsi .rsi-card__head p { font-size: 16px; line-height: 25px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .rsi .rsi__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "packages" "fnb" "ops" "b2b" "summary";
+    gap: 10px;
+    padding: 8px;
+  }
+  .rsi .rsi-card { min-height: 0; padding: 18px; }
+  .rsi .rsi__heading h2 { font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .rsi .rsi__heading .lead { font-size: 17px; line-height: 26px; }
+  .rsi .rsi-card h3 { font-size: 24px; line-height: 1.2; }
+  .rsi .rsi-card__head p { font-size: 15px; line-height: 23px; }
+  .rsi .rsi-rates { padding-inline: 12px; }
+  .rsi .rsi-rates__row { gap: 6px; }
+  .rsi .rsi-ops__row,
+  .rsi .rsi-b2b__item { flex-wrap: wrap; }
+  .rsi .rsi-summary__name { font-size: 15px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .rsi .rsi__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .rsi .rsi__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .rsi .rsi-card h3 { font-size: clamp(24px, 1.8vw, 32px); line-height: 1.2; }
+  .rsi .rsi-card__head p { font-size: clamp(15px, 1.05vw, 18px); line-height: 1.55; }
+}

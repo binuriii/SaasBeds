@@ -301,3 +301,78 @@
     transform: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .co-section .co-heading { padding-top: 0; margin-bottom: 32px; }
+  /* no scroll reveal */
+  .co-section.co-section .co-reveal { opacity: 1; transform: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .co-section .co-title { max-width: 20ch; font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .co-section .co-description { max-width: 56ch; font-size: 19px; line-height: 29px; }
+  .co-section .co-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .co-section .co-countries { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .co-section .co-country { flex-direction: column; align-items: flex-start; }
+  .co-section .co-office-name { font-size: 26px; }
+  .co-section .co-office-address,
+  .co-section .co-office-line,
+  .co-section .co-office-email { font-size: 16px; line-height: 25px; }
+  .co-section .co-country-name { font-size: 16px; }
+  .co-section .co-country-phone { font-size: 15px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .co-section .co-title { max-width: none; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .co-section .co-description { max-width: none; font-size: 17px; line-height: 26px; }
+  .co-section .co-offices { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .co-section .co-office-name { font-size: 23px; }
+  .co-section .co-office-address,
+  .co-section .co-office-line,
+  .co-section .co-office-email { font-size: 16px; line-height: 24px; }
+  .co-section .co-country-name { font-size: 15px; }
+  .co-section .co-country-phone { font-size: 14px; }
+  .co-section .co-countries-toggle { font-size: 15px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .co-section .co-title { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .co-section .co-description { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .co-section .co-office-name { font-size: clamp(24px, 1.8vw, 32px); }
+  .co-section .co-office-address,
+  .co-section .co-office-line,
+  .co-section .co-office-email { font-size: clamp(15px, 1.05vw, 18px); }
+}
+/* =========================================
+   FIXED RESPONSIVE SIDE PADDING
+========================================= */
+
+@media (max-width: 1024px) {
+  .co-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: var(--section-padding-x, 5vw);
+    padding-right: var(--section-padding-x, 5vw);
+  }
+
+  .co-section .co-heading,
+  .co-section .co-offices,
+  .co-section .co-countries,
+  .co-section .co-countries-toggle {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .co-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

@@ -344,4 +344,153 @@ onBeforeUnmount(() => {
     transition: none;
   }
 }
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+
+/* ---------- iPads and phones: height follows the content ---------- */
+@media (max-width: 1024px) {
+  .sb-inner-hero { min-height: 0; }
+  .sb-inner-hero__content { min-width: 0; }
+  .sb-inner-hero__title > span { max-width: 100%; }
+}
+
+/* ---------- tablets: bigger text, less padding ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .sb-inner-hero { padding: 80px 32px 110px; }
+  .sb-inner-hero__title { font-size: clamp(46px, 7vw, 68px); line-height: 1.12; }
+  .sb-inner-hero__description { max-width: 600px; margin-top: 22px; font-size: 19px; line-height: 29px; }
+  .sb-inner-hero__actions { margin-top: 28px; }
+  .sb-inner-hero__button { min-height: 52px; font-size: 15px; }
+}
+
+/* ---------- phones: bigger text, less padding ---------- */
+@media (max-width: 599px) {
+  .sb-inner-hero { padding: 56px 18px 80px; }
+  .sb-inner-hero__title { gap: 6px; font-size: clamp(36px, 10vw, 48px); line-height: 1.12; letter-spacing: -.04em; }
+  /* holds two lines, so the page doesn't jump when the words change */
+  .sb-inner-hero__soft { min-height: 2.24em; }
+  .sb-inner-hero__description { margin-top: 18px; font-size: 17px; line-height: 26px; }
+  .sb-inner-hero__actions { margin-top: 24px; }
+  .sb-inner-hero__button { width: min(100%, 320px); min-height: 50px; font-size: 14px; }
+}
+
+/* ---------- phones in landscape ---------- */
+@media (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) {
+  .sb-inner-hero { padding: 40px 24px 56px; }
+  .sb-inner-hero__title { font-size: 38px; }
+  .sb-inner-hero__soft { min-height: 0; }
+}
+
+/* ---------- big monitors ---------- */
+@media (min-width: 1800px) {
+  .sb-inner-hero { min-height: 760px; }
+  .sb-inner-hero__content { width: min(100%, 1320px); }
+  .sb-inner-hero__title { font-size: 92px; }
+  .sb-inner-hero__description { max-width: 800px; font-size: 21px; line-height: 33px; }
+  .sb-inner-hero__button { min-height: 56px; padding: 15px 32px; font-size: 15px; }
+}
+
+/* ---------- touch screens: no hover lift ---------- */
+@media (hover: none) {
+  .sb-inner-hero__button:hover { transform: none; }
+}
+/* ---------- phones: more side space, neater button ---------- */
+@media (max-width: 599px) {
+  .sb-inner-hero { padding: 52px 32px 80px; }
+  .sb-inner-hero__soft { min-height: 1.12em; } /* removes the big gap */
+  .sb-inner-hero__description { max-width: 34ch; margin-top: 20px; font-size: 16px; line-height: 26px; }
+  .sb-inner-hero__button { width: auto; min-width: 200px; min-height: 50px; padding: 13px 32px; font-size: 14px; }
+}
+/* =========================================
+   RESPONSIVE HEADING SIZE ADJUSTMENTS
+========================================= */
+
+/* ---------- Tablets ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .sb-inner-hero {
+    padding: 85px 32px 115px;
+  }
+
+  .sb-inner-hero__title {
+    font-size: clamp(62px, 8.5vw, 86px);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    gap: 8px;
+  }
+
+  .sb-inner-hero__soft {
+    min-height: 1.15em;
+  }
+
+  .sb-inner-hero__description {
+    max-width: 650px;
+    margin-top: 26px;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  .sb-inner-hero__actions {
+    margin-top: 32px;
+  }
+
+  .sb-inner-hero__button {
+    min-height: 54px;
+    padding: 15px 30px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 599px) {
+  .sb-inner-hero {
+    padding: 65px 24px 85px;
+  }
+
+  .sb-inner-hero__title {
+    font-size: clamp(48px, 12.5vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    gap: 8px;
+  }
+
+  .sb-inner-hero__soft {
+    min-height: 1.12em;
+  }
+
+  .sb-inner-hero__description {
+    max-width: 34ch;
+    margin-top: 24px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .sb-inner-hero__actions {
+    margin-top: 28px;
+  }
+
+  .sb-inner-hero__button {
+    width: auto;
+    min-width: 210px;
+    min-height: 52px;
+    padding: 14px 32px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+  .sb-inner-hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .sb-inner-hero__title {
+    font-size: 46px;
+  }
+
+  .sb-inner-hero__description {
+    font-size: 16px;
+  }
+}
 </style>

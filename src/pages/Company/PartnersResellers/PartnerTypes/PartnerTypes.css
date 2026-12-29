@@ -549,3 +549,41 @@
     transform: none;
   }
 }
+
+/* =========================================
+   RESPONSIVE OVERRIDES (keep at the end)
+========================================= */
+/* ---------- mobile and tablet ---------- */
+@media (max-width: 1024px) {
+  .pt { box-sizing: border-box; padding-inline: var(--section-padding-x, 5vw); }
+  .pt .pt__heading { padding-top: 0; margin-bottom: 32px; }
+  .pt .pt__layout { grid-template-columns: minmax(0, 1fr); }
+  /* no scroll reveal */
+  .pt.pt .pt__reveal { opacity: 1; transform: none; transition: none; }
+}
+/* ---------- tablet ---------- */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .pt .pt__heading h2 { font-size: clamp(42px, 6vw, 56px); line-height: 1.12; }
+  .pt .pt__heading .lead { font-size: 19px; line-height: 29px; }
+  .pt .pt__summary { font-size: 17px; }
+  .pt .pt-card__title { font-size: 30px; }
+  .pt .pt-card__text { font-size: 16px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width: 599px) {
+  .pt { --pt-card: 88%; --pt-height: 500px; --pt-gap: 12px; }
+  .pt .pt__side { flex-direction: column; align-items: stretch; gap: 16px; }
+  .pt .pt__heading h2 { max-width: none; font-size: clamp(34px, 9.5vw, 42px); line-height: 1.12; }
+  .pt .pt__heading .lead { max-width: none; font-size: 17px; line-height: 26px; }
+  .pt .pt__summary { max-width: none; font-size: 16px; }
+  .pt .pt-card { padding: 18px; }
+  .pt .pt-card__title { font-size: 26px; }
+  .pt .pt-card__text { font-size: 15px; }
+  .pt .pt-card__cta { font-size: 15px; }
+}
+/* ---------- laptop and monitor: text sizes only ---------- */
+@media (min-width: 1280px) {
+  .pt .pt__heading h2 { font-size: clamp(52px, 3.8vw, 68px); line-height: 1.12; }
+  .pt .pt__heading .lead { font-size: clamp(18px, 1.3vw, 22px); line-height: 1.55; }
+  .pt .pt-card__text { font-size: clamp(15px, 1.05vw, 17px); }
+}
